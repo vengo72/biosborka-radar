@@ -35,9 +35,14 @@ input,select{border:1px solid #cbdade;background:#fff;color:var(--ink);border-ra
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 19px}.tile{padding:15px 19px}.tile span{color:var(--muted);font-size:14px}.tile strong{display:block;font-size:29px;letter-spacing:-.03em}
 .toolbar{padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}.tabs{display:flex;gap:3px;padding:4px;background:#eeedf8;border-radius:9px;flex-wrap:wrap}.tabs button{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:6px;font-size:14px}.tabs button[aria-pressed=true]{background:#fff;color:var(--accent);box-shadow:0 1px 3px #153d3920;font-weight:700}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filters input,.filters select{max-width:100%;min-height:37px;padding:6px 9px;font-size:14px}.filters input[type=search]{min-width:min(100%,190px)}.filters label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
-.tablewrap{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-size:13px;color:var(--muted);background:#f4f8f9}td{font-size:14px}tbody tr:last-child td{border-bottom:0}
+.tablewrap{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}th{font-size:13px;color:var(--muted);background:#f4f8f9}td{font-size:14px}tbody tr:last-child td{border-bottom:0}
 .compact th,.compact td{padding:10px 12px}.compact td .btn{min-height:36px}.row-actions{display:flex;flex-wrap:wrap;gap:6px;min-width:max-content}.compact .verdict-cell{min-width:166px}
-.ranking-table th:first-child,.ranking-table td:first-child{width:72px;min-width:68px;white-space:nowrap;overflow-wrap:normal;text-align:center}
+.ranking-table.ranked th:first-child,.ranking-table .rank-place{width:72px;min-width:68px;white-space:nowrap;overflow-wrap:normal;text-align:center}
+.ranking-table th{min-width:130px}.ranking-table:not(.ranked) th:first-child,.ranking-table.ranked th:nth-child(2){min-width:170px}
+.ranking-table [data-head]::before{display:none}
+.rank-details{margin:14px 0}.rank-details summary{padding:7px 0}
+.rank-name{font-weight:750;overflow-wrap:break-word}.rank-place{font-variant-numeric:tabular-nums}
+.rank-score{font-variant-numeric:tabular-nums;font-weight:750}
 tr.row-main{cursor:pointer}tr.row-main:hover{background:#f5f3fd}tr.row-detail>td{background:#fbfaff;padding:16px 22px 20px}.detail{display:block;color:var(--muted);font-size:13px;margin-top:3px}.empty{padding:24px;color:var(--muted)}.num{text-align:right;white-space:nowrap}
 .source{padding:14px 0;border-bottom:1px solid var(--line)}.source:last-child{border-bottom:0}.source .rowline{justify-content:flex-start;gap:10px}
 .event{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.event:last-child{border:0}.event a{margin-top:4px;display:inline-block;overflow-wrap:anywhere}.source a{overflow-wrap:anywhere}
@@ -52,6 +57,7 @@ tr.row-main{cursor:pointer}tr.row-main:hover{background:#f5f3fd}tr.row-detail>td
 .ranking-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px;margin:12px 0 16px}
 .ranking-top article{border:1px solid var(--line);background:#fbfaff;border-radius:10px;padding:12px}
 .ranking-top p{margin:5px 0}.ranking-select{display:grid;gap:4px;color:var(--muted);min-width:0;font-size:14px}.ranking-select select{max-width:100%}
+.ranking-top article{display:grid;gap:5px;align-content:start}.ranking-top article .btn{justify-self:start;margin-top:3px}
 .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 dialog{width:min(1000px,calc(100% - 24px));max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:23px;background:#fff;color:var(--ink);box-shadow:0 20px 65px #0e292e40}dialog::backdrop{background:#112e3890}.dialoghead{margin-bottom:17px}.dialoghead button{font-size:19px;padding:3px 10px;min-height:35px}
 #card-dialog[open]{display:flex;flex-direction:column;overflow:hidden}#card-dialog .dialoghead{flex:none}#card-body{min-height:0;overflow:auto;overscroll-behavior:contain}
@@ -62,6 +68,7 @@ dialog{width:min(1000px,calc(100% - 24px));max-height:90vh;overflow:auto;border:
 [hidden]{display:none!important}
 @media(max-width:850px){.shell{grid-template-columns:minmax(0,1fr)}.side{padding:13px 17px;gap:12px}.side nav{display:flex;flex-wrap:wrap}.side button{padding:7px 10px}.side-note{display:none}.main{padding-top:18px}.shelf,.settings-grid{grid-template-columns:1fr}.card-sheet .row{grid-template-columns:1fr}.card-sheet .row>div:nth-child(2){border-left:0;border-right:0}}
 @media(max-width:850px){.card-sheet .row.column-head{display:none}.card-sheet .row>div[data-column]::before{content:attr(data-column);display:block;color:var(--muted);font-size:12px;font-weight:650}.card-sheet .row:not(.block){border-bottom:1px solid var(--line)}.card-sheet .row:not(.block)>div{border-bottom:0}}
+@media(max-width:760px){.ranking-table,.ranking-table tbody{display:block;width:100%}.ranking-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ranking-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr);margin:8px 0;border:1px solid var(--line);border-radius:11px;background:#fff}.ranking-table.ranked tbody tr{grid-template-columns:55px minmax(0,1fr)}.ranking-table tbody td{min-width:0;padding:8px 10px;border:0;text-align:left}.ranking-table tbody td.rank-place{width:auto;min-width:0;text-align:center}.ranking-table:not(.ranked) tbody td:nth-child(n+2),.ranking-table.ranked tbody td:nth-child(n+3){grid-column:1/-1;border-top:1px solid var(--line)}.ranking-table [data-head]::before{content:attr(data-head);display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:3px}}
 @media(max-width:540px){.tiles{gap:6px}.tile{padding:10px}.tile strong{font-size:22px}.panel{padding:13px}.fields label{min-width:0}.collect-button{width:100%}}
 </style>
 </head>
@@ -135,9 +142,10 @@ dialog{width:min(1000px,calc(100% - 24px));max-height:90vh;overflow:auto;border:
   </section>
 
   <section id="sources" class="card panel" hidden>
-    <div class="head"><div><h2>Источники радара</h2><p class="sub">Реестр скилла source-parsers: что отдаёт источник, как читается и что дал последний прогон.</p></div></div>
+    <div class="head"><div><h2>Источники радара</h2><p class="sub">Реестр скилла source-parsers: что отдаёт источник, как читается и что дал последний прогон.</p></div><button id="add-source" class="btn primary" type="button">Добавить сайт</button></div>
     <div class="tiles" id="source-tiles"></div>
     <p class="legend" id="source-legend"></p>
+    <p class="notice" id="own-source-error" role="alert" hidden></p>
     <div id="sources-list"></div>
   </section>
 
@@ -200,6 +208,8 @@ dialog{width:min(1000px,calc(100% - 24px));max-height:90vh;overflow:auto;border:
 </div>
 <dialog id="card-dialog" aria-labelledby="card-title"><div class="head dialoghead"><div><p class="sub" id="card-caption"></p><h2 id="card-title"></h2></div><button class="btn close" type="button" aria-label="Закрыть">×</button></div><div id="card-body"></div></dialog>
 <dialog id="ai-dialog"><div class="head dialoghead"><div><h2>Анализ сводки нейросетью</h2><p class="sub" id="ai-dialog-model"></p></div><button class="btn close" type="button" aria-label="Закрыть">×</button></div><p class="status" id="ai-out-status" role="status"></p><pre id="ai-result" class="ai-output" hidden></pre></dialog>
+<dialog id="source-dialog" aria-labelledby="source-title"><div class="head dialoghead"><div><p class="sub">Свой источник</p><h2 id="source-title">Добавить сайт</h2></div><button class="btn close" type="button" aria-label="Закрыть">×</button></div>
+  <form id="source-form" class="form"><label><span>Название источника</span><input name="name" required maxlength="80"></label><label><span>Ссылка на страницу или API</span><input name="url" type="url" required placeholder="https://example.org/registry"></label><p class="sub">Сайт попадёт в список со статусом «Нужен адаптер». Для реального сбора нужно добавить источник в реестр скилла и проверить правила извлечения.</p><p class="notice" id="source-error" role="alert" hidden></p><div><button class="btn primary" type="submit">Добавить источник</button></div></form></dialog>
 <script>
 "use strict";
 const appSession = "__RADAR_SESSION__";
@@ -272,7 +282,11 @@ function table(headers, rows, className) {
   const body = element("tbody");
   for (const cells of rows) {
     const line = element("tr");
-    for (const value of cells) line.append(value instanceof Node ? value : element("td", String(value)));
+    cells.forEach((value, index) => {
+      const td = value instanceof Node ? value : element("td", String(value));
+      if (node.classList.contains("ranking-table")) td.dataset.head = headers[index];
+      line.append(td);
+    });
     body.append(line);
   }
   node.append(body);
@@ -401,47 +415,80 @@ function openRegistryDossier(candidate, report) {
   );
   $("card-dialog").showModal();
 }
+function rankCardButton(row, report) {
+  const {candidate, verdict, text} = row;
+  if (candidate.card && (row.use_full_score ?? Boolean(verdict))) return openCardButton(candidate.card, candidate.name, text);
+  const button = element("button", "Открыть карточку", "btn");
+  button.type = "button";
+  button.addEventListener("click", () => openRegistryDossier(candidate, report));
+  return button;
+}
+function rankClinical(row) {
+  const {phase, result, safety} = row.clinical || {};
+  const maturity = phase?.phase ? "Фаза " + phase.phase : "Фаза не подтверждена";
+  return add(element("div"), element("b", result?.label || "Результат не оценён"),
+    element("span", maturity, "detail"),
+    safety?.source ? element("span", "Есть данные о безопасности", "detail") : null);
+}
+const RANK_MAX = 12;   // максимум по 12 критериям разработки — по +1 за каждый
+function rankDevelopment(row) {
+  const block = element("div");
+  const hint = [row.economic_status, Number.isFinite(row.scenario_total) ? "базовый сценарий " + signed(row.scenario_total) : ""]
+    .filter(Boolean).join(" · ");
+  if (hint) block.title = hint;
+  if (Number.isFinite(row.total)) {
+    block.append(add(element("span", undefined, "rank-score"), element("b", signed(row.total)), element("span", "/" + RANK_MAX)),
+      element("span", (Number.isFinite(row.evaluated) ? row.evaluated : 0) + " из " + RANK_MAX + " критериев", "detail"));
+  } else {
+    block.append(add(element("span", undefined, "rank-score"), element("b", "—"), element("span", "/" + RANK_MAX)),
+      element("span", "критерии не оценены", "detail"));
+  }
+  return block;
+}
+function rankingTable(rows, report, showPlace = false) {
+  const headers = ["Кандидат", "Исследования", "Балл досье", "Статус отбора", "Досье"];
+  return table(showPlace ? ["Место", ...headers] : headers, rows.map(row => {
+    const {candidate, text, shortlisted, place, alias_of: alias} = row;
+    return [...(showPlace ? [cell("rank-place", element("b", String(place)))] : []),
+      cell("", element("b", row.title || candidate.name, "rank-name"),
+        alias ? element("span", "То же вещество, что " + alias, "detail") : null),
+      cell("", rankClinical(row)),
+      cell("", rankDevelopment(row)),
+      cell("verdict-cell", pill(text || "Нужны данные для решения",
+        shortlisted || row.verdict?.stop ? verdictTone(text) : "neutral")),
+      buttonCell(rankCardButton(row, report))];
+  }), "compact ranking-table" + (showPlace ? " ranked" : ""));
+}
 function rankingSummary(report) {
   const rows = rankedCandidates(report);
-  const evaluated = rows.filter(row => row.verdict);
-  const top = rows.filter(row => row.shortlisted).slice(0, 3);
-  const registered = rows.filter(row => row.candidate.market?.status === "registered").length;
+  const eligible = rows.filter(row => row.shortlisted);
+  const isRegistered = row => row.group === 3 || row.candidate.market?.status === "registered";
+  const registered = rows.filter(isRegistered);
+  const excluded = rows.filter(row => row.group === 2);
+  const pending = rows.filter(row => !row.shortlisted && row.group !== 2 && !isRegistered(row));
   const open = element("button", "Открыть отчёт прогона", "btn");
   open.type = "button";
   open.addEventListener("click", () => openRun(report.id));
   const summary = add(element("div"), add(element("p"), element("b", period(report.start, report.end)),
-    element("span", " · кандидатов " + rows.length + " · зарегистрированы в РФ " + registered
-      + " · есть оценка по досье " + evaluated.length, "sub")));
-  if (top.length) {
-    summary.append(element("h3", "До трёх кандидатов к рассмотрению"), add(element("div", undefined, "ranking-top"),
-      ...top.map(({candidate, verdict}, index) => add(element("article"),
-        element("b", (index + 1) + ". " + candidate.name), element("p", signed(verdict.total) + " баллов"),
-        pill(verdict.text, verdictTone(verdict.text))))));
-  } else {
-    summary.append(element("p", "Нет кандидатов, прошедших отбор новых препаратов за этот период.", "sub"));
-  }
-  if (rows.length) summary.append(element("p",
-    "Приоритет проверки показывает, где больше данных для следующего шага. В карточке видны баллы за фазу, записи реестров и публикации. Для рекомендации нужны ГРЛС, проверка патентов и оценка по досье.",
-    "sub"));
-  const byLine = rows.map(({candidate, verdict, place, text, total, evaluated, shortlisted, publications, priority}) => {
-    const button = verdict ? openCardButton(candidate.card, candidate.name, text) : element("button", "Открыть карточку", "btn");
-    if (!verdict) {
-      button.type = "button";
-      button.addEventListener("click", () => openRegistryDossier(candidate, report));
+    element("span", " · записей " + rows.length + " · зарегистрированы в РФ "
+      + registered.filter(row => !row.alias_of).length, "sub")));
+  summary.append(element("h3", "Рекомендованы к разработке"));
+  if (eligible.length) {
+    summary.append(add(element("div", undefined, "ranking-top"), ...eligible.slice(0, 3).map(row =>
+      add(element("article"), element("b", row.place + ". " + (row.title || row.candidate.name), "rank-name"),
+        rankDevelopment(row), rankClinical(row), rankCardButton(row, report)))));
+    if (eligible.length > 3) {
+      summary.append(add(element("details", undefined, "rank-details"),
+        element("summary", "Все рекомендации (" + eligible.length + ")"), rankingTable(eligible, report, true)));
     }
-    const coverage = typeof evaluated === "number" ? evaluated + " из 12 критериев" : "";
-    return [place ? String(place) : "—",
-      add(cell("", element("b", candidate.name)), element("span", (candidate.studies || []).length + " исслед. за период"
-        + (publications ? " · PubMed: " + publications : ""), "detail")),
-      cell("verdict-cell", pill(text || "Нужны данные для решения", shortlisted ? verdictTone(text) : "neutral")),
-      add(cell("", element("b", priorityLabel(priority))),
-        priority?.reason ? element("span", priority.reason, "detail") : null),
-      add(cell("", element("b", Number.isFinite(total) ? signed(total) : "—")),
-        coverage ? element("span", coverage, "detail") : null),
-      candidate.market?.label || "Не проверялась", buttonCell(button)];
-  });
-  if (byLine.length) summary.append(evidenceControls(report, () => loadRanking(report.id)),
-    table(["Место", "Кандидат", "Решение по отбору", "Приоритет проверки", "Балл досье", "Регистрация в РФ", "Досье"], byLine, "compact ranking-table"));
+  } else {
+    summary.append(element("p", "В этом выпуске пока нет кандидатов, прошедших отбор. Для рекомендации нужны от +5 баллов, оценка от 10 критериев и регуляторный допуск.", "notice"));
+  }
+  for (const [label, group] of [["Недостаточно данных", pending], ["Исключены из отбора", excluded], ["Зарегистрированы в РФ", registered]]) {
+    if (group.length) summary.append(add(element("details", undefined, "rank-details"),
+      element("summary", label + " (" + group.length + " записей)"), rankingTable(group, report)));
+  }
+  if (rows.length) summary.append(evidenceControls(report, () => loadRanking(report.id)));
   summary.append(add(element("div", undefined, "actions status"), open, excelButtons(report)));
   return summary;
 }
@@ -452,7 +499,7 @@ function evidenceControls(report, refresh) {
   if (evidence) {
     const entries = Object.values(evidence.candidates || {});
     status.textContent = "Публикации найдены для " + entries.filter(entry => entry.publications?.length).length
-      + " из " + entries.length + " кандидатов с неполным досье."
+      + " из " + entries.length + " кандидатов."
       + (evidence.model === "failed" ? " Ссылки сохранены. Модель не подготовила выдержки."
          : evidence.model === "partial" ? " Модель обработала часть аннотаций. Можно повторить поиск." : "");
   }
@@ -1005,8 +1052,8 @@ function areaBody(report) {
   const limits = report.limits || {};
   box.append(add(element("div"), element("h2", "Кандидаты"),
     element("p", count + " молекул в записях периода · " + (shortlist.length
-      ? "нет регистрации в РФ и действующих патентов: " + shortlist.join(", ")
-      : "молекул без регистрации и действующих патентов не найдено")
+      ? "рекомендованы к разработке: " + shortlist.join(", ")
+      : "кандидатов, прошедших отбор к разработке, пока нет")
       + (report.trials_skipped ? " · отсеяно исследований без препарата: " + report.trials_skipped : "")
       + (limits.registration && count > limits.registration
         ? " · регистрация проверена у первых " + limits.registration + " по числу исследований" : ""), "sub")));
@@ -1128,9 +1175,49 @@ function showCard(card, title, sourceDetails = null) {
   $("card-caption").textContent = card.preliminary ? "Предварительная карточка препарата" : "Карточка препарата по методике";
   const body = $("card-body");
   body.replaceChildren();
-  if (card.priority) body.append(priorityDetails(card.priority));
+  if (card.coverage) {
+    const {fields, verified, scenario} = card.coverage;
+    body.append(element("p", "Поля карточки: " + (verified + scenario) + " из " + fields + " · "
+      + verified + " по источникам · " + scenario + " сценарных", "notice"));
+  }
+  if (card.assessment) {
+    const scored = card.molecule_scores.filter(item => Number.isFinite(item.score));
+    const count = card.molecule_scores.length;
+    const coverage = scored.length + " из " + count + " (" + Math.round(100 * scored.length / count) + " %)";
+    const sum = Number.isFinite(card.verdict.total) ? "Подтверждённая сумма " + signed(card.verdict.total) : "Балл не рассчитан";
+    const assessment = add(element("section", undefined, "section"), element("h3", "Оценка разработки"),
+      element("p", sum + ". Оценено " + coverage + ".", "sub"),
+      element("p", card.verdict.text, card.verdict.stop ? "notice" : "sub"),
+      element("p", "Порог рекомендации — +" + card.assessment.minimum_score + " при оценке от "
+        + card.assessment.minimum_evaluated + " критериев.", "sub"));
+    if (card.score_scenarios?.length) {
+      assessment.append(table(["Сценарий", "Выручка, млн ₽", "Баллы за продажи", "Сумма по шкале", "Критерии со сценарием"],
+        card.score_scenarios.map(item => [item.label, fmt(item.sales_rub / 1e6, 1), signed(item.sales_points),
+          signed(item.total), (item.evaluated ?? scored.length + 1) + " из " + count])));
+    }
+    body.append(assessment);
+  }
   const patientTable = rows => table(["Показатель", "Значение", "Основание"], rows.map(item =>
     [item.label, item.value, item.url ? cell("", link(item.source, item.url)) : item.source || "—"]));
+  if (card.clinical_profile) {
+    const {result, safety, phase} = card.clinical_profile;
+    body.append(add(element("section", undefined, "section"), element("h3", "Эффективность, безопасность и стадия"),
+      patientTable([[result.label, result], ["Безопасность", safety], ["Стадия исследований", phase]]
+        .map(([label, fact]) => ({label, value: fact.detail, source: fact.source, url: fact.url})))));
+  }
+  if (card.treatment_costs?.length) {
+    body.append(add(element("section", undefined, "section"), element("h3", "Стоимость курса · ориентиры по открытым ценам"),
+      element("p", "Российские цены относятся к услугам клиник, зарубежные — к флакону. Расчёт использует медиану введений из исследования. "
+        + "Для выручки в РФ нужны цена реализации, число подходящих пациентов, доля рынка и доступность поставок.", "sub"),
+      patientTable(card.treatment_costs)));
+  }
+  if (card.development_inputs?.length) {
+    body.append(add(element("section", undefined, "section"), element("h3", "Сценарий развития в РФ"),
+      element("p", "Воронка и выручка рассчитаны помесячно. Доля рынка, цена и перенос зарубежных долей на РФ — допущения.", "sub"),
+      patientTable(card.development_inputs)));
+  }
+  if (card.priority) body.append(add(element("details", undefined, "section"), element("summary", "Приоритет проверки"),
+    priorityDetails(card.priority)));
   if (card.patient_funnel?.length) {
     body.append(element("h3", "Воронка пациентов в РФ"), patientTable(card.patient_funnel));
   }
@@ -1143,8 +1230,9 @@ function showCard(card, title, sourceDetails = null) {
   sheet.append(sheetRow(["Показатель", "Значение", "Источники и основания"], "column-head"));
   sheet.append(sheetRow(["Нозология", card.molecule.nosology, "Досье молекулы"]));
   sheet.append(sheetRow(["Старт продаж в РФ", card.launch, card.launch_source]));
-  if (card.registration) sheet.append(sheetRow(["Регистрация в РФ", card.registration.text, card.registration.source]));
-  sheet.append(sheetRow(["Патентная оценка", card.patent.text, card.patent.source]));
+  for (const [info, label] of [[card.registration, "Регистрация в РФ"], [card.patent, "Патентная оценка"]]) {
+    if (info) sheet.append(sheetRow([label, info.text, info.url ? link(info.source, info.url) : info.source]));
+  }
   let block = -1;
   for (const item of card.rows) {
     if (item.block !== block) {
@@ -1155,9 +1243,8 @@ function showCard(card, title, sourceDetails = null) {
     sheet.append(sheetRow([item.number + ") " + item.label, item.value, basis]));
   }
   const scoreMessage = card.preliminary
-    ? (card.verdict.evaluated ? " Предварительная сумма " + signed(card.verdict.total) + "." : " Балл пока не рассчитан.")
-      + " Оценено " + card.verdict.evaluated
-      + " из 12 критериев. Прочерк означает, что критерий ещё не оценён."
+    ? (card.verdict.evaluated ? " Подтверждённая сумма " + signed(card.verdict.total) + "." : " Подтверждённых баллов пока нет.")
+      + " Подтверждено " + card.verdict.evaluated + " из 12 критериев."
     : " Сумма " + signed(card.verdict.total) + " по 12 условиям. Значений по источникам " + card.counts.sourced
       + ", с пометкой «допущение» " + card.counts.assumptions + ", не указано " + card.counts.not_stated + ".";
   body.append(sheet, add(element("p", undefined, "status"), pill(card.verdict.text, verdictTone(card.verdict.text)),
@@ -1165,7 +1252,7 @@ function showCard(card, title, sourceDetails = null) {
   if (card.evidence) {
     const {state, publications, query} = card.evidence;
     const notes = {empty: "По запросу публикации по этой области не найдены.",
-      skipped: "Поиск не выполнялся для общего названия вмешательства или за пределами лимита.",
+      skipped: "Поиск не выполнялся для общего названия вмешательства.",
       failed: "PubMed не ответил на запрос.",
       unavailable: "Сведения о найденных записях PubMed не удалось получить."};
     const literature = add(element("section", undefined, "section"), element("h3", "Публикации PubMed"));
@@ -1175,7 +1262,7 @@ function showCard(card, title, sourceDetails = null) {
         element("span", ["PMID " + paper.pmid, paper.year, ...(paper.types || [])].filter(Boolean).join(" · "), "detail"));
       for (const finding of paper.findings || (paper.finding ? [paper.finding] : [])) {
         const label = {mechanism: "Механизм действия", clinical: "Общая выживаемость",
-          response: "Результат исследования", duration: "Длительность лечения"}[finding.topic];
+          response: "Результат исследования", duration: "Длительность лечения", safety: "Безопасность"}[finding.topic];
         citation.append(element("p", label + " — «" + finding.quote + "»", "sub"));
       }
       literature.append(citation);
@@ -1200,7 +1287,11 @@ function showCard(card, title, sourceDetails = null) {
   }
   body.append(element("h3", "Оценка по досье"));
   body.append(table(["Условие", "Плюс", "Минус", "Оценка", "Основание"], [
-    ...card.molecule_scores.map(item => { const rule = (reference.molecule_rules || {})[item.code] || []; return [item.title, rule[1] || "—", rule[2] || "—", score(item.score), item.basis || "Нет данных"]; }),
+    ...card.molecule_scores.map(item => {
+      const rule = (reference.molecule_rules || {})[item.code] || [];
+      const basis = item.url ? link(item.basis, item.url) : item.basis || "Нет данных";
+      return [item.title, rule[1] || "—", rule[2] || "—", score(item.score), basis];
+    }),
     ["Сумма", "—", "—", Number.isFinite(card.verdict.total) ? signed(card.verdict.total) : "—", card.verdict.text]]));
   if (card.note) body.append(element("p", "Заметка досье: " + card.note, "sub"));
   if (sourceDetails) body.append(add(element("details"), element("summary", "Записи реестров и исследования"), sourceDetails));
@@ -1211,9 +1302,31 @@ function showCard(card, title, sourceDetails = null) {
 // --- Источники ---------------------------------------------------------------
 
 function tile(label, value) { return add(element("div", undefined, "card tile"), element("span", label), element("strong", String(value))); }
+// Свои сайты: пользователь вносит ссылку, радар читает её только после появления адаптера в реестре скилла.
+$("add-source").addEventListener("click", () => { $("source-error").hidden = true; $("source-dialog").showModal(); });
+$("source-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget, data = new FormData(form), button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  try {
+    catalog.custom = (await api("/api/sources/custom", {name: String(data.get("name")).trim(), url: String(data.get("url")).trim()})).custom;
+    form.reset(); $("source-dialog").close(); $("own-source-error").hidden = true; renderSources();
+  } catch (error) {
+    $("source-error").textContent = error.message; $("source-error").hidden = false;
+  } finally { button.disabled = false; }
+});
+async function removeSource(id) {
+  try {
+    catalog.custom = (await api("/api/sources/custom/remove", {id})).custom;
+    $("own-source-error").hidden = true; renderSources();
+  } catch (error) {
+    $("own-source-error").textContent = error.message; $("own-source-error").hidden = false;
+  }
+}
 function renderSources() {
+  const own = catalog.custom || [];
   $("source-tiles").replaceChildren(tile("Источников в реестре", catalog.total), tile("Читаются скриптом", catalog.readable),
-    tile("Требуют отдельного доступа или адаптера", catalog.blocked));
+    tile("Требуют отдельного доступа или адаптера", catalog.blocked), tile("Свои сайты", own.length));
   $("source-legend").replaceChildren(...Object.keys(ACCESS).map(key => pill(ACCESS[key][0], ACCESS[key][1])));
   const list = $("sources-list");
   list.replaceChildren();
@@ -1238,6 +1351,17 @@ function renderSources() {
     }
     if (item.notes) row.append(add(element("details"), element("summary", "Что отдаёт и ограничения"), element("p", item.notes, "sub")));
     list.append(row);
+  }
+  list.append(element("h3", "Свои сайты"));
+  if (!own.length) list.append(element("p", "Своих сайтов пока нет. Радар не читает их, пока не готов адаптер в реестре скилла.", "sub"));
+  for (const item of own) {
+    const remove = element("button", "Убрать", "btn");
+    remove.type = "button";
+    remove.addEventListener("click", () => removeSource(item.id));
+    list.append(add(element("div", undefined, "source"),
+      add(element("div", undefined, "rowline"), element("b", item.name), pill("Нужен адаптер", "neutral"), remove),
+      add(element("p", undefined, "status"), link(item.url, item.url),
+        element("span", "Добавлен " + String(item.added || "").split("-").reverse().join("."), "detail"))));
   }
 }
 

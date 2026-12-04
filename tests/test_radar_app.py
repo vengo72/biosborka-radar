@@ -24,7 +24,7 @@ CARD_FILE, LOST_FILE = "c" * 32 + ".xlsx", "e" * 32 + ".xlsx"
 EXCEL_NAME = "Радар_Рак предстательной железы_2026-11-22_2026-11-28.xlsx"
 CARD_FILE_NAME = "Карточка_Доцетаксел_2026-12-04.xlsx"
 DEMO_WORDS = ("samples", "демо", "макет", "учебные", "Высокий приоритет", "economics.json", "Расписание",
-              "Добавить сайт", "Собрать данные", "Уточнить по протоколу")
+              "Собрать данные", "Уточнить по протоколу")    # «Добавить сайт» возвращено по просьбе владельца
 
 
 def area_report(**extra):
@@ -569,6 +569,32 @@ def test_sources_and_dossiers_routes(server, monkeypatch):
     assert call_json(server, "GET", "/api/dossiers") == (200, [{"id": "abiraterone", "title": "Абиратерон"}])
 
 
+def test_own_sites_are_kept_as_a_list_without_an_adapter(server, monkeypatch):
+    monkeypatch.setattr(live_radar, "ROOT", server.app_root)
+    add = lambda body: call_json(server, "POST", "/api/sources/custom", body)
+    status, answer = add({"name": "  Реестр испытаний ", "url": "https://example.org/registry?lang=ru"})
+    item = answer["custom"][0]
+    assert status == 200 and (item["name"], item["url"]) == ("Реестр испытаний", "https://example.org/registry?lang=ru")
+    assert re.fullmatch(r"custom-[a-f0-9]{12}", item["id"]) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", item["added"])
+    assert call_json(server, "GET", "/api/sources")[1]["custom"] == answer["custom"]
+    for body, message in (({"name": "Повтор", "url": "https://example.org/registry?lang=ru"}, "Такой источник уже добавлен."),
+                          ({"name": " ", "url": "https://example.org"}, "Укажите название до 80 знаков."),
+                          ({"name": "Сайт", "url": "javascript:alert(1)"}, "Введите публичную ссылку HTTP или HTTPS."),
+                          ({"name": "Сайт", "url": "https://user:pass@example.org"}, "Введите публичную ссылку HTTP или HTTPS."),
+                          ({"name": "Сайт"}, "Для своего источника нужны название и ссылка.")):
+        assert add(body) == (400, {"error": message})
+    assert add({"name": "Сайт", "url": "https://example.org"})[0] == 200
+    assert call_json(server, "POST", "/api/sources/custom", {"name": "Сайт", "url": "https://example.org/2"}, origin=False) == (
+        403, {"error": "Обновите страницу программы и повторите запрос."})
+    stored = json.loads((server.data_root / "custom-sources.json").read_text(encoding="utf-8"))
+    assert [entry["url"] for entry in stored] == [item["url"], "https://example.org"]
+    removed = call_json(server, "POST", "/api/sources/custom/remove", {"id": item["id"]})
+    assert removed[0] == 200 and [entry["url"] for entry in removed[1]["custom"]] == ["https://example.org"]
+    assert call_json(server, "POST", "/api/sources/custom/remove", {"id": item["id"]}) == (
+        400, {"error": "Такого источника нет в списке."})
+    assert call_json(server, "GET", "/api/sources")[1]["custom"] == removed[1]["custom"]
+
+
 def test_collect_route_shows_progress_and_refuses_a_second_run(server, monkeypatch):
     started, release, answers = threading.Event(), threading.Event(), []
 
@@ -780,12 +806,12 @@ def test_installer_packs_what_the_program_opens_at_runtime():
     text = INSTALLER.read_text(encoding="utf-8")
     packed = set(re.findall(r"'([^']+)'", re.search(r"\$package = @\((.+?)\n\)", text, re.S)[1]))
     assert packed == {"radar_app.py", "radar_codex.py", "radar_dossier.py", "live_radar.py",
-                      "radar-interface.html", "radar-icon.ico", "requirements.txt", "Set-WeeklyRadar.ps1", "radar_evidence.py",
+                      "radar-interface.html", "radar-icon.ico", "requirements.txt", "Set-WeeklyRadar.ps1", "radar_evidence.py", "radar_economics.py",
                       ".env.example", ".agents\\skills\\source-parsers\\scripts", "src\\molecule_card",
                       "knowledge\\dossiers", "knowledge\\radar-molecules.json", "knowledge\\dossier-evidence.json"}
     assert all(Path(radar_app.ROOT).joinpath(*name.split("\\")).exists() for name in packed)
-    assert "'BiosborkaRadar\\app-20261204-multi-area'" in text and "Copy-PackageItem $PSScriptRoot 'examples' $InstallRoot" in text
-    assert "radar_economics" not in text and "'docs'" not in text       # внутренние документы в сборку не входят
+    assert "'BiosborkaRadar\\app-20261204-development-criteria'" in text and "Copy-PackageItem $PSScriptRoot 'examples' $InstallRoot" in text
+    assert "'docs'" not in text       # внутренние документы в сборку не входят
 
 
 @pytest.mark.skipif(os.name != "nt" or not shutil.which("powershell"), reason="установщик — PowerShell под Windows")

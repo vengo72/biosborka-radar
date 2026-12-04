@@ -1,5 +1,102 @@
 {
   "prostate": {
+    "active_composition": [
+      {
+        "names": ["Ifinatamab deruxtecan", "I-DXd", "DS-7300"],
+        "detail": "Конъюгат антитела к B7-H3 с активным компонентом DXd.",
+        "source": "NCI Drug Dictionary, Ifinatamab deruxtecan",
+        "url": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ifinatamab-deruxtecan"
+      },
+      {
+        "names": ["Rinzimetostat", "ORIC-944"],
+        "formula": "C26H25FN6O",
+        "cid": 155788096
+      },
+      {
+        "names": ["Luxdegalutamide", "JSB462", "ARV-766"],
+        "formula": "C45H54FN7O6",
+        "cid": 156504141
+      },
+      {
+        "names": ["Tulmimetostat", "DZR123"],
+        "formula": "C28H36ClN3O5S",
+        "cid": 155590998
+      },
+      {
+        "names": ["RO7656594"],
+        "formula": "C45H51ClN8O5",
+        "cid": 169012814
+      },
+      {
+        "names": ["SX-682"],
+        "formula": "C19H14BF4N3O4S",
+        "cid": 90467234
+      },
+      {
+        "names": ["Saruparib", "AZD5305"],
+        "formula": "C22H26N6O2",
+        "cid": 155586901
+      },
+      {
+        "names": ["Opevesostat", "ODM-208", "MK-5684"],
+        "formula": "C21H26N2O5S",
+        "cid": 135151902
+      },
+      {
+        "names": ["Sacituzumab tirumotecan", "SKB264", "MK-2870"],
+        "detail": "Конъюгат антитела к TROP2 с тирумотеканом.",
+        "source": "FDA GSRS, UNII 3DV5TD1VL3",
+        "url": "https://precision.fda.gov/uniisearch/srs/unii/3DV5TD1VL3"
+      },
+      {
+        "names": ["Zanzalintinib", "XL092"],
+        "formula": "C29H25FN4O5",
+        "cid": 139350422
+      },
+      {
+        "names": ["PDS01ADC", "NHS-IL12", "M9241"],
+        "detail": "В протоколе препарат обозначен как исследуемый иммуноцитокин NHS-IL12.",
+        "source": "NIH Clinical Center, протокол 001556-C, Investigational Drug(s)",
+        "url": "https://clinicalstudies.info.nih.gov/protocoldetails.aspx?id=001556-C&query=0"
+      }
+    ],
+    "phases": [
+      {
+        "names": ["Saruparib", "AZD5305"],
+        "phase": "III",
+        "published": "2026-04-14",
+        "source": "EvoPAR-Prostate01, публикация протокола",
+        "url": "https://doi.org/10.1080/14796694.2026.2655433"
+      },
+      {
+        "names": ["Opevesostat", "ODM-208", "MK-5684"],
+        "phase": "III",
+        "published": "2026-01-01",
+        "source": "OMAHA-003 и OMAHA-004, публикация протоколов",
+        "url": "https://doi.org/10.1080/14796694.2025.2595914"
+      },
+      {
+        "names": ["Zanzalintinib", "XL092"],
+        "phase": "II",
+        "published": "2026-12-03",
+        "source": "NCI-2026-06911, протокол в мКРРПЖ, проверено 03.12.2026",
+        "url": "https://www.cancer.gov/research/participate/clinical-trials-search/v?id=NCI-2026-06911"
+      },
+      {
+        "names": ["LY4257496"],
+        "phase": "I",
+        "published": "2026-12-03",
+        "source": "Lilly Oncology, протокол OMNIRAY, когорта мКРРПЖ",
+        "url": "https://www.lillyoncologypipeline.com/molecule/Gastrin-Releasing-Peptide-Receptor-Radioligand/"
+      },
+      {
+        "names": ["TriAdeno vaccine"],
+        "phase": "II",
+        "published": "2026-12-03",
+        "source": "NCI-2026-03671, протокол при локализованном РПЖ",
+        "url": "https://www.cancer.gov/research/participate/clinical-trials-search/v?id=NCI-2026-03671"
+      }
+    ],
     "population": [
       {
         "label": "Впервые выявленные опухоли C61 в России",
@@ -30,16 +127,949 @@
           "11": "Один флакон на введение. В схеме VISION — до шести введений на курс, с интервалом шесть недель."
         },
         "composition_known": true,
+        "criteria": [
+          {
+            "code": "formulation",
+            "field": "5",
+            "score": -1,
+            "detail": "Лекарственная форма требует калибровки радиоактивности к моменту введения. Срок годности 120 часов с момента калибровки. По методике проекта форма оценена как сложная.",
+            "source": "EMA, Pluvicto, характеристика препарата, § 2 и 6.3–6.5",
+            "url": "https://www.ema.europa.eu/en/documents/product-information/pluvicto-epar-product-information_en.pdf#page=17"
+          },
+          {
+            "code": "production",
+            "field": "6",
+            "score": -1,
+            "detail": "В отчёте регулятора описаны специальный контроль радиохимической чистоты и измерение активности готовой серии. Производственная площадка в РФ требует отдельной проверки.",
+            "source": "EMA, Pluvicto, отчёт об оценке, стр. 19, производство и контроль препарата",
+            "url": "https://www.ema.europa.eu/en/documents/assessment-report/pluvicto-epar-public-assessment-report_en.pdf#page=19"
+          }
+        ],
         "source": "EMA, Pluvicto, характеристика препарата, § 2, 4.2, 5.1, 6.1, 6.5–6.6",
         "url": "https://www.ema.europa.eu/en/documents/product-information/pluvicto-epar-product-information_en.pdf"
       }
+    ],
+    "treatment_costs": [
+      {
+        "names": ["Pluvicto", "Lutetium Lu 177 Vipivotide Tetraxetan"],
+        "first_report_end": "2026-12-03",
+        "median_cycles": {
+          "value": 5,
+          "range": "1–6 в VISION",
+          "source": "CADTH, клинический обзор VISION, табл. 14",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594372/pdf/Bookshelf_NBK594372.pdf#page=63"
+        },
+        "procurement": {
+          "label": "ЕИС, закупка в РФ",
+          "value": "Проверка 04.12.2026 по названию «Плувикто» и МНН не дала цены готового флакона. Найдены позиции химического предшественника и лабораторного стандарта.",
+          "source": "ЕИС, контракт 1772407516225000245, позиции 5–6",
+          "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=1772407516225000245"
+        },
+        "references": [
+          {
+            "label": "РФ, платная услуга ¹⁷⁷Lu-ПСМА",
+            "per_cycle": 588000,
+            "currency": "₽",
+            "unit": "введение",
+            "source": "Hadassah Medical Moscow, A07.30.003.052, проверено 04.12.2026",
+            "url": "https://hadassah.moscow/services/pet-kt/"
+          },
+          {
+            "label": "РФ, платная услуга ¹⁷⁷Lu-ПСМА",
+            "per_cycle": 667700,
+            "currency": "₽",
+            "unit": "введение",
+            "source": "НМИЦ онкологии им. Н. Н. Блохина, A07.30.003.008.001, проверено 04.12.2026",
+            "url": "https://www.ronc.ru/platnye-uslugi/prays-list-uslug/"
+          },
+          {
+            "label": "Великобритания, публичная цена Pluvicto",
+            "per_cycle": 20000,
+            "currency": "GBP",
+            "unit": "флакон без НДС",
+            "source": "NICE TA930, § 2.3, представление производителя",
+            "url": "https://www.nice.org.uk/guidance/ta930/resources/lutetium177-vipivotide-tetraxetan-for-treating-psmapositive-hormonerelapsed-metastatic-prostate-cancer-after-2-or-more-treatments-pdf-82615601351365#page=6"
+          },
+          {
+            "label": "Канада, заявленная цена Pluvicto",
+            "per_cycle": 27000,
+            "currency": "CAD",
+            "unit": "флакон",
+            "source": "CADTH, обзор возмещения, табл. 3",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK596311/table/t03/"
+          }
+        ]
+      }
+    ],
+    "development": [
+      {
+        "names": ["Opevesostat", "ODM-208", "MK-5684"],
+        "first_report_end": "2026-12-03",
+        "cohort": "Метастатический кастрационно-резистентный РПЖ после ингибитора андрогенного сигнала и таксанов",
+        "criterion_facts": {
+          "pool": {
+            "score": 1,
+            "basis": "Рак предстательной железы — не орфанное показание: 68 975 новых случаев C61 в РФ за 2025 г. Пул конкретной линии рассчитан в сценарии (п. 7).",
+            "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+          },
+          "composition": {"score": 1, "field": "5"},
+          "substance": {"score": -1, "field": "4"},
+          "formulation": {
+            "score": -1,
+            "basis": "Для низкодозовой формы описаны химическая нестабильность и необходимость подбора состава для её контроля.",
+            "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2025-10-29/patents/EP4465973NWB1/document.pdf#page=2"
+          },
+          "production": {"score": -1, "field": "6"},
+          "efficacy": {
+            "score": -1,
+            "basis": "В CYPIDES подтверждён ответ по ПСА в одногрупповом исследовании. Сравнительный выигрыш по общей выживаемости не установлен. Для OMAHA-003 и OMAHA-004 опубликован дизайн РКИ.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12977254/"
+          },
+          "competitors": {
+            "score": 1,
+            "basis": "В ГРЛС на 04.12.2026 по «опевесостат» и «ODM-208» не найдены регистрации с тем же веществом.",
+            "url": "https://grls.rosminzdrav.ru/GRLS.aspx"
+          },
+          "orphan_list": {"score": 0, "field": "14а"},
+          "zhnvlp": {"score": 0, "field": "14б"},
+          "sources": {"score": 0, "basis": "Для клиники, снабжения и производства указаны первичные источники. Российские объёмы и цена выделены как сценарий."}
+        },
+        "registration": {
+          "text": "В ГРЛС по «опевесостат» и «ODM-208» регистрация не найдена 04.12.2026.",
+          "source": "ГРЛС, два проверенных запроса через source-parsers",
+          "url": "https://grls.rosminzdrav.ru/GRLS.aspx"
+        },
+        "patent": {
+          "text": "EA039309B1 (WO2018115591) действует в РФ. Реестровый срок до 21.12.2037. Структура опевесостата совпадает с соединением в документе семейства.",
+          "source": "ЕАПВ, патент 039309, статус RU ACTIVE на 04.12.2026. Сопоставлены семейство, EP 4465973 B1, § 2, и идентификатор вещества FDA.",
+          "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/039309?ipType=InventionPatentCase",
+          "active_in_rf_until": "2037-12-21"
+        },
+        "facts": {
+          "1": {
+            "value": "Перорально ингибирует CYP11A1, фермент первого этапа синтеза стероидов. В протоколе исследования предусмотрена заместительная терапия гормонами.",
+            "source": "CYPIDES и проект OMAHA, фармакология и схема",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12977254/"
+          },
+          "3": {
+            "value": "Молекулу разработала Orion, глобальные исключительные права лицензированы MSD. Для сравнения в OMAHA используют абиратерон или энзалутамид по предыдущему лечению.",
+            "source": "MSD и Orion, раскрытие исключительной лицензии",
+            "url": "https://www.msd.com/news/msd-and-orion-announce-mutual-exercise-of-option-providing-msd-global-exclusive-rights-to-opevesostat-an-investigational-cyp11a1-inhibitor-for-the-treatment-of-metastatic-castration-resistant-prostate-cancer/"
+          },
+          "4": {
+            "value": "Orion раскрыла собственное производство и поставку продукта MSD. Такой эксклюзивный канал создаёт зависимость. Подтверждённой альтернативной цепочки для активного вещества в РФ в проверенных материалах пока нет.",
+            "source": "Orion, презентация Q3 2026, условия лицензии, поставка продукта",
+            "url": "https://www.orionpharma.com/4ab1d8/globalassets/investors/reports-and-presentations/2026/orion-investor-presentation-handout-q3-2026.pdf#page=54"
+          },
+          "5": {
+            "value": "Химическая структура опевесостата подтверждена FDA. Патент Orion раскрывает составы опытной формы для приёма внутрь и проблему стабильности. Состав будущей коммерческой упаковки требует сверки после регистрации.",
+            "source": "FDA UNII 1Z7MAV4KQC и EP 4465973 B1, §§ 1–8 и примеры",
+            "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2025-10-29/patents/EP4465973NWB1/document.pdf#page=2"
+          },
+          "6": {
+            "value": "Публикация Orion описывает отдельный контроль стабильности и однородности малой дозы, в том числе при влажной грануляции и контроле состава гранул. Для воспроизведения нужны соответствующие данные о стабильности и качестве.",
+            "source": "EP 4465973 B1, §§ 35–40, особенности изготовления формы",
+            "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/2025-10-29/patents/EP4465973NWB1/document.pdf#page=6"
+          },
+          "8": {
+            "value": "В OMAHA-003 контроль включает абиратерон после другого ARPI или энзалутамид после абиратерона. Доли рынков для целевой линии в РФ не измерены.",
+            "source": "OMAHA-003, дизайн рандомизированного исследования",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12977254/"
+          },
+          "11": {
+            "value": "В OMAHA-003 опевесостат изучается по 5 мг дважды в день на фоне заместительной терапии. В пересчёте на условную упаковку это 56 единиц по 5 мг за 28 дней.",
+            "source": "OMAHA-003, методы и исследуемые вмешательства",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12977254/"
+          },
+          "14а": {
+            "value": "мКРРПЖ после ARPI и таксанов не выделен как орфанное показание. Позиции с C61 относятся к другим редким формам.",
+            "source": "Перечень Минздрава от 13.10.2026, строки 37 и 39",
+            "url": "https://www.garant.ru/products/ipo/prime/doc/415026983/"
+          },
+          "14б": {
+            "value": "Опевесостат отсутствует в проверенном перечне ЖНВЛП. В перечне есть абиратерон и энзалутамид.",
+            "source": "ЖНВЛП, приложение к распоряжению Правительства РФ № 3867-р, L02",
+            "url": "https://www.spbvb.ru/images/docs/zhnvlp.pdf"
+          },
+          "14в": {
+            "value": "Для клинического компаратора абиратерона подтверждён канал закупки по 44-ФЗ. Закупочный статус исследуемого опевесостата в РФ пока не подтверждён.",
+            "source": "ЕИС, контракт 2616502353026000782",
+            "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=2616502353026000782"
+          }
+        },
+        "scenario": {
+          "name": "Opevesostat, условный запуск в мКРРПЖ после ARPI и таксанов",
+          "incidence": {
+            "value": 68975,
+            "source": "МНИОИ им. П.А. Герцена, сборник за 2025 г., табл. 21, C61",
+            "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+          },
+          "eligibility": {
+            "steps": [
+              {"name": "Переход в мКРРПЖ", "share": 0.28},
+              {"name": "От двух линий терапии мКРРПЖ", "share": 0.285},
+              {"name": "Предыдущие ARPI и доцетаксел", "share": 0.718}
+            ],
+            "source": "Перенос канадского сценария CADTH на годовые старты в РФ без фильтра ПСМА. Это ориентир для поздней линии, включение в OMAHA-003 требует отдельного анализа.",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK594369/table/t15b/"
+          },
+          "schedule": {
+            "duration_months": 4.4,
+            "unit_days": 28,
+            "source": "CYPIDES, фаза II, медиана лечения 4,4 мес. В сценарии использована экспоненциальная кривая удержания и условная упаковка на 28 дней.",
+            "url": "https://doi.org/10.1056/EVIDoa2300171"
+          },
+          "share": 0.05,
+          "price": {
+            "provider_tariff_rub": 56000,
+            "net_fraction": 0.5,
+            "label": "56 000 ₽ за 28 дней абиратерона (112 табл. × 500 ₽)",
+            "source": "ЕИС, контракт на клинический компаратор. Режим 1000 мг/сут из OMAHA-003. Доля 50 % — проверка чувствительности, затраты на сопутствующие лекарства отдельно.",
+            "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=2616502353026000782"
+          }
+        }
+      },
+      {
+        "names": ["Saruparib", "AZD5305"],
+        "first_report_end": "2026-12-03",
+        "cohort": "Метастатический гормоночувствительный РПЖ в первой линии в сочетании с АДТ и ARPI",
+        "criterion_facts": {
+          "pool": {
+            "score": 1,
+            "basis": "Рак предстательной железы — не орфанное показание: 68 975 новых случаев C61 в РФ за 2025 г. Пул конкретной линии рассчитан в сценарии (п. 7).",
+            "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+          },
+          "composition": {"score": 1, "field": "5"},
+          "substance": {"score": -1, "field": "4"},
+          "formulation": {
+            "score": 1,
+            "basis": "Для исследовательской таблетки описаны обычное высвобождение, фармакопейные вспомогательные вещества и быстрое растворение в стандартном тесте.",
+            "url": "https://patents.google.com/patent/WO2025153668A1/en"
+          },
+          "production": {"score": 1, "field": "6"},
+          "efficacy": {
+            "score": -1,
+            "basis": "Одногрупповой PETRANHA показал объективный ответ на комбинации. Превосходство по общей выживаемости сарупариба по этому дизайну не установлено. EvoPAR-Prostate01 — опубликованный протокол РКИ.",
+            "url": "https://doi.org/10.1080/14796694.2026.2655433"
+          },
+          "competitors": {
+            "score": 1,
+            "basis": "ГРЛС на 04.12.2026: по «сарупариб» и «AZD5305» не найдено регистраций с тем же веществом. Конкуренты класса учтены в п. 8.",
+            "url": "https://grls.rosminzdrav.ru/GRLS.aspx"
+          },
+          "orphan_list": {"score": 0, "field": "14а"},
+          "zhnvlp": {"score": 0, "field": "14б"},
+          "sources": {"score": 0, "basis": "Факты снабжены ссылками. Цена, российская воронка и доля помечены как входы сценария."}
+        },
+        "registration": {
+          "text": "В ГРЛС по «сарупариб» и «AZD5305» регистрация не найдена 04.12.2026.",
+          "source": "ГРЛС, два проверенных запроса через source-parsers",
+          "url": "https://grls.rosminzdrav.ru/GRLS.aspx"
+        },
+        "patent": {
+          "text": "EA048020B1 (семейство WO2021013735) действует в РФ. Реестровый срок до 17.07.2040. Сарупариб совпадает с заявленным соединением семьи.",
+          "source": "ЕАПВ, патент 048020, статус RU ACTIVE на 04.12.2026. Семейство и соединение сверены с WO2021013735 и идентификатором FDA.",
+          "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/048020?ipType=InventionPatentCase",
+          "active_in_rf_until": "2040-07-17"
+        },
+        "facts": {
+          "1": {
+            "value": "Селективно ингибирует PARP1 и удерживает комплекс PARP1–ДНК. Селективность показана в лабораторных исследованиях.",
+            "source": "Johannes и соавт., J Med Chem, исходная публикация о молекуле",
+            "url": "https://doi.org/10.1021/acs.jmedchem.1c01012"
+          },
+          "3": {
+            "value": "Разработчик — AstraZeneca. Из препаратов класса в РФ в перечне ЖНВЛП указаны олапариб и талазопариб. В EvoPAR-Prostate01 контроль получает плацебо с тем же базовым ARPI.",
+            "source": "Дизайн EvoPAR-Prostate01 и ЖНВЛП 3867-р, L01XK",
+            "url": "https://doi.org/10.1080/14796694.2026.2655433"
+          },
+          "4": {
+            "value": "Исследовательские таблетки для D9720C00005 поставляет AstraZeneca. Публично подтверждённый независимый GMP-канал для этого ДВ в РФ отсутствует в проверенных материалах. Зависимость от поставщика спонсора — риск снабжения.",
+            "source": "AstraZeneca, открытая сводка D9720C00005, поле Sourcing",
+            "url": "https://s3.amazonaws.com/ctr-med-7111/D9720C00005/a06f4932-f019-4b76-ac36-139407a9ebaa/b14948ba-2ba0-43bd-bd8e-0a98fa050524/PXL272712_D9720C00005_CSR_Synopsis_PDFA_Redacted-v1.pdf#page=12"
+          },
+          "5": {
+            "value": "В разрешении на исследование раскрыт состав таблетки 20 мг с плёночной оболочкой. Структура активного вещества опубликована FDA и в J Med Chem.",
+            "source": "CDSCO, разрешение CT/151-23, приложение, стр. 4–5",
+            "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadCTApprovals/Sr.%20No.%2033%20CT-151-23-Ms.%20AstraZeneca.pdf#page=4"
+          },
+          "6": {
+            "value": "В опубликованных примерах таблеток применены валковое уплотнение и прямое прессование. Это стандартные операции для твёрдых лекарственных форм. Квалификация промышленной площадки в РФ остаётся открытой.",
+            "source": "Публикация AstraZeneca WO2025153668A1, примеры 1–2",
+            "url": "https://patents.google.com/patent/WO2025153668A1/en"
+          },
+          "8": {
+            "value": "Действующее окружение включает АДТ и ARPI. Олапариб используется как ценовой аналог класса. Его показания и уровень доказательств нельзя переносить на сарупариб.",
+            "source": "Протокол EvoPAR-Prostate01 и EMA, характеристика Lynparza",
+            "url": "https://www.ema.europa.eu/en/documents/product-information/lynparza-epar-product-information_en.pdf"
+          },
+          "11": {
+            "value": "Режим PETRANHA — 60 мг один раз в день. При исследовательских таблетках 20 мг расчёт составляет три таблетки в день и 84 за 28 дней. Формат будущей упаковки не определён.",
+            "source": "PETRANHA, ASCO GU 2026, Methods и CDSCO, состав таблетки",
+            "url": "https://ascopubs.org/doi/pdfdirect/10.1200/JCO.2026.44.7_suppl.177#page=1"
+          },
+          "14а": {
+            "value": "Метастатический гормоночувствительный РПЖ не выделен как орфанное показание. Позиции с C61 относятся к другим редким формам.",
+            "source": "Перечень Минздрава от 13.10.2026, строки 37 и 39",
+            "url": "https://www.garant.ru/products/ipo/prime/doc/415026983/"
+          },
+          "14б": {
+            "value": "В проверенном разделе ингибиторов PARP указаны олапариб и талазопариб. Сарупариб не указан.",
+            "source": "ЖНВЛП, приложение к распоряжению Правительства РФ № 3867-р, L01XK",
+            "url": "https://www.spbvb.ru/images/docs/zhnvlp.pdf"
+          },
+          "14в": {
+            "value": "Для ценового аналога олапариба подтверждён канал закупки по 44-ФЗ. Канал у исследуемого сарупариба пока не подтверждён.",
+            "source": "ЕИС, закупка 0131200001026007512",
+            "url": "https://zakupki.gov.ru/epz/order/notice/ea20/view/common-info.html?regNumber=0131200001026007512"
+          }
+        },
+        "scenario": {
+          "name": "Saruparib, условный запуск в мГЧРПЖ",
+          "incidence": {
+            "value": 68975,
+            "source": "МНИОИ им. П.А. Герцена, сборник за 2025 г., табл. 21, C61",
+            "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+          },
+          "eligibility": {
+            "steps": [
+              {"name": "Стадия IV при диагнозе", "share": 0.18},
+              {"name": "Сценарно подходят к линии", "share": 0.5}
+            ],
+            "source": "Сборник Герцена, 18 % стадии IV. Для сценария 50 % из них подходят под метастатическую когорту и критерии лечения. Переходы после первичного диагноза не включены.",
+            "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+          },
+          "schedule": {
+            "duration_months": 16.3,
+            "unit_days": 28,
+            "source": "PETRANHA, медиана экспозиции 16,3 мес. Для сценария принята экспоненциальная кривая удержания и условная упаковка на 28 дней.",
+            "url": "https://ascopubs.org/doi/pdfdirect/10.1200/JCO.2026.44.7_suppl.177#page=1"
+          },
+          "share": 0.05,
+          "price": {
+            "provider_tariff_rub": 312592,
+            "net_fraction": 0.5,
+            "label": "312 592 ₽ за 28 дней олапариба (112 табл. × 2 791 ₽)",
+            "source": "ЕИС 44-ФЗ, контракт на олапариб. Режим 4 таблетки в сутки по EMA. Доля 50 % — сценарное допущение для другого вещества и линии.",
+            "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=2366605248726000823"
+          }
+        }
+      },
+      {
+        "names": ["Pluvicto", "Lutetium Lu 177 Vipivotide Tetraxetan"],
+        "first_report_end": "2026-12-03",
+        "cohort": "ПСМА-положительный мКРРПЖ после ингибитора андрогенного сигнала и таксанов",
+        "criterion_facts": {
+          "pool": {
+            "score": 1,
+            "basis": "Рак предстательной железы — не орфанное показание: 68 975 новых случаев C61 в РФ за 2025 г. Пул конкретной линии рассчитан в сценарии (п. 7).",
+            "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+          },
+          "substance": {
+            "score": -1,
+            "basis": "Для действующего вещества нужна стабильная цепочка поставки ¹⁷⁷Lu с коротким сроком годности. OECD NEA описывает риски задержек перевозки. ЕИС подтверждает закупку предшественника в РФ. Наличие предшественника не подтверждает стабильную поставку готового действующего вещества.",
+            "url": "https://www.oecd-nea.org/upload/docs/application/pdf/2025-10/7743_medical_radioisotopes_supply_rev.pdf#page=29"
+          },
+          "competitors": {
+            "score": 1,
+            "basis": "ГРЛС на 04.12.2026: регистрации с тем же веществом по «випивотид», вариантам написания полного МНН и «Плувикто» не найдены. У БетаПРО другой МНН.",
+            "url": "https://grls.rosminzdrav.ru/GRLS.aspx"
+          },
+          "orphan_list": {"score": 0, "field": "14а"},
+          "zhnvlp": {"score": 0, "field": "14б"},
+          "sources": {
+            "score": 0,
+            "basis": "Аудит карточки: 12 из 19 полей содержат сведения из источников или выводы на их основе. Остальные 7 помечены как сценарии и имеют указанные основания. По старой шкале это нейтральная оценка."
+          }
+        },
+        "registration": {
+          "text": "В ГРЛС по «Плувикто», «випивотид» и вариантам написания «випивотид(а) тетраксетан» регистрация не найдена. Срез 04.12.2026.",
+          "source": "ГРЛС, поиск через source-parsers",
+          "url": "https://grls.rosminzdrav.ru/GRLS.aspx"
+        },
+        "patent": {
+          "text": "Евразийский патент EA037778B1 действует в РФ. Реестровый срок до 17.10.2034. Патент остановил отбор для выпуска аналога без лицензии по правилу ожидания от 7 лет.",
+          "source": "ЕАПВ, патент 037778, статус RU ACTIVE на 04.12.2026. Заявка EA201690495 указана в лицензии на PSMA-617.",
+          "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/037778?ipType=InventionPatentCase",
+          "active_in_rf_until": "2034-10-17"
+        },
+        "facts": {
+          "3": {
+            "value": "Оригинатор — Novartis Europharm. В той же линии в России изучается БетаПРО (лютеция задавотид гураксетан), разработчик «Простор Фарма», разрешение на КИ № 448 от 30.09.2026.",
+            "source": "Простор Фарма, БетаПРО, регистрационные сведения исследования",
+            "url": "https://expert.prostorpharma.ru/"
+          },
+          "4": {
+            "value": "Химический предшественник PSMA-617 закупался в России: 50 единиц по 99 500 ₽. Предшественник требует отдельного получения готового радиофармпрепарата. Поставщик готовой дозы Pluvicto в РФ не подтверждён.",
+            "source": "ЕИС, контракт 1772407516225000245, позиция 5",
+            "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=1772407516225000245"
+          },
+          "8": {
+            "value": "Одна подтверждённая отечественная разработка в данной линии — БетаПРО. У клиник уже есть услуги терапии ¹⁷⁷Lu-ПСМА. Доли поставщиков и число зарегистрированных аналогов в этой линии требуют проверки.",
+            "source": "Простор Фарма, БетаПРО; НМИЦ Блохина, прейскурант ¹⁷⁷Lu-ПСМА",
+            "url": "https://expert.prostorpharma.ru/"
+          },
+          "11": {
+            "value": "Один флакон на одно введение, медиана 5 флаконов за курс (диапазон 1–6). Медиана экспозиции 6,9 мес. в группе Pluvicto.",
+            "source": "EMA, оценочный отчёт Pluvicto, табл. 18",
+            "url": "https://www.ema.europa.eu/en/documents/assessment-report/pluvicto-epar-public-assessment-report_en.pdf#page=90"
+          },
+          "14а": {
+            "value": "ПСМА-положительный мКРРПЖ не выделен как орфанное показание. Код C61 в перечне указан для других форм опухолей, в строках 37 и 39.",
+            "source": "Перечень Минздрава от 13.10.2026, строки 37 и 39",
+            "url": "https://www.garant.ru/products/ipo/prime/doc/415026983/"
+          },
+          "14б": {
+            "value": "МНН Pluvicto отсутствует в проверенном разделе V10XX перечня ЖНВЛП № 3867-р.",
+            "source": "Распоряжение Правительства РФ № 3867-р, раздел V10XX, стр. 74",
+            "url": "https://www.mntk.ru/files/upload/3867-__.pdf#page=74"
+          },
+          "14в": {
+            "value": "Метод ¹⁷⁷Lu-ПСМА включён в программу ВМП по C61. Есть и платные услуги клиник. Подтверждённый закупочный канал для флаконов Pluvicto в ЕИС пока не найден.",
+            "source": "Программа госгарантий на 2026 г., постановление № 2188, раздел ВМП",
+            "url": "https://www.mgfoms.ru/documents/basa/653393/"
+          }
+        },
+        "scenario": {
+          "name": "Pluvicto, ПСМА+ мКРРПЖ после ингибитора андрогенного сигнала и таксанов",
+          "incidence": {
+            "value": 68975,
+            "source": "МНИОИ им. П.А. Герцена, сборник за 2025 г., табл. 21, C61",
+            "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+          },
+          "eligibility": {
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK594369/table/t15b/",
+            "steps": [
+              {"name": "переход в мКРРПЖ", "share": 0.28},
+              {"name": "ПСМА+", "share": 0.866},
+              {"name": "доступ к ПСМА-тесту", "share": 0.9},
+              {"name": "от двух линий терапии мКРРПЖ", "share": 0.285},
+              {"name": "предшествующие ARPI и доцетаксел", "share": 0.718}
+            ]
+          },
+          "cycles": {
+            "interval_months": 1.4,
+            "patients": [33, 57, 81, 69, 43, 246],
+            "source": "EMA, VISION, табл. 18, число начатых циклов",
+            "url": "https://www.ema.europa.eu/en/documents/assessment-report/pluvicto-epar-public-assessment-report_en.pdf#page=90"
+          },
+          "share": 0.1,
+          "price": {
+            "provider_tariff_rub": 588000,
+            "net_fraction": 0.7,
+            "url": "https://hadassah.moscow/services/pet-kt/"
+          }
+        }
+      },
+      {
+        "names": ["Ifinatamab deruxtecan", "I-DXd", "DS-7300"],
+        "first_report_end": "2026-12-03",
+        "cohort": "Метастатический кастратрезистентный РПЖ после одного-двух ингибиторов андрогенового пути, монотерапия",
+        "criterion_facts": {
+         "composition": {"score": 1, "field": "5"},
+         "substance": {"score": -1, "field": "4"},
+         "formulation": {"score": -1, "field": "5"},
+         "production": {"score": -1, "field": "6"},
+         "efficacy": {
+          "score": -1,
+          "basis": "Одногрупповое IDeate-PanTumor01: ответ у 15 из 59 пациентов (25 %). Превосходство по общей выживаемости не установлено; IDeate-Prostate01 — продолжающееся РКИ.",
+          "url": "https://www.annalsofoncology.org/article/S0923-7534%2824%2901487-X/fulltext"
+        },
+         "competitors": {
+          "score": 1,
+          "basis": "ГРЛС: препаратов с тем же веществом не найдено — та же проверка, что и в поле «Регистрация» (04.12.2026).",
+          "url": "https://grls.rosminzdrav.ru/GRLS.aspx"
+        },
+         "orphan_list": {"score": 0, "field": "14а"},
+         "zhnvlp": {"score": 0, "field": "14б"},
+         "sources": {"score": 0, "basis": "Строение, клинический результат и режим — по публикации и пресс-релизам со ссылками; экономика — сценарий."},
+         "pool": {
+          "score": 1,
+          "basis": "Рак предстательной железы — не орфанное показание: 68 975 новых случаев C61 в РФ за 2025 г. Пул конкретной линии рассчитан в сценарии (п. 7).",
+          "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+        }
+       },
+        "registration": {
+         "text": "В ГРЛС регистрации с тем же веществом не найдены («ифинатамаб», «DS-7300»), 04.12.2026.",
+         "source": "ГРЛС, 2 запроса через source-parsers (radar.py check — без нарушений)",
+         "url": "https://grls.rosminzdrav.ru/GRLS.aspx",
+         "status": "not_found"
+       },
+        "patent": {
+         "text": "RU2664465C2 «Конъюгат антитело-лекарственное средство» (Daiichi Sankyo) действует в РФ: срок отсчитывается с 10.10.2013, то есть до 10.10.2033. В п. 1 формулы — конъюгат интернализующего антитела с противоопухолевым соединением через линкер, в п. 13 названа структура линкер-DXd (сукцинимид–GGFG–NH–CH₂CH₂–C(O)–DX), в пп. 30–32 — антитело к B7-H3. Для ифинатамаба дерукстекана это блокирующий патент; ожидание около шести лет даёт минус, но не стоп.",
+         "source": "ФИПС, открытый реестр: статус «действует», проверено 04.12.2026 через source-parsers; формула — по документу реестра; связь семейства с молекулой — публикация Daiichi/MSD WO2026128344, раздел 7.1",
+         "url": "https://new.fips.ru/registers-doc-view/fips_servlet?DB=RUPAT&DocNumber=2664465&TypeFile=html",
+         "active_in_rf_until": "2033-10-10",
+         "screening": "active_patents"
+       },
+        "facts": {
+         "1": {
+          "value": "Гуманизированное антитело к B7-H3 (IgG1) с DXd — производным экатекана, ингибитором топоизомеразы I; связаны тетрапептидным расщепляемым линкером, соотношение лекарство/антитело около 4:1.",
+          "source": "Lancet Oncology, 2026;27:491–501 (Johnson и соавт.), DOI 10.1016/S1470-2045(25)00733-8",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S1470204525007338"
+        },
+         "3": {
+          "value": "Разработчик — Daiichi Sankyo, совместная разработка с Merck (MSD); Daiichi Sankyo единолично отвечает за производство и снабжение. Одобрений нет; прорывной статус FDA и орфанные обозначения относятся к мелкоклеточному раку лёгкого.",
+          "source": "Daiichi Sankyo, пресс-релизы о старте IDeate-Prostate01 (первый пациент 18.06.2025) и о прорывной терапии FDA 18.08.2025",
+          "url": "https://daiichisankyo.us/press-releases/-/article/ideate-prostate01-phase-3-trial-of-ifinatamab-deruxtecan-initiated-in-patients-with-pretreated-metastatic-castration-resistant-prostate-cancer"
+        },
+         "4": {
+          "value": "Субстанция — биотехнологический конъюгат, выпускается разработчиком. Независимый канал субстанции для РФ в открытых источниках не подтверждён — риск снабжения.",
+          "source": "Daiichi Sankyo, пресс-релиз 18.08.2025: «Daiichi Sankyo will be solely responsible for manufacturing and supply»",
+          "url": "https://daiichisankyo.us/press-releases/-/article/ifinatamab-deruxtecan-granted-breakthrough-therapy-designation-by-us-fda-for-patients-with-pretreated-extensive-stage-small-cell-lung-cancer"
+        },
+         "5": {
+          "value": "Конъюгат для внутривенного введения; состав готовой формы в открытых источниках не раскрыт. Формуляция сложная.",
+          "source": "Режим введения — Lancet Oncology, 2026;27:491–501; состав — поиск по открытым источникам 04.12.2026",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S1470204525007338"
+        },
+         "6": {
+          "value": "Нужны производство антитела, конъюгация с линкером и цитотоксическим компонентом, контроль соотношения лекарство/антитело. Особенности производства есть.",
+          "source": "Оценка по строению конъюгата: Lancet Oncology, 2026;27:491–501",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S1470204525007338"
+        },
+         "8": {
+          "value": "Стандарт линии после одного-двух ингибиторов андрогенового пути — доцетаксел: в III фазе IDeate-Prostate01 (NCT06925737) ифинатамаб дерукстекан в дозе 12 мг/кг сравнивается с доцетакселом 75 мг/м² с кортикостероидом, около 1 440 пациентов, первичные конечные точки — общая выживаемость и rPFS.",
+          "source": "Daiichi Sankyo, пресс-релиз о старте IDeate-Prostate01",
+          "url": "https://daiichisankyo.us/press-releases/-/article/ideate-prostate01-phase-3-trial-of-ifinatamab-deruxtecan-initiated-in-patients-with-pretreated-metastatic-castration-resistant-prostate-cancer"
+        },
+         "11": {
+          "value": "Режим IDeate-Prostate01 — 12 мг/кг внутривенно каждые три недели.",
+          "source": "Daiichi Sankyo, пресс-релиз о старте IDeate-Prostate01",
+          "url": "https://daiichisankyo.us/press-releases/-/article/ideate-prostate01-phase-3-trial-of-ifinatamab-deruxtecan-initiated-in-patients-with-pretreated-metastatic-castration-resistant-prostate-cancer"
+        },
+         "14а": {
+          "value": "Метастатический кастратрезистентный РПЖ не включён в перечень орфанных (редких) заболеваний. Позиции с C61 в перечне относятся к другим редким формам.",
+          "source": "Перечень Минздрава от 13.10.2026, строки 37 и 39",
+          "url": "https://www.garant.ru/products/ipo/prime/doc/415026983/"
+        },
+         "14б": {
+          "value": "Ифинатамаб дерукстекан в перечне ЖНВЛП не указан: молекула в РФ не зарегистрирована (ГРЛС).",
+          "source": "ЖНВЛП, приложение к распоряжению Правительства РФ № 3867-р; ГРЛС",
+          "url": "https://www.spbvb.ru/images/docs/zhnvlp.pdf"
+        },
+         "14в": {
+          "value": "Для ценового аналога класса конъюгатов (энхерту) подтверждён контракт ЕИС по цене 1 466 ₽/мг. Канал закупки для новой молекулы не подтверждён.",
+          "source": "ЕИС, контракт 2366605248726000822",
+          "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=2366605248726000822"
+        }
+       },
+        "scenario": {
+         "name": "Ifinatamab deruxtecan, условный запуск при мКРРПЖ",
+         "incidence": {
+          "value": 68975,
+          "source": "МНИОИ им. П.А. Герцена, сборник за 2025 г., табл. 21, C61",
+          "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+        },
+         "eligibility": {
+          "steps": [
+           {"name": "Стадия IV при диагнозе", "share": 0.18},
+           {"name": "Переход в мКРРПЖ", "share": 0.28},
+           {"name": "После одного-двух ARPI — подходят к линии", "share": 0.5}
+         ],
+          "source": "Перенос канадского сценария CADTH на годовые старты в РФ без фильтра ПСМА. Это ориентир для поздней линии, включение в исследование требует отдельного анализа. Доля подходящих к линии — сценарное допущение.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594369/table/t15b/"
+        },
+         "schedule": {
+          "duration_months": 5.3,
+          "unit_days": 21,
+          "source": "Медиана PFS 5,3 мес. по IDeate-PanTumor01 принята как длительность лечения; удержание — экспоненциальная кривая, единица — одна инфузия на 21 день.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594369/table/t15b/",
+          "unit_names": ["инфузию", "инфузий"]
+        },
+         "share": 0.05,
+         "price": {
+          "provider_tariff_rub": 1231440,
+          "net_fraction": 0.3,
+          "label": "1 466 ₽/мг энхерту × 840 мг на инфузию (12 мг/кг при весе 70 кг)",
+          "source": "ЕИС, контракт на энхерту — ориентир класса конъюгатов (1 466 ₽/мг). Вес 70 кг и доля цены — сценарные допущения.",
+          "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=2366605248726000822"
+        }
+       }
+      },
+      {
+        "names": ["Rinzimetostat", "ORIC-944"],
+        "first_report_end": "2026-12-03",
+        "cohort": "Метастатический кастратрезистентный РПЖ после абиратерона, в сочетании с даролутамидом",
+        "criterion_facts": {
+         "composition": {"score": 1, "field": "5"},
+         "substance": {"score": -1, "field": "4"},
+         "efficacy": {
+          "score": -1,
+          "basis": "Фаза 1b без группы сравнения: снижение ПСА не менее чем на 50 % у 7 из 15 пациентов (подтверждено у 5 из 15), медиана rPFS не достигнута при наблюдении 4,9 мес. Превосходство по общей выживаемости не установлено.",
+          "url": "https://investors.oricpharma.com/news-releases/news-release-details/oricr-pharmaceuticals-reports-selection-rinzimetostat-rp3d"
+        },
+         "competitors": {
+          "score": 1,
+          "basis": "ГРЛС: препаратов с тем же веществом не найдено — та же проверка, что и в поле «Регистрация» (04.12.2026).",
+          "url": "https://grls.rosminzdrav.ru/GRLS.aspx"
+        },
+         "orphan_list": {"score": 0, "field": "14а"},
+         "zhnvlp": {"score": 0, "field": "14б"},
+         "sources": {
+          "score": 0,
+          "basis": "Клинический результат и режим — по пресс-релизу разработчика со ссылкой; лекарственная форма и производство без публичных данных; экономика — сценарий."
+        },
+         "pool": {
+          "score": 1,
+          "basis": "Рак предстательной железы — не орфанное показание: 68 975 новых случаев C61 в РФ за 2025 г. Пул конкретной линии рассчитан в сценарии (п. 7).",
+          "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+        }
+       },
+        "registration": {
+         "text": "В ГРЛС регистрации с тем же веществом не найдены («ринзиметостат», «ORIC-944»), 04.12.2026.",
+         "source": "ГРЛС, 2 запроса через source-parsers (radar.py check — без нарушений)",
+         "url": "https://grls.rosminzdrav.ru/GRLS.aspx",
+         "status": "not_found"
+       },
+        "patent": {
+         "text": "Блокирующий патент не найден, допуск не подтверждён. ГРЛС и ЕАПВ по названиям «ринзиметостат» и «ORIC-944» — 0 документов; по классу PRC2 в ЕАПВ два действующих патента других компаний (Mirati EA043605B1 до 29.01.2039, Fulcrum EA050639B1 до 13.03.2040) — иные соединения. Ручной поиск Google Patents по РФ (04.12.2026) по названию и заявителю ничего не дал; национальные патенты РФ по названию не искались — ФИПС ищет только по номеру.",
+         "source": "ГРЛС и ЕАПВ через source-parsers 04.12.2026 (check без нарушений); Google Patents — найдено вручную в браузере",
+         "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/043605?ipType=InventionPatentCase",
+         "screening": "patent_review"
+       },
+        "facts": {
+         "1": {
+          "value": "Пероральный аллостерический ингибитор комплекса PRC2 (polycomb repressive complex 2) через субъединицу EED.",
+          "source": "ORIC Pharmaceuticals, пресс-релиз 31.03.2026",
+          "url": "https://investors.oricpharma.com/news-releases/news-release-details/oricr-pharmaceuticals-reports-selection-rinzimetostat-rp3d"
+        },
+         "3": {
+          "value": "Разработчик — ORIC Pharmaceuticals; даролутамид для III фазы поставляет Bayer. Молекула в РФ не зарегистрирована, препаратов с тем же МНН нет; на линии применяются ингибиторы андрогенового пути и химиотерапия.",
+          "source": "Urology Times, 15.07.2026 (по пресс-релизу ORIC от 14.07.2026)",
+          "url": "https://www.urologytimes.com/view/pivotal-phase-3-trial-launches-of-rinzimetostat-plus-darolutamide-in-mcrpc"
+        },
+         "4": {
+          "value": "Публично подтверждённого независимого GMP-канала субстанции нет; компания указывает на зависимость от контрактных производителей — риск снабжения.",
+          "source": "ORIC Pharmaceuticals, пресс-релиз 13.11.2025 (факторы риска)",
+          "url": "https://oricpharma.com/news/oric-pharmaceuticals-reports-third-quarter-2025-financial-results-and-provides-clinical-and-operational-updates"
+        },
+         "5": {
+          "value": "Приём внутрь один раз в день. Структура действующего вещества опубликована (C26H25FN6O); лекарственная форма и вспомогательные вещества в открытых источниках не описаны.",
+          "source": "PubChem CID 155788096; ORIC Pharmaceuticals, пресс-релиз 31.03.2026",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/155788096"
+        },
+         "6": {"value": "Публичных сведений о процессе производства нет; критерий без балла.", "source": "Поиск в открытых источниках 04.12.2026: сведений нет"},
+         "8": {
+          "value": "Стандарт после абиратерона — выбор врача: другой ингибитор андрогенового пути или химиотерапия. В III фазе Himalayas-1 (NCT07723248) ринзиметостат с даролутамидом сравнивается с выбором врача: около 600 пациентов, первичная конечная точка rPFS, ключевая вторичная — общая выживаемость.",
+          "source": "ORIC Pharmaceuticals, пресс-релиз 31.03.2026",
+          "url": "https://investors.oricpharma.com/news-releases/news-release-details/oricr-pharmaceuticals-reports-selection-rinzimetostat-rp3d"
+        },
+         "11": {
+          "value": "Рекомендованная доза III фазы — 400 мг один раз в день внутрь в сочетании с даролутамидом 600 мг два раза в день.",
+          "source": "ORIC Pharmaceuticals, пресс-релиз 31.03.2026",
+          "url": "https://investors.oricpharma.com/news-releases/news-release-details/oricr-pharmaceuticals-reports-selection-rinzimetostat-rp3d"
+        },
+         "14а": {
+          "value": "Метастатический кастратрезистентный РПЖ не включён в перечень орфанных (редких) заболеваний. Позиции с C61 в перечне относятся к другим редким формам.",
+          "source": "Перечень Минздрава от 13.10.2026, строки 37 и 39",
+          "url": "https://www.garant.ru/products/ipo/prime/doc/415026983/"
+        },
+         "14б": {
+          "value": "Ринзиметостат в перечне ЖНВЛП не указан: молекула в РФ не зарегистрирована (ГРЛС).",
+          "source": "ЖНВЛП, приложение к распоряжению Правительства РФ № 3867-р; ГРЛС",
+          "url": "https://www.spbvb.ru/images/docs/zhnvlp.pdf"
+        },
+         "14в": {
+          "value": "Для ценового аналога (олапариб) подтверждены закупки по 44-ФЗ. Канал для новой молекулы не подтверждён.",
+          "source": "ЕИС, закупка 0131200001026007512",
+          "url": "https://zakupki.gov.ru/epz/order/notice/ea20/view/common-info.html?regNumber=0131200001026007512"
+        }
+       },
+        "scenario": {
+         "name": "Rinzimetostat, условный запуск при мКРРПЖ после абиратерона",
+         "incidence": {
+          "value": 68975,
+          "source": "МНИОИ им. П.А. Герцена, сборник за 2025 г., табл. 21, C61",
+          "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+        },
+         "eligibility": {
+          "steps": [
+           {"name": "Стадия IV при диагнозе", "share": 0.18},
+           {"name": "Переход в мКРРПЖ", "share": 0.28},
+           {"name": "Предшествующий абиратерон", "share": 0.718}
+         ],
+          "source": "Перенос канадского сценария CADTH на годовые старты в РФ без фильтра ПСМА. Это ориентир для поздней линии, включение в исследование требует отдельного анализа.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594369/table/t15b/"
+        },
+         "schedule": {
+          "duration_months": 10,
+          "unit_days": 28,
+          "source": "Медиана rPFS не достигнута (landmark 84 % на 5 мес. при наблюдении 4,9 мес.). Для сценария длительность лечения принята 10 мес., одна упаковка — на 28 дней.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594369/table/t15b/"
+        },
+         "share": 0.1,
+         "price": {
+          "provider_tariff_rub": 312592,
+          "net_fraction": 0.5,
+          "label": "312 592 ₽ за 28 дней олапариба (112 табл. × 2 791 ₽)",
+          "source": "ЕИС 44-ФЗ, контракт на олапариб — ориентир перорального таргетного препарата. Доля 50 % — сценарное допущение. Даролутамид из комбинации оплачивается отдельно: даролутамид (Нубека) 1 057,21 ₽ за таблетку 300 мг (ЕИС, контракт 2771433860926008884), при четырёх таблетках в день 118 408 ₽ за 28 дней.",
+          "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=2366605248726000823"
+        }
+       }
+      },
+      {
+        "names": ["Sacituzumab tirumotecan", "SKB264", "MK-2870"],
+        "first_report_end": "2026-12-03",
+        "cohort": "Ранее леченный метастатический кастратрезистентный РПЖ, в сочетании с пембролизумабом",
+        "criterion_facts": {
+         "composition": {"score": 1, "field": "5"},
+         "substance": {"score": -1, "field": "4"},
+         "formulation": {"score": -1, "field": "5"},
+         "production": {"score": -1, "field": "6"},
+         "efficacy": {
+          "score": -1,
+          "basis": "Одногрупповая комбинация с пембролизумабом без контроля: объективный ответ у 9 из 19 пациентов с измеримой болезнью, медиана rPFS 12,6 мес. Превосходство по общей выживаемости не установлено, вклад компонентов не определён.",
+          "url": "https://s3.eu-central-1.amazonaws.com/m-anage.com.storage.esmo/static/esmo2025_abstracts/2421P.html.pdf#page=1"
+        },
+         "competitors": {
+          "score": 1,
+          "basis": "ГРЛС: препаратов с тем же веществом не найдено — та же проверка, что и в поле «Регистрация» (04.12.2026).",
+          "url": "https://grls.rosminzdrav.ru/GRLS.aspx"
+        },
+         "orphan_list": {"score": 0, "field": "14а"},
+         "zhnvlp": {"score": 0, "field": "14б"},
+         "sources": {"score": 0, "basis": "Клинический результат — по тезисам ESMO 2025 со ссылкой; экономика — сценарий."},
+         "pool": {
+          "score": 1,
+          "basis": "Рак предстательной железы — не орфанное показание: 68 975 новых случаев C61 в РФ за 2025 г. Пул конкретной линии рассчитан в сценарии (п. 7).",
+          "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+        }
+       },
+        "registration": {
+         "text": "В ГРЛС регистрации с тем же веществом не найдены («сакитузумаб», «SKB264», «MK-2870»), 04.12.2026.",
+         "source": "ГРЛС, 3 запроса через source-parsers (radar.py check — без нарушений)",
+         "url": "https://grls.rosminzdrav.ru/GRLS.aspx",
+         "status": "not_found"
+       },
+        "patent": {
+         "text": "Требует проверки формулы: EA050737B1 «Конъюгат антитело-лекарственное средство, способ его получения и его применение» (Sichuan Kelun-Biotech, приоритет 15.05.2020) действует в РФ до 12.05.2041. Права на конъюгат за пределами Большого Китая принадлежат Merck. Национальные патенты РФ не искались.",
+         "source": "ЕАПВ через source-parsers 04.12.2026, запрос «конъюгат антитело» (check без нарушений); лицензия — пресс-релиз Kelun-Biotech",
+         "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/050737?ipType=InventionPatentCase",
+         "screening": "active_patents"
+       },
+        "facts": {
+         "1": {
+          "value": "Конъюгат антитела к TROP2 с полезной нагрузкой KL610023 — производным белотекана, ингибитором топоизомеразы I; бифункциональный линкер, соотношение лекарство/антитело 7,4.",
+          "source": "ESMO 2025, тезисы 2421P; Kelun-Biotech, пресс-релиз",
+          "url": "https://s3.eu-central-1.amazonaws.com/m-anage.com.storage.esmo/static/esmo2025_abstracts/2421P.html.pdf#page=1"
+        },
+         "3": {
+          "value": "Разработчики — Sichuan Kelun-Biotech и Merck (MSD): по лицензии мая 2022 г. Merck принадлежат исключительные права вне Большого Китая, глобальные исследования III фазы ведёт MSD. В Китае одобрены четыре показания (рак молочной железы и немелкоклеточный рак лёгкого), в РФ не зарегистрирован.",
+          "source": "Kelun-Biotech, пресс-релиз PR Newswire",
+          "url": "https://www.prnewswire.com/news-releases/nmpa-accepts-new-indication-application-for-sacituzumab-tirumotecan-sac-tmt-as-first-line-treatment-for-advanced-tnbc-302838861.html"
+        },
+         "4": {
+          "value": "Субстанция — биотехнологический конъюгат, выпускается разработчиком. Контроль над разработкой, производством и коммерциализацией сохраняет Merck. Независимый канал субстанции для РФ не подтверждён — риск снабжения.",
+          "source": "Merck, пресс-релиз 04.11.2025",
+          "url": "https://www.merck.com/news/merck-enters-into-research-and-development-funding-agreement-with-blackstone-life-sciences-for-sacituzumab-tirumotecan-sac-tmt/"
+        },
+         "5": {
+          "value": "Конъюгат для внутривенного введения; состав готовой формы в открытых источниках не раскрыт. Конъюгат с высокой нагрузкой (лекарство/антитело 7,4) — формуляция сложная.",
+          "source": "ESMO 2025, тезисы 2421P; Kelun-Biotech, пресс-релиз",
+          "url": "https://s3.eu-central-1.amazonaws.com/m-anage.com.storage.esmo/static/esmo2025_abstracts/2421P.html.pdf#page=1"
+        },
+         "6": {
+          "value": "Нужны производство антитела, конъюгация с линкером и цитотоксическим компонентом, контроль соотношения лекарство/антитело. Особенности производства есть.",
+          "source": "Оценка по строению конъюгата: ESMO 2025, тезисы 2421P",
+          "url": "https://s3.eu-central-1.amazonaws.com/m-anage.com.storage.esmo/static/esmo2025_abstracts/2421P.html.pdf#page=1"
+        },
+         "8": {
+          "value": "Стандарт линии после новых гормональных агентов — таксаны. В когорте D фазы II сакитузумаб тирумотекан применялся с пембролизумабом у пациентов после одного-двух новых гормональных препаратов и не более одного режима химиотерапии.",
+          "source": "ESMO 2025, тезисы 2421P",
+          "url": "https://s3.eu-central-1.amazonaws.com/m-anage.com.storage.esmo/static/esmo2025_abstracts/2421P.html.pdf#page=1"
+        },
+         "11": {
+          "value": "Когорта D: внутривенно 4 или 5 мг/кг в дни 1, 15 и 29 42-дневного цикла с пембролизумабом 400 мг в день 1.",
+          "source": "ESMO 2025, тезисы 2421P",
+          "url": "https://s3.eu-central-1.amazonaws.com/m-anage.com.storage.esmo/static/esmo2025_abstracts/2421P.html.pdf#page=1"
+        },
+         "14а": {
+          "value": "Метастатический кастратрезистентный РПЖ не включён в перечень орфанных (редких) заболеваний. Позиции с C61 в перечне относятся к другим редким формам.",
+          "source": "Перечень Минздрава от 13.10.2026, строки 37 и 39",
+          "url": "https://www.garant.ru/products/ipo/prime/doc/415026983/"
+        },
+         "14б": {
+          "value": "Сакитузумаб тирумотекан в перечне ЖНВЛП не указан: молекула в РФ не зарегистрирована (ГРЛС).",
+          "source": "ЖНВЛП, приложение к распоряжению Правительства РФ № 3867-р; ГРЛС",
+          "url": "https://www.spbvb.ru/images/docs/zhnvlp.pdf"
+        },
+         "14в": {
+          "value": "Для ценового аналога класса конъюгатов (энхерту) подтверждён контракт ЕИС по цене 1 466 ₽/мг. Канал закупки для новой молекулы не подтверждён.",
+          "source": "ЕИС, контракт 2366605248726000822",
+          "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=2366605248726000822"
+        }
+       },
+        "scenario": {
+         "name": "Sacituzumab tirumotecan, условный запуск при мКРРПЖ",
+         "incidence": {
+          "value": 68975,
+          "source": "МНИОИ им. П.А. Герцена, сборник за 2025 г., табл. 21, C61",
+          "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+        },
+         "eligibility": {
+          "steps": [
+           {"name": "Стадия IV при диагнозе", "share": 0.18},
+           {"name": "Переход в мКРРПЖ", "share": 0.28},
+           {"name": "После 1–2 новых гормональных препаратов — подходят к линии", "share": 0.5}
+         ],
+          "source": "Перенос канадского сценария CADTH на годовые старты в РФ без фильтра ПСМА. Это ориентир для поздней линии, включение в исследование требует отдельного анализа. Доля подходящих к линии — сценарное допущение.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594369/table/t15b/"
+        },
+         "schedule": {
+          "duration_months": 12.6,
+          "unit_days": 14,
+          "source": "Медиана rPFS 12,6 мес. по когорте D принята как длительность лечения; удержание — экспоненциальная кривая, единица — одно введение на 14 дней.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594369/table/t15b/",
+          "unit_names": ["введение", "введений"]
+        },
+         "share": 0.06,
+         "price": {
+          "provider_tariff_rub": 513100,
+          "net_fraction": 0.3,
+          "label": "1 466 ₽/мг энхерту × 350 мг на введение (5 мг/кг при весе 70 кг)",
+          "source": "ЕИС, контракт на энхерту — ориентир класса конъюгатов (1 466 ₽/мг). Вес 70 кг и доля цены — сценарные допущения. Пембролизумаб из комбинации оплачивается отдельно: 24 200 ₽ за мл (25 мг/мл) по контракту ЕИС 2771609955425001975.",
+          "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=2366605248726000822"
+        }
+       }
+      },
+      {
+        "names": ["Luxdegalutamide", "JSB462", "ARV-766"],
+        "first_report_end": "2026-12-03",
+        "title": "Luxdegalutamide (JSB462)",
+        "cohort": "Метастатический кастратрезистентный РПЖ с мутациями лиганд-связывающего домена андрогенового рецептора, монотерапия",
+        "criterion_facts": {
+         "composition": {"score": 1, "field": "5"},
+         "substance": {"score": -1, "field": "4"},
+         "efficacy": {
+          "score": -1,
+          "basis": "Фаза 1/2 без группы сравнения: снижение ПСА не менее чем на 50 % у 43 % пациентов подгруппы с мутациями лиганд-связывающего домена. Превосходство по общей выживаемости не установлено.",
+          "url": "https://www.urotoday.com/conference-highlights/asco-2024/asco-2024-prostate-cancer/152618-asco-2024-arv-766-a-protac-androgen-receptor-degrader-in-mcrpc-initial-results-of-a-phase-1-2-study.html"
+        },
+         "competitors": {
+          "score": 1,
+          "basis": "ГРЛС: препаратов с тем же веществом не найдено — та же проверка, что и в поле «Регистрация» (04.12.2026).",
+          "url": "https://grls.rosminzdrav.ru/GRLS.aspx"
+        },
+         "orphan_list": {"score": 0, "field": "14а"},
+         "zhnvlp": {"score": 0, "field": "14б"},
+         "sources": {"score": 0, "basis": "Клинический результат — по материалам ASCO 2024 со ссылкой; экономика — сценарий."},
+         "pool": {
+          "score": 1,
+          "basis": "Рак предстательной железы — не орфанное показание: 68 975 новых случаев C61 в РФ за 2025 г. Пул конкретной линии рассчитан в сценарии (п. 7).",
+          "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+        }
+       },
+        "registration": {
+         "text": "В ГРЛС регистрации с тем же веществом не найдены («люксдегалутамид», «JSB462»), 04.12.2026.",
+         "source": "ГРЛС, 2 запроса через source-parsers (radar.py check — без нарушений)",
+         "url": "https://grls.rosminzdrav.ru/GRLS.aspx",
+         "status": "not_found"
+       },
+        "patent": {
+         "text": "Требует проверки формулы: два евразийских патента Arvinas на деградаторы андрогенового рецептора действуют в РФ — EA048824B1 (приоритет 19.12.2019, до 18.12.2040) и EA054548B1 (приоритет 24.10.2022, до 24.10.2043). Права на разработку и коммерциализацию ARV-766 по всему миру принадлежат Novartis (лицензия от 11.04.2024). Национальные патенты РФ не искались.",
+         "source": "ЕАПВ через source-parsers 04.12.2026, запрос «андрогенового рецептора» (check без нарушений); лицензия — пресс-релиз Arvinas 11.04.2024",
+         "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/054548?ipType=InventionPatentCase",
+         "screening": "active_patents"
+       },
+        "facts": {
+         "1": {
+          "value": "Пероральный PROTAC-деградатор андрогенового рецептора: избирательно разрушает рецептор, включая формы с мутациями лиганд-связывающего домена L702H, H875Y и T878A.",
+          "source": "Arvinas, пресс-релиз 22.10.2023; UroToday, ASCO 2024",
+          "url": "https://ir.arvinas.com/news-releases/news-release-details/potential-arvinas-protacr-ar-degraders-reinforced-111-months"
+        },
+         "3": {
+          "value": "Разработчик — Arvinas (код ARV-766); с 11.04.2024 исключительная мировая лицензия на разработку и коммерциализацию у Novartis, код JSB462 используется в исследованиях Novartis. В РФ не зарегистрирован.",
+          "source": "Arvinas, пресс-релиз 11.04.2024",
+          "url": "https://ir.arvinas.com/news-releases/news-release-details/arvinas-enters-transaction-novartis-including-global-license"
+        },
+         "4": {
+          "value": "Публичных сведений о производстве субстанции и поставщиках нет; независимый канал для РФ не подтверждён — риск снабжения.",
+          "source": "Поиск по открытым источникам 04.12.2026: сведений не найдено"
+        },
+         "5": {
+          "value": "Приём внутрь один раз в день (в фазе 2 — 100 или 300 мг). Структура действующего вещества опубликована (C45H54FN7O6); лекарственная форма и вспомогательные вещества не описаны.",
+          "source": "UroToday, ASCO 2024; PubChem CID 156504141",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156504141"
+        },
+         "6": {"value": "Публичных сведений о процессе производства нет; критерий без балла.", "source": "Поиск в открытых источниках 04.12.2026: сведений нет"},
+         "8": {
+          "value": "Стандарт линии — новые гормональные препараты и таксаны. В исследовании TulmiSTAR-01 (NCT07206056, спонсор Novartis) люксдегалутамид изучается в комбинации с тулмиметостатом, во II части — рандомизированное сравнение со стандартом терапии.",
+          "source": "Карточка исследования Novartis (NCT07206056)",
+          "url": "https://www.novartis.com/clinicaltrials/study/nct07206056"
+        },
+         "11": {
+          "value": "Монотерапия в фазе 2 — 100 или 300 мг один раз в день внутрь. Режим в комбинации с тулмиметостатом в открытых источниках не найден.",
+          "source": "UroToday, ASCO 2024",
+          "url": "https://www.urotoday.com/conference-highlights/asco-2024/asco-2024-prostate-cancer/152618-asco-2024-arv-766-a-protac-androgen-receptor-degrader-in-mcrpc-initial-results-of-a-phase-1-2-study.html"
+        },
+         "14а": {
+          "value": "Метастатический кастратрезистентный РПЖ не включён в перечень орфанных (редких) заболеваний. Позиции с C61 в перечне относятся к другим редким формам.",
+          "source": "Перечень Минздрава от 13.10.2026, строки 37 и 39",
+          "url": "https://www.garant.ru/products/ipo/prime/doc/415026983/"
+        },
+         "14б": {
+          "value": "Люксдегалутамид в перечне ЖНВЛП не указан: молекула в РФ не зарегистрирована (ГРЛС).",
+          "source": "ЖНВЛП, приложение к распоряжению Правительства РФ № 3867-р; ГРЛС",
+          "url": "https://www.spbvb.ru/images/docs/zhnvlp.pdf"
+        },
+         "14в": {
+          "value": "Для клинического компаратора (абиратерон) подтверждён контракт ЕИС. Канал для новой молекулы не подтверждён.",
+          "source": "ЕИС, контракт 2616502353026000782",
+          "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=2616502353026000782"
+        }
+       },
+        "scenario": {
+         "name": "Luxdegalutamide, условный запуск при мКРРПЖ с мутациями рецептора",
+         "incidence": {
+          "value": 68975,
+          "source": "МНИОИ им. П.А. Герцена, сборник за 2025 г., табл. 21, C61",
+          "url": "https://glavonco.ru/cancer_register/doc/Состояние%20онкологической%20помощи%20населению%20РФ%20в%202025%20году.pdf#page=34"
+        },
+         "eligibility": {
+          "steps": [
+           {"name": "Стадия IV при диагнозе", "share": 0.18},
+           {"name": "Переход в мКРРПЖ", "share": 0.28},
+           {"name": "Мутация лиганд-связывающего домена", "share": 0.3}
+         ],
+          "source": "Доля мутации лиганд-связывающего домена (30 %) — сценарное допущение; стадия IV — сборник Герцена, переход в мКРРПЖ — сценарий CADTH.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594369/table/t15b/"
+        },
+         "schedule": {
+          "duration_months": 8,
+          "unit_days": 28,
+          "source": "Сценарное допущение для проверки чувствительности: медиана длительности лечения принята 8 мес.; одна расчётная единица — на заданное число дней.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594369/table/t15b/"
+        },
+         "share": 0.25,
+         "price": {
+          "provider_tariff_rub": 56000,
+          "net_fraction": 1.0,
+          "label": "56 000 ₽ за 28 дней абиратерона (112 табл. × 500 ₽)",
+          "source": "ЕИС, контракт на абиратерон — консервативный ориентир перорального препарата линии; доля цены — сценарное допущение. Антагонисты рецептора для сравнения: даролутамид (Нубека) 1 057,21 ₽ за таблетку 300 мг (ЕИС, контракт 2771433860926008884), энзалутамид (Кстанди) 1 666,97 ₽ за капсулу 40 мг (ЕИС, контракт 2262603038026000259).",
+          "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=2616502353026000782"
+        }
+       }
+      }
+    ],
+    "approved_composition": [
+      {"names": ["Abiraterone"], "product": "Zytiga", "ema_id": "zytiga"},
+      {"names": ["Apalutamide"], "product": "Erleada", "ema_id": "erleada"},
+      {"names": ["Darolutamide"], "product": "Nubeqa", "ema_id": "nubeqa"},
+      {"names": ["Docetaxel"], "product": "Docetaxel Kabi", "ema_id": "docetaxel-kabi"},
+      {"names": ["Enzalutamide"], "product": "Xtandi", "ema_id": "xtandi"},
+      {"names": ["Ipilimumab"], "product": "Yervoy", "ema_id": "yervoy"},
+      {"names": ["Nivolumab"], "product": "Opdivo", "ema_id": "opdivo"}
     ],
     "studies": [
       {
         "names": ["Pluvicto", "Lutetium Lu 177 Vipivotide Tetraxetan"],
         "year": 2021,
+        "phase": "III",
+        "kind": "survival",
         "population": "VISION, ПСМА-положительный мКРРПЖ после ингибитора андрогенного сигнала и таксанов",
-        "outcome": "Медиана ОС 15,3 против 11,3 мес. при добавлении ¹⁷⁷Lu-PSMA-617 к стандартной терапии.",
+        "outcome": "Медиана общей выживаемости 15,3 против 11,3 мес. (+4,0 мес.). Медиана выживаемости без радиологического прогрессирования 8,7 против 3,4 мес. (HR 0,40). Сравнение: ¹⁷⁷Lu-PSMA-617 со стандартной терапией против одной стандартной терапии.",
+        "safety": "Нежелательные явления степени ≥3: 279 из 529 (52,7 %) с Pluvicto и стандартной терапией против 78 из 205 (38,0 %) на одной стандартной терапии, разница 14,7 п. п.",
         "os": [0.62, 0.52, 0.74],
         "p": 0.001,
         "source": "VISION, PMID 34161051, Results",
@@ -48,6 +1078,8 @@
       {
         "names": ["Ipilimumab"],
         "year": 2014,
+        "phase": "III",
+        "kind": "no_benefit",
         "population": "CA184-043, мКРРПЖ с прогрессированием после доцетаксела, после радиотерапии",
         "outcome": "Медиана ОС 11,2 против 10,0 мес. Превосходство по первичной конечной точке не установлено, p = 0,053.",
         "os": [0.85, 0.72, 1.00],
@@ -55,17 +1087,24 @@
         "source": "CA184-043, PMID 24831977, Results",
         "url": "https://pubmed.ncbi.nlm.nih.gov/24831977/"
       },
-      {
+{
         "names": ["Ifinatamab deruxtecan"],
         "year": 2024,
+        "phase": "I/II",
+        "kind": "response",
         "population": "IDeate-PanTumor01, подгруппа КРРПЖ, фаза I/II",
         "outcome": "Объективный ответ у 15 из 59 пациентов (25 %). Медиана длительности ответа 6,4 мес. (95 % ДИ 3,0–10,0).",
+        "safety": "В IDeate-PanTumor01 (все 147 пациентов) явления ≥3 степени возникли у 66 (45 %). Интерстициальная болезнь лёгких, связанная с лечением: две степени 1 и четыре степени 2 при 12 мг/кг; одно явление 5 степени при 16 мг/кг — эта доза прекращена.",
         "source": "Annals of Oncology, PS3-3, Results",
-        "url": "https://www.annalsofoncology.org/article/S0923-7534%2824%2901487-X/fulltext"
+        "url": "https://www.annalsofoncology.org/article/S0923-7534%2824%2901487-X/fulltext",
+        "safety_source": "Daiichi Sankyo, пресс-релиз ESMO 2022, 10.09.2022",
+        "safety_url": "https://www.daiichisankyo.com/files/news/pressrelease/pdf/202209/20220910_E.pdf"
       },
       {
         "names": ["Docetaxel"],
         "year": 2004,
+        "phase": "III",
+        "kind": "survival",
         "population": "TAX 327, мКРРПЖ",
         "outcome": "Доцетаксел каждые три недели с преднизоном против митоксантрона с преднизоном. Медиана ОС 18,9 против 16,5 мес.",
         "os": [0.76, 0.62, 0.94],
@@ -76,6 +1115,8 @@
       {
         "names": ["Apalutamide"],
         "year": 2021,
+        "phase": "III",
+        "kind": "survival",
         "population": "TITAN, метастатический гормоночувствительный РПЖ",
         "outcome": "Апалутамид с АДТ против плацебо с АДТ. Медиана лечения в группе апалутамида 39,3 мес.",
         "os": [0.65, 0.53, 0.79],
@@ -86,12 +1127,106 @@
       {
         "names": ["Darolutamide"],
         "year": 2022,
+        "phase": "III",
+        "kind": "survival",
         "population": "ARASENS, метастатический гормоночувствительный РПЖ",
         "outcome": "Даролутамид с АДТ и доцетакселом против плацебо с АДТ и доцетакселом.",
         "os": [0.68, 0.57, 0.80],
         "p": 0.001,
         "source": "ARASENS, PMID 35179323, Results",
         "url": "https://pubmed.ncbi.nlm.nih.gov/35179323/"
+      },
+      {
+        "names": ["Enzalutamide"],
+        "year": 2026,
+        "published": "2026-01-01",
+        "kind": "survival",
+        "phase": "III",
+        "population": "EMBARK, неметастатический РПЖ с биохимическим рецидивом высокого риска",
+        "outcome": "В анализе ОС комбинация энзалутамида с лейпрорелином превосходила лейпрорелин. Значимого преимущества по ОС для монотерапии энзалутамидом не установлено.",
+        "source": "EMBARK, PMID 41124201, финальный анализ ОС",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41124201/"
+      },
+      {
+        "names": ["Abiraterone"],
+        "year": 2015,
+        "phase": "III",
+        "kind": "survival",
+        "population": "COU-AA-302, мКРРПЖ без предшествующей химиотерапии",
+        "outcome": "Медиана ОС 34,7 мес. на абиратероне с преднизоном против 30,3 мес. на плацебо с преднизоном.",
+        "os": [0.81, 0.70, 0.93],
+        "p": 0.0033,
+        "source": "COU-AA-302, PMID 25601341, финальный анализ ОС",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25601341/"
+      },
+      {
+        "names": ["Nivolumab"],
+        "year": 2020,
+        "phase": "II",
+        "kind": "response",
+        "population": "CheckMate 650, мКРРПЖ до и после химиотерапии",
+        "outcome": "Объективный ответ на комбинации с ипилимумабом составил 25 % и 10 % в двух когортах соответственно. Ранний анализ, вклад компонентов по отдельности не выделен.",
+        "source": "CheckMate 650, PMID 32916128, предварительный анализ",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32916128/"
+      },
+      {
+        "names": ["Saruparib", "AZD5305"],
+        "year": 2026,
+        "published": "2026-03-01",
+        "phase": "I/II",
+        "kind": "response",
+        "population": "PETRANHA, метастатический гормоночувствительный РПЖ",
+        "outcome": "Объективный ответ у 28 из 34 пациентов, пригодных для оценки ответа (82,4 %), из 93 получавших сарупариб с ингибитором андрогенного сигнала и АДТ. Исход относится к комбинации и не выделяет вклад сарупариба.",
+        "safety": "В PETRANHA явления степени ≥3 зарегистрированы у 45 из 93 (48,4 %). Связанные с сарупарибом явления степени ≥3 — у 29 из 93 (31,2 %). Прекращение сарупариба из-за нежелательных явлений у 7 из 93 (7,5 %).",
+        "source": "ASCO GU 2026, JCO, тезисы 177, промежуточный анализ",
+        "url": "https://ascopubs.org/doi/pdfdirect/10.1200/JCO.2026.44.7_suppl.177#page=1"
+      },
+{
+        "names": ["Rinzimetostat", "ORIC-944"],
+        "year": 2026,
+        "published": "2026-03-31",
+        "phase": "I/II",
+        "kind": "biomarker",
+        "population": "Подбор дозы (фаза 1b), мКРРПЖ после абиратерона, комбинация с даролутамидом, доза 400 мг",
+        "outcome": "Снижение ПСА не менее чем на 50 % у 7 из 15 пациентов (47 %), подтверждено у 5 из 15 (33 %). Медиана наблюдения 4,9 мес., медиана rPFS не достигнута; вероятность rPFS 93, 84 и 84 % на 3, 4 и 5 мес. Данные спонсора, без группы сравнения.",
+        "safety": "На дозе 400 мг одно явление степени 3, связанное с лечением; явлений 4–5 степеней нет. Частые явления: усталость 39 %, диарея 22 %, тошнота 22 %. Одно прерывание и одна отмена, снижений дозы не было.",
+        "source": "ORIC Pharmaceuticals, пресс-релиз 31.03.2026: выбор дозы для III фазы, данные подбора дозы",
+        "url": "https://investors.oricpharma.com/news-releases/news-release-details/oricr-pharmaceuticals-reports-selection-rinzimetostat-rp3d"
+      },
+      {
+        "names": ["Opevesostat", "ODM-208", "MK-5684"],
+        "year": 2024,
+        "phase": "I/II",
+        "kind": "biomarker",
+        "population": "CYPIDES, ранее леченный мКРРПЖ",
+        "outcome": "В фазе II CYPIDES снижение ПСА не менее чем на 50 % у 24 из 45 (53,3 %). Медиана лечения 4,4 месяца. Сравнительный эффект фазы III пока не опубликован.",
+        "safety": "Адреналовая недостаточность в фазе IIa потребовала коррекции заместительной терапии у 6 из 45 участников (13,3 %).",
+        "source": "CYPIDES, NEJM Evidence, Results",
+        "url": "https://doi.org/10.1056/EVIDoa2300171"
+      },
+{
+        "names": ["Luxdegalutamide", "JSB462", "ARV-766"],
+        "year": 2024,
+        "phase": "I/II",
+        "kind": "biomarker",
+        "population": "Монотерапия ARV-766 при мКРРПЖ с мутациями лиганд-связывающего домена андрогенного рецептора",
+        "outcome": "Снижение ПСА не менее чем на 50 % у 43 % из 47 оцениваемых пациентов подгруппы. Показатель относится к подгруппе с мутациями.",
+        "safety": "В фазе 1/2 (123 пациента) нежелательные явления 3/4 степени возникли у 46 (37 %), 5 степени — у 3 (2 %). Отмена препарата из-за нежелательных явлений у 10 (8 %), снижение дозы у 9 (7 %).",
+        "source": "ASCO 2024, Petrylak и соавт., слайд 8",
+        "url": "https://arvinasoncologymedical.com/wp-content/uploads/2024/06/Petrylak-ASCO-2024.pdf#page=8",
+        "safety_source": "UroToday, обзор презентации ASCO 2024 (Petrylak), срез 15.04.2024",
+        "safety_url": "https://www.urotoday.com/conference-highlights/asco-2024/asco-2024-prostate-cancer/152618-asco-2024-arv-766-a-protac-androgen-receptor-degrader-in-mcrpc-initial-results-of-a-phase-1-2-study.html"
+      },
+{
+        "names": ["Sacituzumab tirumotecan", "SKB264", "MK-2870"],
+        "year": 2025,
+        "phase": "II",
+        "kind": "response",
+        "population": "MK-2870-002/SKB264-II-06, когорта D, ранее леченный мКРРПЖ, комбинация с пембролизумабом (46 пациентов)",
+        "outcome": "На комбинации с пембролизумабом подтверждённый объективный ответ у 47 % из 19 пациентов с измеримым заболеванием (95 % ДИ 24–71 %). Снижение ПСА не менее чем на 50 % у 37 % (95 % ДИ 23–53 %). Медиана rPFS 12,6 мес. (95 % ДИ 11,3 — не достигнута). Отдельный вклад компонентов не определён.",
+        "safety": "Явления ≥3 степени, связанные с лечением: у 5 из 10 пациентов (50 %) при 4 мг/кг и у 25 из 36 (69 %) при 5 мг/кг. Прекращение sac-TMT из-за них — у 1 из 10 и 2 из 36; один летальный исход, связанный с лечением (сепсис), при 5 мг/кг.",
+        "source": "ESMO 2025, тезисы 2421P, когорта D (срез 18.11.2024)",
+        "url": "https://s3.eu-central-1.amazonaws.com/m-anage.com.storage.esmo/static/esmo2025_abstracts/2421P.html.pdf#page=1"
       }
     ],
     "funnel": [

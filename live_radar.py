@@ -35,7 +35,7 @@ from parsers.molecules import _normalize
 from parsers.registry import SOURCES
 from parsers.runner import BROWSER, event_days, load_dotenv, run_source, slugify
 from parsers.profile import SPHERES
-from src.molecule_card.card import build_card, write_xlsx
+from src.molecule_card.card import MIN_ASSESSED_CRITERIA, RECOMMEND_MIN, build_card, write_xlsx
 from src.molecule_card.excel_style import LABEL, PALE, TEAL, band, style_table
 from radar_dossier import add_preliminary_cards, ranking_rows
 
@@ -628,6 +628,23 @@ def _dossier_card(molecule, data_root, reports_dir, today):
     return card
 
 
+def refresh_saved_dossier(card, molecule):
+    """Пересчитать ранее сохранённую карточку из той же версии исходного досье."""
+    if not card or "assessment" in card or not isinstance(molecule, str) or molecule not in DOSSIER_NAMES:
+        return card
+    revision = card.get("dossier_as_of")
+    if not revision:
+        return card
+    try:
+        today = date.fromisoformat(card.get("as_of") or revision)
+        dossier = json.loads((DOSSIERS / f"{molecule}.json").read_text(encoding="utf-8"))
+    except (OSError, TypeError, ValueError):
+        return card
+    if dossier.get("as_of") != revision or dossier["molecule"].get("inn") != (card.get("molecule") or {}).get("inn"):
+        return card
+    return {**card, **build_card(dossier, today=today)}
+
+
 def dossiers():
     """Молекулы с готовым досье — для страницы приложения."""
     items = []
@@ -668,9 +685,10 @@ def prune_runs(data_root, keep_days=KEEP_DAYS):
 
 def write_area_excel(report, path):
     """Сводка поиска по области: шорт-лист, кандидаты, исследования, патенты, источники."""
-    report = add_preliminary_cards({**report, "candidates": [dict(candidate) for candidate in report.get("candidates") or []]})
+    candidates = [{**candidate, "card": refresh_saved_dossier(candidate.get("card"), candidate.get("candidate_id"))}
+                  for candidate in report.get("candidates") or []]
+    report = add_preliminary_cards({**report, "candidates": candidates})
     ranking = ranking_rows(report)
-    candidates = report["candidates"]
     workbook = Workbook()
     workbook.remove(workbook.active)
 
@@ -686,21 +704,32 @@ def write_area_excel(report, path):
         style_table(ws, widths, headers=(start,), start=start, freeze=f"B{start + 1}", filters=True)
         return ws
 
-    rank_sheet = sheet("Рейтинг", ["Место", "Кандидат", "Решение по отбору", "Приоритет проверки (из 10)",
-                                     "Балл досье", "Критерии предварительной оценки",
-                                     "Исследований", "Публикаций PubMed", "Регистрация в РФ"],
-        ([row["place"], candidate["name"], row["text"], row["priority"]["total"], row["total"],
+    rank_sheet = sheet("Рейтинг", ["Место в отборе", "Кандидат", "Решение по отбору", "Приоритет проверки (из 10)",
+                                     "Балл разработки", "Критерии разработки",
+                                     "Исследований", "Публикаций PubMed", "Регистрация в РФ",
+                                     "Уровень результата", "Опубликованный клинический результат", "Основное название",
+                                     "Фаза", "Безопасность", "Экономика", "Балл разработки при базовом сценарии"],
+        ([row["place"], row["title"], row["text"], row["priority"]["total"], row["total"],
           f'{row["evaluated"]} из 12' if row["evaluated"] is not None else "—",
-          len(candidate.get("studies") or []), row["publications"], (candidate.get("market") or {}).get("label")]
-         for row in ranking for candidate in [candidates[row["index"]]]),
-        [10, 37, 40, 20, 12, 21, 14, 16, 43], start=4)
+          len(candidate.get("studies") or []), row["publications"], (candidate.get("market") or {}).get("label"),
+          result.get("label"), result.get("detail"), row["alias_of"],
+          row["clinical"].get("phase", {}).get("phase"), row["clinical"].get("safety", {}).get("detail"),
+          row["economic_status"], row["scenario_total"]]
+         for row in ranking for candidate in [candidates[row["index"]]]
+         for result in [row["clinical"].get("result", {})]),
+        [13, 37, 40, 20, 15, 21, 14, 16, 43, 27, 60, 31, 11, 55, 33, 25], start=4)
+    for row_number, row in enumerate(ranking, 5):
+        for column, key in ((11, "result"), (13, "phase"), (14, "safety")):
+            if (url := row["clinical"].get(key, {}).get("url")) and url.startswith(("http://", "https://")):
+                rank_sheet.cell(row_number, column).hyperlink = url
     last_column = rank_sheet.max_column
     band(rank_sheet, 1, 1, last_column, "Рейтинг лекарственных кандидатов", color=TEAL, size=16)
     band(rank_sheet, 2, 1, last_column, report.get("area") or "Прогон радара", color=PALE, text_color=LABEL)
     band(rank_sheet, 3, 1, last_column,
          f'{report.get("start") or "—"} — {report.get("end") or "—"}. '
-         "Приоритет проверки учитывает фазу, записи реестров и публикации. "
-         "Отбор новых препаратов требует проверки ГРЛС, патентов и досье.", color=PALE, text_color=LABEL)
+         "Место присваивается кандидатам, прошедшим отбор к разработке. "
+         f"Для рекомендации нужно от +{RECOMMEND_MIN} баллов, от {MIN_ASSESSED_CRITERIA} оценённых критериев "
+         "и допуск по ГРЛС и патентам.", color=PALE, text_color=LABEL)
     decisions = {id(candidates[item["index"]]): item["text"] for item in ranking}
 
     def row(candidate):
@@ -720,9 +749,9 @@ def write_area_excel(report, path):
                "Действующих патентов", "Номера", "Карточка"]
     ordered = sorted(candidates, key=lambda item: (SCREENING.get(item.get("screening"), ("", 99))[1], -len(item.get("studies") or [])))
     widths = [35, 40, 16, 27, 52, 18, 30, 42]
+    shortlist = [(item["place"], candidates[item["index"]]) for item in ranking if item["shortlisted"]]
     sheet("Шорт-лист", ["Место", *columns],
-          ([place, *row(candidate)] for place, candidate in enumerate(
-              (item for item in ordered if item.get("screening") == "cleared"), 1)), [10, *widths])
+          ([place, *row(candidate)] for place, candidate in shortlist), [10, *widths])
     sheet("Кандидаты", columns, (row(candidate) for candidate in ordered), widths)
     sheet("Исследования", ["Источник", "Номер", "Название", "Дата", "Фаза", "Кандидаты"],
           ([study["source"], study["id"], study["title"], study["date"], study["phase"],
@@ -739,6 +768,7 @@ def write_area_excel(report, path):
     if not hasattr(path, "write"):
         Path(path).parent.mkdir(parents=True, exist_ok=True)
     workbook.save(path)
+    return [candidate["name"] for _, candidate in shortlist]
 
 
 def _area_terms(area):
@@ -856,7 +886,6 @@ def discover(payload, data_root, reports_dir=None, progress=None):
         "trials_skipped": len(trials) - len(studies),
         "sources": statuses + [_registration_coverage(candidates)] + _patent_coverage(candidates),
         "candidates": candidates,
-        "shortlist": [candidate["name"] for candidate in candidates if candidate["screening"] == "cleared"],
         "limits": {"registration": REGISTRATION_LIMIT, "patents": PATENT_LIMIT},
         "studies": [dict(_record_summary(row), candidates=link[(row["source"], row["record_id"])]) for row in studies],
         "other_records": [_record_summary(row) for row in window if row["record_type"] not in {"trial", "patent"}],
@@ -864,7 +893,7 @@ def discover(payload, data_root, reports_dir=None, progress=None):
         "excel_name": report_filename("Радар", area, start.isoformat(), end.isoformat()),
     }
     excel_path = data_root / "cards" / result["excel"]
-    write_area_excel(result, excel_path)
+    result["shortlist"] = write_area_excel(result, excel_path)
     _save_report(root, result, data_root, excel_path, reports_dir)
     return result
 

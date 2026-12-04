@@ -31,7 +31,7 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 
 import radar_codex
 import radar_evidence
-from radar_dossier import add_preliminary_cards, ranking_rows
+from radar_dossier import _indication, add_preliminary_cards, ranking_rows
 
 INSTRUCTIONS = (
     "Ты помогаешь анализировать сводку лекарственного радара для исследовательской команды. "
@@ -56,6 +56,9 @@ REPORT_NAME = re.compile(r'[^\\/:*?"<>|\x00-\x1f]{1,200}\.xlsx')
 MODEL_NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9./_:-]{0,99}")
 EXCEL_EXPORT = re.compile(r"/api/runs/([a-f0-9]{32})(?:/candidates/([0-9]{1,6}))?/excel")
 EVIDENCE_ROUTE = re.compile(r"/api/runs/([a-f0-9]{32})/evidence")
+CUSTOM_SOURCE_ID = re.compile(r"custom-[a-f0-9]{12}")
+CUSTOM_SOURCE_LIMIT = 50      # сколько своих сайтов хранить в списке
+CUSTOM_SOURCES_FILE = "custom-sources.json"
 XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 COUNTRIES = {"ru": "Россия", "jp": "Япония", "cn": "Китай", "us": "США"}
 COUNTRY_ORDER = {"ru": 0, "jp": 1, "cn": 2, "us": 3}
@@ -267,6 +270,59 @@ def save_settings(app_root, settings):
     temporary.replace(target)
 
 
+def custom_sources(data_root):
+    """Свои сайты: список с пометкой «Нужен адаптер». Радар их сам не читает."""
+    path = Path(data_root) / CUSTOM_SOURCES_FILE
+    try:
+        stored = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
+    except ValueError:
+        stored = []
+    if not isinstance(stored, list):
+        return []
+    return [item for item in stored if isinstance(item, dict) and CUSTOM_SOURCE_ID.fullmatch(str(item.get("id", "")))
+            and isinstance(item.get("name"), str) and isinstance(item.get("url"), str)]
+
+
+def add_custom_source(data_root, data):
+    """Добавляет сайт в список своих источников. Сервер по ссылке не ходит — адаптера у списка нет."""
+    if not isinstance(data, dict) or set(data) != {"name", "url"}:
+        raise ValueError("Для своего источника нужны название и ссылка.")
+    name, link = data["name"], data["url"]
+    if not isinstance(name, str) or not 0 < len(name.strip()) <= 80:
+        raise ValueError("Укажите название до 80 знаков.")
+    parsed = urlsplit(link.strip() if isinstance(link, str) else "")
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc or parsed.username or parsed.password:
+        raise ValueError("Введите публичную ссылку HTTP или HTTPS.")
+    items = custom_sources(data_root)
+    if any(item["url"] == parsed.geturl() for item in items):
+        raise ValueError("Такой источник уже добавлен.")
+    if len(items) >= CUSTOM_SOURCE_LIMIT:
+        raise ValueError(f"В списке уже {CUSTOM_SOURCE_LIMIT} своих источников: удалите ненужные.")
+    items.append({"id": "custom-" + secrets.token_hex(6), "name": name.strip(), "url": parsed.geturl(),
+                  "added": date.today().isoformat()})
+    save_custom_sources(data_root, items)
+    return items
+
+
+def remove_custom_source(data_root, data):
+    if not isinstance(data, dict) or set(data) != {"id"} or not isinstance(data["id"], str):
+        raise ValueError("Для удаления нужен идентификатор источника.")
+    items = custom_sources(data_root)
+    if not any(item["id"] == data["id"] for item in items):
+        raise ValueError("Такого источника нет в списке.")
+    items = [item for item in items if item["id"] != data["id"]]
+    save_custom_sources(data_root, items)
+    return items
+
+
+def save_custom_sources(data_root, items):
+    path = Path(data_root) / CUSTOM_SOURCES_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+    temporary.replace(path)
+
+
 def public_settings(settings):
     """Настройки для страницы: ключ не отдаётся, только факт, что он задан."""
     return {"provider": settings["provider"], "model": settings["model"], "has_key": bool(_openai_key(settings)),
@@ -450,32 +506,46 @@ def enrich_run(data_root, run_id, settings, progress=lambda count, total: None):
     return result
 
 
+def _dossier_context(full, preliminary):
+    keys = ("priority", "patient_funnel", "patient_scenario")
+    area = _indication((full.get("molecule") or {}).get("nosology"))
+    if area and area == _indication(preliminary["molecule"].get("nosology")):
+        keys += ("clinical_profile", "treatment_costs", "development_inputs", "coverage")
+    return {key: preliminary[key] for key in keys if key in preliminary}
+
+
 def report_view(report):
     """Данные интерфейса и ссылки на пересборку Excel из сохранённого отчёта."""
+    from live_radar import refresh_saved_dossier
+
     add_preliminary_cards(report)
     if report.get("legacy"):
         return report
     base = f"/api/runs/{report['id']}"
     if report.get("mode") == "area":
+        for candidate in report.get("candidates") or []:
+            if candidate.get("card"):
+                candidate["card"] = refresh_saved_dossier(candidate["card"], candidate.get("candidate_id"))
         report["ranking"] = ranking_rows(report)
+        report["shortlist"] = [report["candidates"][row["index"]]["name"]
+                               for row in report["ranking"] if row["shortlisted"]]
         report["excel_url"] = base + "/excel"
         for index, candidate in enumerate(report.get("candidates") or []):
             entry = candidate.get("card") or candidate.get("preliminary")
             if entry:
                 entry["excel_url"] = f"{base}/candidates/{index}/excel"
             if candidate.get("preliminary") and entry is not candidate["preliminary"]:
-                entry["priority"] = candidate["preliminary"]["priority"]
-                entry["patient_funnel"] = candidate["preliminary"]["patient_funnel"]
-                entry["patient_scenario"] = candidate["preliminary"]["patient_scenario"]
+                entry.update(_dossier_context(entry, candidate["preliminary"]))
                 candidate["preliminary"]["excel_url"] = f"{base}/candidates/{index}/excel?format=preliminary"
     elif report.get("mode") == "molecule" and report.get("card"):
+        report["card"] = refresh_saved_dossier(report["card"], report.get("molecule"))
         report["excel_url"] = report["card"]["excel_url"] = base + "/excel"
     return report
 
 
 def export_excel(report, candidate_index=None, *, preliminary=False):
     """Генерирует новую книгу по сохранённым данным. Сетевой сбор не требуется."""
-    from live_radar import write_area_excel
+    from live_radar import refresh_saved_dossier, write_area_excel
     from src.molecule_card.card import write_xlsx
 
     buffer = BytesIO()
@@ -484,16 +554,15 @@ def export_excel(report, candidate_index=None, *, preliminary=False):
     if candidate_index is None and report.get("mode") == "area":
         write_area_excel(report, buffer)
     else:
-        card = report.get("card") if candidate_index is None else None
+        card = refresh_saved_dossier(report.get("card"), report.get("molecule")) if candidate_index is None else None
         candidates = report.get("candidates") or []
         if candidate_index is not None and candidate_index < len(candidates):
             add_preliminary_cards(report)
             candidate = candidates[candidate_index]
             card = candidate.get("preliminary")
-            full = candidate.get("card")
+            full = refresh_saved_dossier(candidate.get("card"), candidate.get("candidate_id"))
             if full and not preliminary:
-                context = ("priority", "patient_funnel", "patient_scenario")
-                card = {**full, **{key: card[key] for key in context}} if card else full
+                card = {**full, **_dossier_context(full, card)} if card else full
         if not card:
             raise ValueError("Карточка для выгрузки не найдена.")
         write_xlsx(card, buffer)
@@ -739,6 +808,7 @@ class RadarHandler(BaseHTTPRequestHandler):
                 import live_radar
                 catalog = sources_catalog(list_runs(root), live_radar.SOURCES, live_radar.has_key)
                 catalog["areas"] = live_radar.areas()
+                catalog["custom"] = custom_sources(root)
                 return self.json_response(200, catalog)
             if path == "/api/runs":
                 return self.json_response(200, list_runs(root))
@@ -777,8 +847,9 @@ class RadarHandler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         evidence_route = EVIDENCE_ROUTE.fullmatch(path)
         codex_apply = re.fullmatch(r"/api/codex/jobs/([a-f0-9]{32})/apply", path)
+        own_source = path in {"/api/sources/custom", "/api/sources/custom/remove"}
         if path not in {"/api/analyze", "/api/collect", "/api/settings", "/api/connection/test", "/api/open",
-                        "/api/runs/import", "/api/codex/jobs"} and not (codex_apply or evidence_route):
+                        "/api/runs/import", "/api/codex/jobs"} and not (codex_apply or evidence_route or own_source):
             self.discard_body()
             return self.json_response(404, {"error": "Маршрут не найден."})
         token = self.headers.get("X-Radar-Session", "")
@@ -840,6 +911,9 @@ class RadarHandler(BaseHTTPRequestHandler):
                 settings = updated_settings(server.settings(), data)
                 save_settings(server.app_root, settings)
                 return self.json_response(200, public_settings(settings))
+            if own_source:
+                change = remove_custom_source if path.endswith("/remove") else add_custom_source
+                return self.json_response(200, {"custom": change(server.data_root, data)})
             if path == "/api/connection/test":
                 if data != {}:
                     return self.json_response(400, {"error": "Для проверки подключения нужен пустой JSON-объект."})

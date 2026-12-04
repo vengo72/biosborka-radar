@@ -4,6 +4,10 @@ import pytest
 from src.molecule_card import economics as e
 
 
+def test_optimistic_sales_cannot_exceed_entire_market():
+    assert e.sales_range(20, 1, 1, 1)["optimistic"] == 24
+
+
 def test_active_patients_follows_partner_model_example():
     assert e.active_patients([10, 6], [1, 0.8]) == [10, 14]
 

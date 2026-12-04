@@ -392,10 +392,10 @@ def test_discover_respects_limits_and_builds_dossier_cards(tmp_path, monkeypatch
         ("DRG0004", "skipped"), ("Enzalutamide", "skipped")]
     assert by_name["Abiraterone"]["checked_patents"] is True and by_name["DRG0002"]["checked_patents"] is False
     assert by_name["DRG0004"]["market"]["searched"] == [] and report["limits"] == {"registration": 3, "patents": 1}
-    assert report["shortlist"] == ["Abiraterone"]
+    assert report["shortlist"] == []
     for name in ("Abiraterone", "Enzalutamide"):
         card = by_name[name]["card"]
-        assert card["verdict"]["text"] == "рекомендовать к разработке"
+        assert card["verdict"]["text"] == "Отложить рекомендацию" and card["verdict"]["evaluated"] == 8
         assert card["reference"]["blocks"]["A"] == "Проверенность источника" and len(card["block_titles"]) == 5
         assert card["rows"][-1]["number"] == "17" and len(card["rows"]) == 19
         book = openpyxl.load_workbook(tmp_path / "data" / "cards" / card["file"])
@@ -420,12 +420,16 @@ def test_search_builds_card_for_dossier_molecule(tmp_path, monkeypatch):
     assert (report["mode"], report["name"], report["title"]) == ("molecule", "абиратерон", "Абиратерона ацетат (абиратерон)")
     assert [study["id"] for study in report["studies"]] == ["NCT1"]
     card = report["card"]
-    assert card["verdict"]["text"] == "рекомендовать к разработке" and card["dossier_as_of"] == "2026-12-03"
+    assert card["verdict"]["text"] == "Отложить рекомендацию" and card["dossier_as_of"] == "2026-12-03"
     assert {study["status"] for study in card["studies"]} == {"опорное", "поддерживающее"}
     name = f"Карточка_абиратерон_{date.today().isoformat()}.xlsx"
     assert card["file_name"] == name and (tmp_path / "data" / "cards" / card["file"]).is_file() and (reports / name).is_file()
     saved = json.loads((tmp_path / "data" / "runs" / report["id"] / "report.json").read_text(encoding="utf-8"))
     assert saved["card"]["verdict"] == card["verdict"] and saved["card_file"] == card["file"]
+    old_card = {**card, "verdict": {"text": "рекомендовать к разработке", "total": 6}}
+    old_card.pop("assessment")
+    assert live_radar.refresh_saved_dossier(old_card, "abiraterone")["verdict"] == card["verdict"]
+    assert old_card["verdict"]["total"] == 6
 
 
 def test_search_rejects_molecule_without_dossier(tmp_path, monkeypatch):

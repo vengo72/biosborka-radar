@@ -56,6 +56,11 @@ def test_launch_waits_for_patent_and_readiness():
     assert cards.launch_year(None, None, 0) is None
 
 
+def test_patent_stop_uses_full_years_from_the_assessment_date():
+    assert cards.patent_wait_years(date(2033, 10, 10), TODAY) == 6
+    assert cards.patent_wait_years(date(2033, 12, 3), TODAY) == 7
+
+
 def test_card_funnel_and_verdict_on_example_like_dossier():
     card = cards.build_card(ralinepag_dossier(), TODAY)
     assert card["launch"] == 2029
@@ -122,6 +127,29 @@ def test_empty_dossier_is_not_stated_without_crash():
     card = cards.build_card({"molecule": {}, "values": {}}, TODAY)
     assert card["counts"]["not_stated"] == 18
     assert card["launch"] is None and card["studies"] == []
+    assert card["verdict"]["total"] is None and card["verdict"]["text"] == "Отложить рекомендацию"
+    assert card["verdict"]["evaluated"] == 0
+    assert all(score["score"] is None for score in card["molecule_scores"])
+
+
+@pytest.mark.parametrize(("total", "evaluated", "stop", "expected"), [
+    (8, 9, False, "Отложить рекомендацию"),
+    (4, 10, False, "условно, нишевый потенциал"),
+    (5, 10, False, "рекомендовать к разработке"),
+    (8, 12, False, "рекомендовать к разработке"),
+    (8, 12, True, "не включать"),
+])
+def test_development_verdict_thresholds(total, evaluated, stop, expected):
+    assert cards.verdict(total, stop, evaluated) == expected
+
+
+def test_study_in_wrong_line_cannot_be_used_for_effect_pool_or_sales():
+    dossier = ralinepag_dossier()
+    dossier["studies"][0]["line"] = "другая линия"
+    dossier["studies"][0]["os"].update(hr=0.6, ci_lower=0.4, ci_upper=0.8)
+    card = cards.build_card(dossier, TODAY)
+    assert all(item(card, number) == "Не указано" for number in ("2", "7", "15"))
+    assert next(score["score"] for score in card["molecule_scores"] if score["code"] == "efficacy") is None
 
 
 def test_xlsx_has_all_items_and_sheets(tmp_path):
@@ -134,4 +162,5 @@ def test_xlsx_has_all_items_and_sheets(tmp_path):
     assert all(any(str(label).startswith(number) for label in labels) for number in numbers)
     assert "КАРТОЧКА ПРЕПАРАТА" in labels and "Ралинепаг" in labels
     assert book["Исследования"]["A2"].value == "S1"
-    assert book["Оценка молекулы"].max_row == 14
+    assert book["Оценка молекулы"]["D14"].value == -2
+    assert book["Оценка молекулы"]["A16"].value == "Сценарий продаж"

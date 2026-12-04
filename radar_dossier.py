@@ -1,18 +1,32 @@
 """Предварительные карточки по данным, сохранённым в прогоне радара."""
 
 import json
+import math
 import re
 from datetime import date
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 from unicodedata import normalize
 
+from radar_economics import model_arm
 from radar_evidence import GENERIC, PROSTATE, publication_findings
 from src.molecule_card import economics
-from src.molecule_card.card import BLOCK_TITLES, MOLECULE_RULES, NOT_STATED, RETENTION_HORIZON, build_card, fmt_num
+from src.molecule_card.card import (
+    BLOCK_TITLES, MIN_ASSESSED_CRITERIA, MOLECULE_RULES, NOT_STATED, RETENTION_HORIZON, WAIT_MINUS, WAIT_STOP,
+    build_card, fmt_num, fmt_pct, patent_wait_years, sales_score_scenarios, verdict as development_verdict,
+)
 
 VERDICT_ORDER = {"рекомендовать к разработке": 0, "условно, нишевый потенциал": 1, "не включать": 2}
 PRIORITY_MAX = 10
+OUTCOME_LEVELS = {
+    "no_benefit": (-1, "Выигрыш не подтверждён"),
+    "biomarker": (1, "Ответ по биомаркеру"),
+    "response": (2, "Объективный ответ без сравнения"),
+    "comparative": (3, "Преимущество в сравнительном исследовании"),
+    "survival": (4, "Преимущество по выживаемости в РКИ"),
+}
+NON_TREATMENT = re.compile(r"\bdiagnos(?:is|tic|tics)\b|诊断|診断|диагност", re.I)
 PHASE_LEVELS = {(1,): (1, "I"), (1, 2): (2, "I/II"), (2,): (3, "II"),
                 (2, 3): (4, "II/III"), (3,): (5, "III"), (4,): (5, "IV")}
 PHASE_NUMBERS = {"I": 1, "II": 2, "III": 3, "IV": 4, "1": 1, "2": 2, "3": 3, "4": 4}
@@ -47,6 +61,9 @@ SCORE_INPUTS = dict(zip(("composition", "substance", "formulation", "production"
                         (FIELD_INPUTS[item] for item in ("5", "4", "5", "6", "2", "3", "7", "14а", "14б", "15"))))
 SCORE_INPUTS.update(patent="Нужны тип, действительность и применимость патента в РФ.",
                     sources="Нужно проверить основания по заполненным пунктам досье и закрыть пробелы.")
+PROSTATE_TRIAL = re.compile(
+    r"\b(?:prostate|prostatic|mcrpc|mhspc|mcspc|рпж|мкрпж|мгчрпж)\b|предстательн\w+ желез|前列腺癌|前立腺がん", re.I,
+)
 SURVIVAL = re.compile(
     r"(?:hazard ratio|\bHR)\s*[:=,]?\s*(\d+\.\d+)\s*[,;(]?\s*95\s*%\s*CI"
     r"\s*[:=,]?\s*(\d+\.\d+)\s*(?:to|[–—-])\s*(\d+\.\d+)", re.I,
@@ -68,9 +85,39 @@ def _reviewed_sources():
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _reviewed_study(sources, name, year):
+def _reviewed_study(sources, name, end):
     return next((study for study in sources.get("studies", [])
-                 if study["year"] <= year and name.casefold() in {key.casefold() for key in study["names"]}), None)
+                 if study.get("published", f"{study['year']}-01-01") <= end
+                 and name.casefold() in {key.casefold() for key in study["names"]}), None)
+
+
+def _named_evidence(sources, section, name):
+    return next((item for item in sources.get(section, [])
+                 if any(alias.casefold() == name.casefold() for alias in item["names"])), None)
+
+
+def _composition_fact(item):
+    if item and item.get("cid"):
+        return {"detail": f"Формула активного вещества {item['formula']}.",
+                "source": f"PubChem CID {item['cid']}", "url": f"https://pubchem.ncbi.nlm.nih.gov/compound/{item['cid']}"}
+    if item:
+        return {key: item[key] for key in ("detail", "source", "url")}
+    return None
+
+
+def _candidate_identity(candidates):
+    """Заводит одну позицию для опубликованных синонимов препарата."""
+    prostate = _reviewed_sources().get("prostate", {})
+    aliases = {}
+    for group in [*prostate.get("products", []), *prostate.get("active_composition", [])]:
+        for alias in group["names"]:
+            aliases[alias.casefold()] = group["names"][0].casefold()
+    return [
+        "docetaxel" if candidate["name"].casefold() == "dtx"
+        and any(_named_in_title("Docetaxel", study) for study in candidate.get("studies") or [])
+        else aliases.get(candidate["name"].casefold(), candidate["name"].casefold())
+        for candidate in candidates
+    ]
 
 
 def _patient_funnel(sources, candidate, published):
@@ -120,6 +167,146 @@ def _phase(value):
     return 0, ""
 
 
+def _clinical_phase(candidate, names, area_pattern, reviewed, curated_phase):
+    options = []
+    for study in candidate.get("studies") or []:
+        title = study.get("title") or ""
+        if not study.get("id") or not area_pattern.search(title) or NON_TREATMENT.search(title):
+            continue
+        # A medicine listed only after “versus” may be an active comparator.
+        subject = re.split(r"\b(?:versus|vs\.?)\s", title, maxsplit=1, flags=re.I)[0]
+        if not any(_named_in_title(name, {"title": subject}) for name in names):
+            continue
+        level, phase = _phase(study.get("phase"))
+        if not phase and (match := PHASE_PATTERN.search(title.upper())):
+            level, phase = _phase(match[0].strip())
+        if phase:
+            options.append((level, phase, str(study["id"]), study.get("url")))
+    for fact in (reviewed, curated_phase):
+        if fact and (phase := fact.get("phase")):
+            options.append((*_phase("PHASE " + phase), fact["source"], fact["url"]))
+    if options:
+        level, phase, source, url = max(options, key=lambda option: option[0])
+        return {"level": level, "phase": phase, "detail": f"Фаза {phase} в этом направлении.", "source": source, "url": url}
+    return {}
+
+
+def _clinical_profile(phase, result, safety, missing_phase):
+    return {
+        "result": {"label": OUTCOME_LEVELS[result["kind"]][1] if result else "Результат не оценён",
+                   "detail": "Численный исход в целевой группе пока не подтверждён.", **result},
+        "safety": {"detail": "Сопоставимые данные о безопасности в целевой группе пока не проверены.", **safety},
+        "phase": {"detail": missing_phase, **phase},
+    }
+
+
+def _clinical_order(clinical):
+    kind = clinical.get("result", {}).get("kind")
+    return OUTCOME_LEVELS.get(kind, (0, ""))[0], clinical.get("phase", {}).get("level", 0)
+
+
+def _treatment_costs(sources, name, end, reviewed):
+    cost = _named_evidence(sources, "treatment_costs", name)
+    if not cost or cost["first_report_end"] > end:
+        cost = {}
+    rows = []
+    if reviewed and reviewed.get("exposure"):
+        rows.append({"label": "Режим или длительность в исследовании", "value": reviewed["exposure"],
+                     "source": reviewed["source"], "url": reviewed["url"]})
+    cycles = cost.get("median_cycles")
+    if cycles:
+        rows.append({"label": "Наблюдавшееся число введений", "value": f"Медиана {cycles['value']}, диапазон {cycles['range']}.",
+                     "source": cycles["source"], "url": cycles["url"]})
+    for ref in cost.get("references", []):
+        per_course = fmt_num(ref["per_cycle"] * cycles["value"])
+        per_cycle = fmt_num(ref["per_cycle"])
+        unit = ref["currency"]
+        rows.append({"label": ref["label"], "value": f"{per_cycle} {unit} за {ref['unit']} · {per_course} {unit} за {cycles['value']} введений (расчёт).",
+                     "source": ref["source"], "url": ref["url"]})
+    if cost.get("procurement"):
+        rows.append(cost["procurement"])
+    rows.extend(cost.get("benchmarks", []))
+    return rows, bool(cost.get("references") or cost.get("benchmarks"))
+
+
+def _development_scenario(spec, end):
+    """Помесячная модель проекта на сценарных, а не наблюдавшихся параметрах РФ."""
+    incidence = spec["incidence"]
+    eligible = incidence["value"] * math.prod(step["share"] for step in spec["eligibility"]["steps"])
+    schedule = spec.get("schedule")
+    if schedule:
+        retention = economics.geometric_retention(schedule["duration_months"], RETENTION_HORIZON)
+        packs_per_month = 365 / 12 / schedule["unit_days"]
+        pack_name, pack_many = schedule.get("unit_names", ("упаковку", "упаковок"))
+        regimen = {"label": "Режим в модели",
+                   "value": f"Одна расчётная единица на {schedule['unit_days']} дней. Срок удержания {fmt_num(schedule['duration_months'], 1)} мес.",
+                   "source": schedule["source"], "url": schedule["url"]}
+    else:
+        cycles = spec["cycles"]
+        distribution, interval = cycles["patients"], cycles["interval_months"]
+        participants = sum(distribution)
+        retention = [sum(distribution[int(month / interval):]) / participants
+                     for month in range(math.ceil(len(distribution) * interval))]
+        mean_cycles = sum(index * count for index, count in enumerate(distribution, 1)) / participants
+        packs_per_month = mean_cycles / sum(retention)
+        pack_name, pack_many = "флакон", "флаконов"
+        regimen = {"label": "Число введений в VISION",
+                   "value": f"Наблюдавшаяся медиана 5, для ожидаемого объёма среднее {fmt_num(mean_cycles, 2)} по распределению {participants} пациентов.",
+                   "source": cycles["source"], "url": cycles["url"]}
+    year = int(end[:4]) + 1
+    months = [f"{year + offset // 12}-{offset % 12 + 1:02d}" for offset in range(24)]
+    base_share = spec["share"]
+    benchmark = spec["price"]
+    price = round(benchmark["provider_tariff_rub"] * benchmark["net_fraction"])
+    runs = {}
+    for key, factors in economics.SCENARIOS.items():
+        share = min(1.0, base_share * factors["share"])
+        net = round(price * factors["price"])
+        model = model_arm({
+            "name": spec["name"], "market_status": "review", "launch_month": months[0],
+            "evidence_date": end, "evidence": "Проверка чувствительности после условного запуска.",
+            "starts": [eligible * share / 12] * len(months), "retention": retention,
+            "administrations_per_month": packs_per_month,
+            "amount_per_administration": 1, "amount_per_pack": 1,
+            "purchase_price_per_pack": net, "net_revenue_per_pack": net,
+        }, months, "forecast", end)["months"]
+        second_year = model[-12:]
+        runs[key] = (sum(row["expected_packs"] for row in second_year),
+                     sum(row["company_revenue_rub"] for row in second_year))
+        if key == "base":
+            peak = model[-1]["active_patients"]
+            ramp = next(index for index, row in enumerate(model, 1) if row["active_patients"] >= peak * Decimal("0.9"))
+    packs, _ = runs["base"]
+    sales = " / ".join(fmt_num(revenue / 1_000_000, 1) for _, revenue in runs.values())
+    model_basis = {"source": "Помесячная модель проекта, условный запуск"}
+    eligibility_basis = spec["eligibility"].get("source") or "Заболеваемость РФ × доли канадской модели доступа, перенос на РФ для сценария."
+    price_reference = benchmark.get("label") or f"тарифа {fmt_num(benchmark['provider_tariff_rub'])} ₽ за введение"
+    price_basis = benchmark.get("source") or "Доля цены в тарифе задана для проверки чувствительности."
+    values = {
+        "7": {"value": f"≈ {fmt_num(eligible)} подходящих стартов в год и ≈ {fmt_num(float(peak) / base_share)} пациентов одновременно на терапии.",
+              "source": eligibility_basis,
+              "url": spec["eligibility"]["url"]},
+        "9": {"value": f"{fmt_num(base_share * 100)} % в базовом варианте. Диапазон {fmt_num(base_share * 50)}–{fmt_num(base_share * 150)} %.", **model_basis},
+        "10": {"value": f"≈ {fmt_num(eligible * base_share)} стартов в год. На пике одновременно ≈ {fmt_num(peak)} наших пациентов.", **model_basis},
+        "12": {"value": f"≈ {fmt_num(packs)} {pack_many} за второй год после условного запуска.", **model_basis},
+        "13": {"value": f"{fmt_num(price)} ₽/{pack_name} как тестовая чистая цена. Основание — {fmt_num(benchmark['net_fraction'] * 100)} % от {price_reference}.",
+               "source": price_basis, "url": benchmark["url"]},
+        "15": {"value": f"{sales} млн ₽ за второй год, низкий / базовый / высокий вариант.", **model_basis},
+        "16": {"value": f"Выход на 90 % расчётного пула за {ramp} мес. после условного запуска при постоянных стартах. Длительность плато и темп спада пока не оценены.", **model_basis},
+    }
+    inputs = [
+        {"label": "Новые диагнозы C61 в РФ за 2025 г.", "value": fmt_num(incidence["value"]), "source": incidence["source"], "url": incidence["url"]},
+        {"label": "Фильтры годового потока", "value": " × ".join(f"{step['name']} {fmt_pct(step['share'])}"
+                                                              for step in spec["eligibility"]["steps"]),
+         "source": eligibility_basis,
+         "url": spec["eligibility"]["url"]},
+        regimen,
+        {"label": "Условия для пересмотра", "value": "Нужны российские годовые старты в нужной линии, цена реализации и договор поставки."},
+    ]
+    revenues = {key: round(revenue) for key, (_, revenue) in runs.items()}
+    return values, inputs, revenues
+
+
 def screening_priority(candidate, evidence=None):
     """Очередь проверки по сохранённым следам поиска, без вывода об эффективности."""
     name = candidate["name"]
@@ -155,44 +342,91 @@ def ranking_rows(report):
     """Единый порядок и вердикты для экрана и XLSX."""
     area = _indication(report.get("area"))
     candidates = report.get("candidates") or []
+    identities = _candidate_identity(candidates)
+    registered = {identities[index] for index, candidate in enumerate(candidates)
+                  if (candidate.get("market") or {}).get("status") == "registered"}
     rows = []
     for index, candidate in enumerate(candidates):
         card = candidate.get("card") or {}
-        verdict = card.get("verdict") if area and _indication((card.get("molecule") or {}).get("nosology")) == area else None
-        order = VERDICT_ORDER.get(str((verdict or {}).get("text", "")).casefold().split(":", 1)[0])
-        if order is None or type(verdict.get("total")) not in (int, float):
-            verdict = None
-            order = 3
-        preliminary = (candidate.get("preliminary") or {}).get("verdict") or {}
+        preliminary = candidate.get("preliminary") or {}
+        partial = preliminary.get("verdict")
+        same_area = area and _indication((card.get("molecule") or {}).get("nosology")) == area
+        full = card.get("verdict") if same_area and not (partial or {}).get("stop") else None
+        verdict = full if full and (full.get("evaluated") or not partial) else partial
+        use_full_score = verdict is not None and verdict is full
+        total = (verdict or {}).get("total")
+        evaluated = (verdict or {}).get("evaluated")
+        total = total if type(total) in (int, float) else None
+        evaluated = evaluated if type(evaluated) is int else None
+        decision = (verdict or {}).get("text") or "Отложить рекомендацию"
+        effective = development_verdict(total, (verdict or {}).get("stop"), evaluated or 0)
+        if not (verdict or {}).get("stop"):
+            decision = effective
+        order = VERDICT_ORDER.get(effective, 3)
         market = (candidate.get("market") or {}).get("status")
-        shortlisted = bool(verdict and order <= 1 and market == "not_found" and candidate.get("screening") == "cleared")
-        if market == "registered":
+        shortlisted = order == 0 and market == "not_found" and candidate.get("screening") == "cleared"
+        if identities[index] in registered:
             decision, group = "Вне отбора: зарегистрирован в РФ", 3
-        elif shortlisted or (verdict and order == 2):
-            decision, group = verdict["text"], 0 if shortlisted else 2
+            shortlisted = False
+        elif shortlisted or order == 2:
+            group = 0 if shortlisted else 2
         elif market not in {"not_found"}:
             decision, group = "Нужно подтвердить статус в РФ", 1
         elif candidate.get("screening") != "cleared":
             decision, group = "Нужно проверить патенты", 1
         else:
-            decision, group = "Нужны данные для решения", 1
-        evidence = (candidate.get("preliminary") or {}).get("evidence") or {}
-        priority = (candidate.get("preliminary") or {}).get("priority") or screening_priority(candidate, evidence)
-        rows.append({"index": index, "verdict": verdict, "order": order, "group": group,
-                     "shortlisted": shortlisted, "text": decision,
-                     "total": verdict["total"] if verdict else preliminary.get("total") if preliminary.get("evaluated") else None,
-                     "evaluated": None if verdict else preliminary.get("evaluated"),
+            group = 1
+        evidence = preliminary.get("evidence") or {}
+        priority = preliminary.get("priority") or screening_priority(candidate, evidence)
+        clinical = preliminary.get("clinical_profile") or {}
+        score_card = card if use_full_score else preliminary
+        title = (score_card.get("molecule") or {}).get("title") or candidate["name"]
+        sales_scenario = use_full_score and any(item["number"] == "15" and item["value"] != NOT_STATED
+                                                 for item in card.get("rows") or [])
+        if preliminary.get("development_inputs"):
+            economic_status = "Есть сценарий, входы требуют сверки"
+        elif sales_scenario:
+            economic_status = "Есть сценарий продаж"
+        else:
+            economic_status = preliminary.get("economic_status", "Данных для расчёта пока нет")
+        rows.append({"index": index, "title": title, "verdict": verdict, "use_full_score": use_full_score,
+                     "order": order, "group": group,
+                     "shortlisted": shortlisted, "text": decision, "total": total if evaluated else None, "clinical": clinical,
+                     "economic_status": economic_status,
+                     "scenario_total": next((item["total"] for item in (score_card.get("score_scenarios") or [])
+                                             if item["key"] == "base"), None),
+                     "evaluated": evaluated,
                      "publications": len(evidence.get("publications") or []), "priority": priority})
-    rows.sort(key=lambda row: (row["group"], row["order"] if row["shortlisted"] else 0,
+    representatives = {}
+    for row in rows:
+        identity = identities[row["index"]]
+        name = candidates[row["index"]]["name"].casefold()
+        effect, phase = _clinical_order(row["clinical"])
+        preference = (not row["shortlisted"], -effect, -phase, name != identity, name)
+        if identity not in representatives or preference < representatives[identity][0]:
+            representatives[identity] = (preference, row["index"])
+    for row in rows:
+        representative = representatives[identities[row["index"]]][1]
+        row["alias_of"] = candidates[representative]["name"] if representative != row["index"] else None
+        if row["alias_of"]:
+            row["shortlisted"] = False
+        outcome, phase = _clinical_order(row["clinical"])
+        row["has_clinical_data"] = row["group"] == 1 and not row["alias_of"] and outcome >= 0 and bool(outcome or phase)
+    rows.sort(key=lambda row: (row["group"], row["alias_of"] is not None, not row["has_clinical_data"],
+                               row["order"] if row["shortlisted"] else 0,
                                -(row["total"] or 0) if row["shortlisted"] else 0,
-                               -(row["priority"]["total"] or 0) if row["group"] == 1 else 0,
+                               tuple(-value for value in _clinical_order(row["clinical"])) if row["has_clinical_data"] else (0, 0),
+                               -(row["priority"]["total"] or 0) if row["group"] == 1 and not row["has_clinical_data"] else 0,
                                candidates[row["index"]]["name"].casefold()))
-    for place, row in enumerate(rows, 1):
-        row["place"] = place if row["shortlisted"] else None
+    final_place = 0
+    for row in rows:
+        final_place += row["shortlisted"]
+        row["place"] = final_place if row["shortlisted"] else None
+        row.pop("has_clinical_data")
     return rows
 
 
-def preliminary_card(candidate, area, end, evidence=None):
+def preliminary_card(candidate, area, end, evidence=None, *, area_pattern=None):
     """Заполнить стандартную карточку фактами из среза и отдельно указать покрытие баллов."""
     card = build_card({"molecule": {"inn": candidate["name"], "nosology": area}, "as_of": end})
     card["block_titles"] = BLOCK_TITLES
@@ -202,7 +436,16 @@ def preliminary_card(candidate, area, end, evidence=None):
     rows = {row["number"]: row for row in card["rows"]}
     name = candidate["name"]
     sources = _reviewed_sources().get("prostate", {}) if _indication(area) in PROSTATE and not GENERIC.search(name) else {}
-    reviewed = _reviewed_study(sources, name, int(end[:4]))
+    reviewed = _reviewed_study(sources, name, end)
+    if area_pattern is None:
+        area_pattern = _clinical_area_pattern(area)
+    active = _named_evidence(sources, "active_composition", name)
+    product = _named_evidence(sources, "products", name)
+    curated_phase = _named_evidence(sources, "phases", name)
+    if curated_phase and curated_phase["published"] > end:
+        curated_phase = None
+    phase = {} if GENERIC.search(name) else _clinical_phase(
+        candidate, (active or product or {}).get("names", [name]), area_pattern, reviewed, curated_phase)
     duration_findings = []
 
     def fill(number, value, source):
@@ -279,11 +522,17 @@ def preliminary_card(candidate, area, end, evidence=None):
             known["zhnvlp"] = (1, source)
             break
     measured = None
+    result = {}
+    safety = {}
     for paper in (evidence or {}).get("publications", []):
         for finding in publication_findings(paper):
             quote = finding["quote"]
             if not _mentions(quote, name) and not _named_in_title(name, paper):
                 continue
+            if (finding["topic"] == "safety" and not safety and paper.get("url")
+                    and area_pattern.search(paper.get("title") or "") and _mentions(quote, name)):
+                safety = {"detail": f"Аннотация: «{quote}». {paper.get('title', '')}",
+                          "source": f"PubMed PMID {paper['pmid']}", "url": paper["url"]}
             if finding["topic"] in {"response", "clinical"} and not measured:
                 measured = (f"Результат из аннотации: «{quote}». {paper.get('title', '')}", f"PubMed PMID {paper['pmid']}",
                             paper.get("url"))
@@ -294,7 +543,10 @@ def preliminary_card(candidate, area, end, evidence=None):
                 if 0 < low <= hr <= high < 1:
                     source = f"PubMed PMID {paper['pmid']}"
                     measured = (f"ОС: HR {hr:g} (95 % ДИ {low:g}–{high:g}). {paper.get('title', '')}", source, paper.get("url"))
-                    known["efficacy"] = (1, source)
+                    if area_pattern.search(paper.get("title") or "") and all(measured[1:]):
+                        known["efficacy"] = (1, source)
+                        result = {"kind": "survival", "detail": measured[0],
+                                  "source": measured[1], "url": measured[2]}
     if measured:
         fill("2", *measured[:2])
         rows["2"]["url"] = measured[2]
@@ -307,33 +559,149 @@ def preliminary_card(candidate, area, end, evidence=None):
             known["efficacy"] = (1 if high < 1 and reviewed["p"] < 0.05 else -1, source)
         fill("2", details, source)
         rows["2"]["url"] = reviewed["url"]
-    product = next((item for item in sources.get("products", [])
-                    if name.casefold() in {alias.casefold() for alias in item["names"]}), None)
+    composition = _composition_fact(active) if phase or reviewed else None
     if product:
         for number, value in product["fields"].items():
             fill(number, value, product["source"])
             rows[number]["url"] = product["url"]
         if product.get("composition_known"):
             known["composition"] = (1, product["source"])
+        for item in product.get("criteria", []):
+            number = item["field"]
+            fill(number, item["detail"], item["source"])
+            rows[number]["url"] = item["url"]
+            known[item["code"]] = (item["score"], item["source"])
+    elif composition:
+        if rows["5"]["value"] == NOT_STATED:
+            fill("5", composition["detail"] + " Состав готовой лекарственной формы требует подтверждения.", composition["source"])
+            rows["5"]["url"] = composition["url"]
+    elif (phase or reviewed) and (approved := _named_evidence(sources, "approved_composition", name)):
+        composition = {"detail": f"Регулятор опубликовал состав готовой формы {approved['product']}.",
+                       "source": f"EMA, {approved['product']}, характеристика препарата, § 2 и 6.1",
+                       "url": f"https://www.ema.europa.eu/en/documents/product-information/{approved['ema_id']}-epar-product-information_en.pdf"}
+        if rows["5"]["value"] == NOT_STATED:
+            fill("5", composition["detail"], composition["source"])
+            rows["5"]["url"] = composition["url"]
+    if reviewed and reviewed.get("kind"):
+        result = {"kind": reviewed["kind"], "detail": rows["2"]["value"],
+                  "source": reviewed["source"], "url": reviewed["url"]}
+        if reviewed.get("safety"):
+            safety = {"detail": reviewed["safety"], "source": reviewed.get("safety_source") or reviewed["source"],
+                      "url": reviewed.get("safety_url") or reviewed["url"]}
+    missing_phase = "В источниках не подтверждена фаза лечения этим препаратом в данном направлении."
+    if GENERIC.search(name):
+        missing_phase = "В записи указана схема, комбинация или класс, для которых балл отдельного препарата не считается."
+    elif studies and all(NON_TREATMENT.search(trial.get("title") or "") for trial in studies):
+        missing_phase = "В срезе указано диагностическое исследование. Шкала применяется к лечебным препаратам."
+    card["clinical_profile"] = _clinical_profile(phase, result, safety, missing_phase)
+    card["treatment_costs"], priced = _treatment_costs(sources, name, end, reviewed)
+    if priced:
+        card["economic_status"] = "Есть ориентиры стоимости"
+        fill("13", "Цена закупки препарата в РФ не подтверждена. Опубликованные тарифы терапии и зарубежные цены собраны в разделе «Стоимость курса».",
+             "Прейскуранты клиник и материалы оценки технологий")
+        rows["13"]["needed"] = FIELD_INPUTS["13"]
+    elif card["treatment_costs"]:
+        card["economic_status"] = "Режим известен, цена не подтверждена"
     card["patient_funnel"], card["patient_scenario"] = _patient_funnel(sources, name, duration_findings)
     if card["patient_funnel"]:
         pool = card["patient_funnel"][-1]
         fill("7", pool["value"], pool.get("source") or "Годовые старты и длительность лечения сверяются по источникам.")
+    development = _named_evidence(sources, "development", name)
+    revenues = {}
+    criteria = {}
+    patent_stop = False
+    if development and development["first_report_end"] <= end:
+        forecast, card["development_inputs"], revenues = _development_scenario(development["scenario"], end)
+        card["molecule"]["nosology"] = f"{area}: {development['cohort']}"
+        for field in ("registration", "patent"):
+            card[field] = development[field]
+        if development.get("title"):
+            card["molecule"]["title"] = development["title"]
+        # Досье может подтвердить статус реестров, который в прогоне остался невыясненным.
+        card["registry_status"] = {key: development[section][flag] for key, section, flag
+                                   in (("market", "registration", "status"), ("screening", "patent", "screening"))
+                                   if flag in development[section]}
+        verified_fields = set()
+        for number, item in (development["facts"] | forecast).items():
+            rows[number].update(item)
+            rows[number].pop("needed", None)
+            if number in forecast:
+                rows[number]["value"] = "Сценарий. " + rows[number]["value"]
+        verified_fields.update(number for number, row in rows.items()
+                               if row["value"] != NOT_STATED and row["source"] and number not in forecast)
+        verified_fields.add("17")
+        card["coverage"] = {"fields": len(rows), "verified": len(verified_fields), "scenario": len(forecast)}
+        criteria = development.get("criterion_facts", {})
+        for code, criterion in criteria.items():
+            basis = criterion["basis"] if "basis" in criterion else rows[criterion["field"]]["source"]
+            known[code] = (criterion["score"], basis)
+        if until := card["patent"].get("active_in_rf_until"):
+            if end <= until:
+                years = patent_wait_years(date.fromisoformat(until), date.fromisoformat(end))
+                patent_stop = years >= WAIT_STOP
+                known["patent"] = (-1 if years >= WAIT_MINUS else 0, card["patent"]["source"])
+            else:
+                card["patent"] = {**card["patent"],
+                                  "text": "Реестровый срок истёк. Нужна повторная проверка блокирующих патентов."}
+        if card["patient_funnel"]:
+            card["patient_funnel"][-1].update(value=rows["7"]["value"], source=rows["7"]["source"], url=rows["7"]["url"])
     for score in card["molecule_scores"]:
-        score["score"], score["basis"] = known.get(score["code"], (None, SCORE_INPUTS[score["code"]]))
+        code = score["code"]
+        score["score"], score["basis"] = known.get(code, (None, SCORE_INPUTS[code]))
+        criterion = criteria.get(code, {})
+        url = (card["patent"].get("url") if code == "patent"
+               else criterion.get("url") or rows.get(criterion.get("field"), {}).get("url"))
+        if url:
+            score["url"] = url
     for number, requirement in FIELD_INPUTS.items():
         if rows[number]["value"] == NOT_STATED:
             rows[number]["needed"] = requirement
+    evaluated = len(known)
     total = sum(value for value, _ in known.values()) if known else None
-    decision = "Отложить рекомендацию"
-    card["verdict"] = {"text": decision, "total": total, "stop": False, "evaluated": len(known)}
-    score_text = f"Предварительная сумма {total:+d}." if known else "Балл не рассчитан."
-    fill("17", f"{decision}. {score_text} Оценено критериев: {len(known)} из {len(MOLECULE_RULES)}.",
+    if revenues and total is not None:
+        card["score_scenarios"] = sales_score_scenarios(revenues, total, evaluated)
+    decision = development_verdict(total, patent_stop, evaluated)
+    if patent_stop:
+        decision += f": патентный стоп в РФ до {date.fromisoformat(until):%d.%m.%Y}"
+    card["verdict"] = {"text": decision, "total": total, "stop": patent_stop, "evaluated": evaluated}
+    score_text = f"Подтверждённая сумма {total:+d}." if known else "Балл не рассчитан."
+    score_scenario = next((item["total"] for item in card.get("score_scenarios", []) if item["key"] == "base"), None)
+    scenario_text = f" При базовом сценарии продаж сумма {score_scenario:+d}." if score_scenario is not None else ""
+    minimum = (f" Для решения по сумме нужно оценить {MIN_ASSESSED_CRITERIA} критериев."
+               if evaluated < MIN_ASSESSED_CRITERIA and not patent_stop else "")
+    fill("17", f"{decision}. {score_text} Оценено критериев: {evaluated} из {len(MOLECULE_RULES)}.{minimum}{scenario_text}",
          "Сведения сохранённого прогона и методика проекта")
     card["counts"].update(sourced=sum(row["value"] != NOT_STATED for row in rows.values()),
                           not_stated=sum(row["value"] == NOT_STATED for row in rows.values()))
-    card["launch_source"] = "Нужны срок блокирующего патента и год готовности к запуску."
+    if coverage := card.get("coverage"):
+        card["counts"].update(sourced=coverage["verified"], assumptions=coverage["scenario"],
+                              not_stated=coverage["fields"] - coverage["verified"] - coverage["scenario"])
+    card["launch_source"] = ("Для выпуска без лицензии учитывается срок патента. Год готовности к запуску неизвестен."
+                             if patent_stop else "Нужны срок блокирующего патента и год готовности к запуску.")
     return card
+
+
+def _clinical_area_pattern(area):
+    if _indication(area) in PROSTATE:
+        return PROSTATE_TRIAL
+    from live_radar import _area_terms
+
+    terms = {term.strip() for term in _area_terms(area or "").values() if term and term.strip()}
+    return re.compile("|".join(re.escape(term) for term in sorted(terms)) or r"(?!)", re.I)
+
+
+def _apply_registry_status(candidate):
+    """Статус реестров из досье заменяет быструю проверку прогона — только в представлении, не в сохранённом отчёте."""
+    from live_radar import SCREENING
+
+    card = candidate.get("preliminary") or {}
+    status = card.get("registry_status") or {}
+    if "market" in status:
+        candidate["market"] = {**(candidate.get("market") or {}), "status": status["market"],
+                               "label": card["registration"]["text"]}
+    if "screening" in status:
+        candidate["screening"] = status["screening"]
+        candidate["screening_label"] = SCREENING[status["screening"]][0]
 
 
 def add_preliminary_cards(report):
@@ -343,8 +711,11 @@ def add_preliminary_cards(report):
         end = date.fromisoformat(report.get("end") or "").isoformat()
     except (TypeError, ValueError):
         return report
+    area = report.get("area")
+    area_pattern = _clinical_area_pattern(area)
     for candidate in report.get("candidates") or []:
         if candidate.get("name"):
             evidence = (report.get("evidence") or {}).get("candidates", {}).get(candidate["name"])
-            candidate["preliminary"] = preliminary_card(candidate, report.get("area"), end, evidence)
+            candidate["preliminary"] = preliminary_card(candidate, area, end, evidence, area_pattern=area_pattern)
+            _apply_registry_status(candidate)
     return report

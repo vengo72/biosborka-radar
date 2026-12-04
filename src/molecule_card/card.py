@@ -15,6 +15,7 @@ ASSUMPTION = "допущение"
 RETENTION_HORIZON = 60  # месяцев удержания в расчёте пула
 WAIT_MINUS, WAIT_STOP = 4, 7  # годы ожидания патента: минус и стоп-фактор
 SALES_STRONG, SALES_WEAK = 300_000_000, 100_000_000
+RECOMMEND_MIN, MIN_ASSESSED_CRITERIA = 5, 10
 MIN_PRICES = 5  # меньше столько цен — медиану не считаем
 ITEM_ORDER = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12",
               "13", "14а", "14б", "14в", "15", "16", "17"]
@@ -123,12 +124,26 @@ def launch_year(patent_until, readiness, lag):
     return max(known) if known else None
 
 
-def verdict(total, patent_stop):
+def patent_wait_years(validity_end, today):
+    remaining = validity_end.year - today.year
+    before_anniversary = (validity_end.month, validity_end.day) < (today.month, today.day)
+    return max(0, remaining - before_anniversary)
+
+
+def verdict(total, patent_stop, evaluated):
     if patent_stop:
         return "не включать"
-    if total >= 4:
+    if total is None or evaluated < MIN_ASSESSED_CRITERIA:
+        return "Отложить рекомендацию"
+    if total >= RECOMMEND_MIN:
         return "рекомендовать к разработке"
     return "условно, нишевый потенциал" if total >= 0 else "не включать"
+
+
+def sales_points(base_sales):
+    if base_sales is None:
+        return None
+    return 1 if base_sales >= SALES_STRONG else (-1 if base_sales < SALES_WEAK else 0)
 
 
 def build_card(dossier, today=None):
@@ -158,25 +173,30 @@ def build_card(dossier, today=None):
 
     # Шапка: патент и старт продаж.
     competitors = market.get("same_inn_competitors")
-    patents = patent_summary(dossier.get("patents") or [], bool(competitors))
+    patent_records = dossier.get("patents") or []
+    checked_patents = bool(dossier.get("patent_search_complete"))
+    patents = patent_summary(patent_records, bool(competitors))
     lag = take("patent_lag_years").get("value") or 0
     readiness = take("readiness_year").get("value")
     launch = launch_year(patents["until"], readiness, lag)
-    wait = patents["until"] - today.year if patents["until"] is not None else 0
-    patent_line = patent_text(patents, bool(competitors))
+    last_patent_date = max((date.fromisoformat(item["validity_end"]) for item in patents["blocking"]), default=None)
+    wait = patent_wait_years(last_patent_date, today) if last_patent_date is not None else 0
+    patent_line = (patent_text(patents, bool(competitors)) if patent_records or checked_patents
+                   else "Полнота проверки блокирующих патентов не подтверждена.")
     patent_source = "; ".join(sorted({p["source"] for p in patents["blocking"] + patents["formulation"]
                                       + patents["use"] if p.get("source")})) \
         or (dossier.get("patents_source") or NOT_STATED)
 
     # Исследования.
     studies = dossier.get("studies") or []
-    ranked = scorecard.rank(studies, dossier.get("target_line"), today)
-    in_target = [row["study"] for row in ranked if dossier.get("target_line")
-                 and row["study"].get("line") == dossier["target_line"]]
-    lead = in_target[0] if in_target else (ranked[0]["study"] if ranked else None)
+    target_line = dossier.get("target_line")
+    ranked = scorecard.rank(studies, target_line, today)
+    lead_result = next((row for row in ranked if not target_line or row["study"].get("line") == target_line), None)
+    lead = lead_result["study"] if lead_result else None
 
     # Экономика: пул, доля, упаковки, цена.
-    new_per_year = take("new_patients_per_year").get("value")
+    incidence_entry = take("new_patients_per_year")
+    new_per_year = incidence_entry.get("value")
     pack_entry = take("pack")
     pack = pack_entry.get("value") or {}
     price_entry = take("price")
@@ -197,7 +217,7 @@ def build_card(dossier, today=None):
     share, share_basis = share_entry.get("value"), _source(share_entry)
     if share is None and competitors is not None:
         share = 1 / (1 + competitors)
-        share_basis = "расчёт: 1 / (1 + число конкурентов с тем же МНН)"
+        share_basis = "допущение: равные доли, 1 / (1 + число конкурентов с тем же МНН)"
     ours = pool * share if pool is not None and share is not None else None
     packs_peak = ours * packs_year if ours is not None and packs_year is not None else None
     sales = None
@@ -229,7 +249,7 @@ def build_card(dossier, today=None):
         _join(developers_source, market.get("source")))
     confirmed = efficacy_entry.get("confirmed")
     if confirmed is None:
-        confirmed = (1 if ranked[0]["scores"]["B1"] == 1 else -1) if ranked else 0
+        confirmed = (1 if lead_result["scores"]["B1"] == 1 else -1) if lead_result else None
     else:
         confirmed = 1 if confirmed is True else -1
     scored("efficacy", confirmed, efficacy_source)
@@ -256,7 +276,7 @@ def build_card(dossier, today=None):
     shares_entry = take("competitor_shares")
     add("8", "Расчётное конкурентное окружение", _join(environment, shares_entry.get("text")),
         _join(market.get("source"), shares_entry.get("source")))
-    scored("competitors", -1 if competitors else (1 if competitors == 0 else 0), market.get("source"))
+    scored("competitors", _invert(competitors > 0) if competitors is not None else None, market.get("source"))
     add("9", "Доля нашего лиценз. дженерика (пик, базовый)", None if share is None else fmt_pct(share), share_basis)
     add("10", "Наши пациенты на пике (базовый)", None if ours is None else "{} чел.".format(fmt_num(ours)),
         "расчёт: п. 7 × п. 9")
@@ -281,10 +301,13 @@ def build_card(dossier, today=None):
     add("13", "Справедливая цена (дженерик), RUB/уп.", price_text, price_source)
     orphan_entry = take("orphan_list")
     add("14а", "Орфанный перечень", _yes_no(orphan_entry.get("value")), _source(orphan_entry))
-    scored("orphan_list", 1 if orphan_entry.get("value") is True else 0, _source(orphan_entry))
+    orphan_status = orphan_entry.get("value")
+    scored("orphan_list", int(orphan_status) if isinstance(orphan_status, bool) else None, _source(orphan_entry))
     zhnvlp_entry = take("zhnvlp")
     add("14б", "ЖНВЛП", _yes_no(zhnvlp_entry.get("value")), _source(zhnvlp_entry))
-    scored("zhnvlp", 1 if zhnvlp_entry.get("value") is True else 0, _source(zhnvlp_entry))
+    zhnvlp_status = zhnvlp_entry.get("value")
+    scored("zhnvlp", int(zhnvlp_status) if isinstance(zhnvlp_status, bool)
+           else 0 if zhnvlp_status == "со временем" else None, _source(zhnvlp_entry))
     channels, channels_source = statement("channels")
     add("14в", "Каналы закупок", channels, channels_source)
     add("15", "Диапазон пиковых продаж, млн RUB", None if sales is None else "{} – {} – {} (пессим./базовый/оптим.)".format(
@@ -298,49 +321,71 @@ def build_card(dossier, today=None):
             fmt_num(lifecycle.get("decline_annual", 0) * 100, 1))
     add("16", "Жизненный цикл", life_text, "вывод — расчёт по медиане PFS опорного исследования; плато и "
         "снижение — {}".format(_source(values.get("lifecycle") or {})))
-    base_sales = sales["base"] if sales else None
-    scored("sales", 0 if base_sales is None else (1 if base_sales >= SALES_STRONG else (
-        -1 if base_sales < SALES_WEAK else 0)), "п. 15, базовый сценарий")
+    sales_inputs_verified = share_entry.get("value") is not None and all(
+        entry.get("source") and not entry.get("assumption")
+        for entry in (incidence_entry, share_entry, pack_entry, price_entry)
+    )
+    base_sales = sales["base"] if sales and sales_inputs_verified else None
+    sales_basis = "п. 15, базовый расчёт по подтверждённым входам" if base_sales is not None else (
+        "п. 15, см. сценарии продаж" if sales else "Нужны объём рынка, доля, расход упаковок и цена")
+    scored("sales", sales_points(base_sales), sales_basis)
 
     # Оценка молекулы.
     composition_entry = take("composition_known")
     scored("composition", _sign(composition_entry.get("value")), _source(composition_entry))
-    scored("patent", 1 if patents["until"] is None else (-1 if wait >= WAIT_MINUS else 0),
-           "блокирующих патентов нет; " + patent_source if patents["until"] is None
-           else "срок ожидания {} лет; {}".format(wait, patent_source))
+    patent_points = (1 if checked_patents else None) if patents["until"] is None else (-1 if wait >= WAIT_MINUS else 0)
+    patent_basis = ("срок ожидания {} лет; {}".format(wait, patent_source) if patents["until"] is not None
+                    else ("блокирующих патентов нет; " + patent_source if checked_patents
+                          else "Полнота проверки блокирующих патентов не подтверждена. " + patent_source))
+    scored("patent", patent_points, patent_basis)
     filled = [entry for entry in used if entry.get("value", entry.get("text")) not in (None, NOT_STATED)]
     assumptions = [entry for entry in filled if entry.get("assumption")]
     unverified = [entry for entry in filled if not entry.get("source") and not entry.get("assumption")]
-    scored("sources", -1 if unverified else (0 if assumptions else 1),
+    scored("sources", (-1 if unverified else (0 if assumptions else 1)) if filled else None,
            "по источникам {}, с пометкой «допущение» {}, без источника {}".format(
                len(filled) - len(assumptions) - len(unverified), len(assumptions), len(unverified)))
-    total = sum(item["score"] for item in scores)
+    evaluated = [item["score"] for item in scores if item["score"] is not None]
+    total = sum(evaluated) if evaluated else None
     stop = patents["until"] is not None and wait >= WAIT_STOP
-    decision = verdict(total, stop)
+    decision = verdict(total, stop, len(evaluated))
     if stop:
         decision += ": патент до {} г., ожидание {} лет".format(patents["until"], wait)
-    plus = [PHRASES[item["code"]][0] for item in scores if item["score"] > 0]
-    minus = [PHRASES[item["code"]][1] for item in scores if item["score"] < 0]
+    plus = [PHRASES[item["code"]][0] for item in scores if (item["score"] or 0) > 0]
+    minus = [PHRASES[item["code"]][1] for item in scores if (item["score"] or 0) < 0]
+    score_text = f"{total:+d}".replace("-", "−") if total is not None else NOT_STATED
     not_stated = sum(1 for row in rows if row["value"] == NOT_STATED)
     add("17", "Итоговое заключение",
-        "Плюсы: {}. Минусы: {}. Сумма {}. Рекомендация — {}. Значений по источникам {}, с пометкой "
+        "Плюсы: {}. Минусы: {}. Сумма {} по {} из {} критериев. Рекомендация — {}. Значений по источникам {}, с пометкой "
         "«допущение» {}, не указано {}.".format(
-            ", ".join(plus) or "нет", ", ".join(minus) or "нет", ("{:+d}".format(total)).replace("-", "−"),
+            ", ".join(plus) or "нет", ", ".join(minus) or "нет", score_text, len(evaluated), len(MOLECULE_RULES),
             decision, len(filled) - len(assumptions) - len(unverified), len(assumptions), not_stated),
         "оценка молекулы по 12 условиям — лист «Оценка молекулы»")
 
     order = {number: index for index, number in enumerate(ITEM_ORDER)}
-    return {"molecule": dossier.get("molecule") or {}, "as_of": today.isoformat(),
+    card = {"molecule": dossier.get("molecule") or {}, "as_of": today.isoformat(),
             "launch": launch,
             "launch_source": "расчёт: max(патент + лаг {}; готовность {})".format(
                 lag, _source(values.get("readiness_year") or {})),
             "patent": {"text": patent_line, "source": patent_source},
             "rows": sorted(rows, key=lambda row: order[row["number"]]), "studies": ranked,
             "molecule_scores": scores,
-            "verdict": {"text": decision, "total": total, "stop": stop},
+            "assessment": {"minimum_evaluated": MIN_ASSESSED_CRITERIA, "minimum_score": RECOMMEND_MIN},
+            "verdict": {"text": decision, "total": total, "stop": stop, "evaluated": len(evaluated)},
             "counts": {"sourced": len(filled) - len(assumptions) - len(unverified),
                        "assumptions": len(assumptions), "unverified": len(unverified),
                        "not_stated": sum(1 for row in rows if row["value"] == NOT_STATED)}}
+    if sales and base_sales is None:
+        card["score_scenarios"] = sales_score_scenarios(sales, total, len(evaluated))
+    return card
+
+
+def sales_score_scenarios(revenues, total, evaluated):
+    return [
+        {"key": key, "label": economics.SCENARIO_TITLES[key], "sales_rub": revenue,
+         "sales_points": sales_points(revenue), "total": (total or 0) + sales_points(revenue),
+         "evaluated": evaluated + 1}
+        for key, revenue in revenues.items()
+    ]
 
 
 def write_xlsx(card, path):
@@ -383,9 +428,27 @@ def write_xlsx(card, path):
     row = line(4, "Показатель", "Значение", "Источники и основания", header=True)
     ws.freeze_panes = "C5"
     row = line(row, "Старт продаж в РФ", card["launch"] or "—", card["launch_source"] or "—")
-    if card.get("registration"):
-        row = line(row, "Регистрация в РФ", card["registration"]["text"], card["registration"]["source"] or "—")
-    row = line(row, "Патентная оценка", card["patent"]["text"], card["patent"]["source"] or "—")
+    for key, label in (("registration", "Регистрация в РФ"), ("patent", "Патентная оценка")):
+        if info := card.get(key):
+            row = line(row, label, info["text"], info["source"] or "—")
+            if (info.get("url") or "").startswith(("http://", "https://")):
+                ws.cell(row - 1, 6).hyperlink = info["url"]
+    if coverage := card.get("coverage"):
+        filled = coverage["verified"] + coverage["scenario"]
+        row = line(row, "Поля карточки", f"{filled} из {coverage['fields']} полей",
+                   f"{coverage['verified']} по источникам, {coverage['scenario']} сценарных")
+    if "evaluated" in card["verdict"]:
+        evaluated = card["verdict"]["evaluated"]
+        row = line(row, "Покрытие оценки разработки", f"{evaluated} из {len(MOLECULE_RULES)} критериев",
+                   f"Для рекомендации нужно от +{RECOMMEND_MIN} баллов и от {MIN_ASSESSED_CRITERIA} оценённых критериев.")
+    if clinical := card.get("clinical_profile"):
+        band(ws, row, 2, 6, "Эффективность, безопасность и стадия")
+        row += 1
+        for key, title in (("result", "Клинический результат"), ("safety", "Безопасность"), ("phase", "Стадия исследований")):
+            info = clinical[key]
+            row = line(row, title, info["detail"], info.get("source") or "—")
+            if (info.get("url") or "").startswith(("http://", "https://")):
+                ws.cell(row - 1, 6).hyperlink = info["url"]
     priority = card.get("priority")
     if priority:
         priority_value = f'{priority["total"]} из {priority["max"]}' if priority["total"] is not None else "—"
@@ -406,12 +469,16 @@ def write_xlsx(card, path):
                    item.get("needed") or item["source"] or "—")
         if (item.get("url") or "").startswith(("http://", "https://")):
             ws.cell(row - 1, 6).hyperlink = item["url"]
-    for key, title in (("patient_funnel", "Воронка пациентов в РФ"),
+    for key, title in (("treatment_costs", "Стоимость курса · ориентиры по открытым ценам"),
+                       ("development_inputs", "Сценарий развития в РФ · входные данные"),
+                       ("patient_funnel", "Воронка пациентов в РФ"),
                        ("patient_scenario", "Исторический сценарий для отдельного показания")):
         if not card.get(key):
             continue
         band(ws, row, 2, 6, title)
         row += 1
+        if key == "treatment_costs":
+            row = line(row, "Граница расчёта", "Тарифы клиник относятся к медицинской услуге. Цены на флакон относятся к отдельным зарубежным рынкам. Расчёт умножает цену на медиану введений из исследования.", "Без прогноза продаж в РФ")
         for item in card[key]:
             row = line(row, item["label"], item["value"], item.get("source") or "—")
             if (item.get("url") or "").startswith(("http://", "https://")):
@@ -464,7 +531,18 @@ def write_xlsx(card, path):
     ws3.append(["Условие", "Плюс", "Минус", "Оценка", "Основание"])
     for item in card["molecule_scores"]:
         ws3.append([item["title"], *MOLECULE_RULES[item["code"]][1:], item["score"], item["basis"]])
+        if (item.get("url") or "").startswith(("http://", "https://")):
+            ws3.cell(ws3.max_row, 5).hyperlink = item["url"]
     ws3.append(["Сумма", None, None, card["verdict"]["total"], card["verdict"]["text"]])
+    total_row = ws3.max_row
+    scenario_headers = []
+    if scenarios := card.get("score_scenarios"):
+        ws3.append([])
+        ws3.append(["Сценарий продаж", "Выручка, млн ₽", "Баллы за продажи", "Сумма", "Основание"])
+        scenario_headers.append(ws3.max_row)
+        for item in scenarios:
+            ws3.append([item["label"], round(item["sales_rub"] / 1e6, 1), item["sales_points"], item["total"],
+                        f'{item.get("evaluated", card["verdict"].get("evaluated", 0) + 1)} из {len(MOLECULE_RULES)} критериев с учётом сценарного балла по п. 15'])
 
     ws4 = wb.create_sheet("Правила")
     ws4.append(["Условие", "Блок (вес)", "+1", "0", "−1"])
@@ -485,8 +563,8 @@ def write_xlsx(card, path):
     for cell, url in links:
         cell.hyperlink = url
         cell.font = font(LABEL)
-    style_table(ws3, [38, 31, 38, 13, 61], freeze="B2")
-    for cell in ws3[ws3.max_row]:
+    style_table(ws3, [38, 31, 38, 13, 61], headers=(1, *scenario_headers), freeze="B2")
+    for cell in ws3[total_row]:
         cell.font, cell.fill = font(LABEL, bold=True), fill(PALE)
     style_table(ws4, [32, 32, 36, 28, 42], headers=(1, 20), freeze="B2")
     wb.save(path)
@@ -518,12 +596,12 @@ def _source(entry):
 
 
 def _invert(value):
-    """Флаг риска или сложности: False → +1, True → −1, не указано → 0."""
-    return 1 if value is False else (-1 if value is True else 0)
+    """Флаг риска или сложности: False → +1, True → −1, без значения балл отсутствует."""
+    return 1 if value is False else (-1 if value is True else None)
 
 
 def _sign(value):
-    return 1 if value is True else (-1 if value is False else 0)
+    return 1 if value is True else (-1 if value is False else None)
 
 
 def _yes_no(value):

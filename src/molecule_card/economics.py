@@ -84,7 +84,7 @@ def sales_range(pool_patients, share, packs_year, price):
     """Пиковые продажи по трём сценариям, RUB: пул × доля × упаковок × цена."""
     if not 0 <= share <= 1:
         raise ValueError("доля должна быть в пределах от 0 до 1")
-    return {name: pool_patients * share * mult["share"] * packs_year * price * mult["price"]
+    return {name: pool_patients * min(1.0, share * mult["share"]) * packs_year * price * mult["price"]
             for name, mult in SCENARIOS.items()}
 
 

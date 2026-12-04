@@ -1,5 +1,5 @@
 param(
-    [string]$InstallRoot = (Join-Path $env:LOCALAPPDATA 'BiosborkaRadar\app-20261204-multi-area'),
+    [string]$InstallRoot = (Join-Path $env:LOCALAPPDATA 'BiosborkaRadar\app-20261204-development-criteria'),
     [string]$Desktop = [Environment]::GetFolderPath('DesktopDirectory')
 )
 
@@ -52,7 +52,7 @@ function Copy-PackageItem($packageRoot, $name, $destination) {
 # the card calculation, the dossiers and (when packed) the example runs.
 $package = @(
     'radar_app.py', 'radar_codex.py', 'radar_dossier.py', 'live_radar.py', 'radar-interface.html', 'radar-icon.ico', 'requirements.txt', '.env.example',
-    'Set-WeeklyRadar.ps1', 'radar_evidence.py',
+    'Set-WeeklyRadar.ps1', 'radar_evidence.py', 'radar_economics.py',
     '.agents\skills\source-parsers\scripts', 'src\molecule_card',
     'knowledge\dossiers', 'knowledge\radar-molecules.json', 'knowledge\dossier-evidence.json'
 )
