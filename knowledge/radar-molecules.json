@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "molecules": [
+    {
+      "id": "abiraterone",
+      "name": "Абиратерон",
+      "aliases": [
+        {
+          "name": "abiraterone",
+          "evidence": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/202379s035lbl.pdf#page=18"
+        },
+        {
+          "name": "abiraterone acetate",
+          "evidence": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/202379s035lbl.pdf#page=18"
+        },
+        {
+          "name": "абиратерона ацетат",
+          "evidence": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/202379s035lbl.pdf#page=18"
+        },
+        {
+          "name": "Zytiga",
+          "evidence": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/202379s035lbl.pdf#page=18"
+        }
+      ]
+    },
+    {
+      "id": "fluorouracil",
+      "name": "Фторурацил",
+      "aliases": [
+        {
+          "name": "fluorouracil",
+          "evidence": "https://clinicaltrials.gov/study/NCT05677490"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=8b75cfd9-8b7a-47a8-a1c1-2d52c6bc3801"
+    },
+    {
+      "id": "docetaxel",
+      "name": "Доцетаксел",
+      "aliases": [
+        {
+          "name": "docetaxel",
+          "evidence": "https://clinicaltrials.gov/study/NCT06925737"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=e879ed70-c086-4692-ab46-2af260b76932"
+    },
+    {
+      "id": "enzalutamide",
+      "name": "Энзалутамид",
+      "aliases": [
+        {
+          "name": "enzalutamide",
+          "evidence": "https://clinicaltrials.gov/study/NCT06096870"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=5fae7963-3da1-4866-bc0f-bfd1c6d1a494"
+    },
+    {
+      "id": "nivolumab",
+      "name": "Ниволумаб",
+      "aliases": [
+        {
+          "name": "nivolumab",
+          "evidence": "https://clinicaltrials.gov/study/NCT05176483"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=56ea63d4-5db6-4acb-8087-f5176733e2d4"
+    },
+    {
+      "id": "abemaciclib",
+      "name": "Абемациклиб",
+      "aliases": [
+        {
+          "name": "abemaciclib",
+          "evidence": "https://jrct.mhlw.go.jp/en-latest-detail/jRCT2051260234"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=8caaff65-b9fb-423c-a74c-218570997d55"
+    },
+    {
+      "id": "apalutamide",
+      "name": "Апалутамид",
+      "aliases": [
+        {
+          "name": "apalutamide",
+          "evidence": "https://clinicaltrials.gov/study/NCT06931340"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=f7c54b6d-0e2c-4f4c-a797-2d0dcabcc894"
+    },
+    {
+      "id": "capecitabine",
+      "name": "Капецитабин",
+      "aliases": [
+        {
+          "name": "capecitabine",
+          "evidence": "https://jrct.mhlw.go.jp/en-latest-detail/jRCT2051260234"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=8c667304-a8b2-49af-afa7-2d0821643074"
+    },
+    {
+      "id": "darolutamide",
+      "name": "Даролутамид",
+      "aliases": [
+        {
+          "name": "darolutamide",
+          "evidence": "https://clinicaltrials.gov/study/NCT07723248"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=13787149-9844-4a38-8989-a4475eb99b1e"
+    },
+    {
+      "id": "dexamethasone",
+      "name": "Дексаметазон",
+      "aliases": [
+        {
+          "name": "dexamethasone",
+          "evidence": "https://clinicaltrials.gov/study/NCT07908524"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=31793ac7-cd98-4983-b63d-c9f83ae980ee"
+    },
+    {
+      "id": "enfortumab-vedotin",
+      "name": "Энфортумаб ведотин",
+      "aliases": [
+        {
+          "name": "enfortumab vedotin",
+          "evidence": "https://clinicaltrials.gov/study/NCT03474107"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=282cc1f4-d226-4848-b24b-7f1c96fe847d"
+    },
+    {
+      "id": "fludrocortisone",
+      "name": "Флудрокортизон",
+      "aliases": [
+        {
+          "name": "fludrocortisone",
+          "evidence": "https://clinicaltrials.gov/study/NCT07908524"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=1fb781b4-c337-4312-9a30-40f113f0c3da"
+    },
+    {
+      "id": "ipilimumab",
+      "name": "Ипилимумаб",
+      "aliases": [
+        {
+          "name": "ipilimumab",
+          "evidence": "https://clinicaltrials.gov/study/NCT05176483"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=37db3ada-cfb9-46d8-884e-c6d30aa1befc"
+    },
+    {
+      "id": "irinotecan",
+      "name": "Иринотекан",
+      "aliases": [
+        {
+          "name": "irinotecan",
+          "evidence": "https://clinicaltrials.gov/study/NCT05677490"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=0ca037cd-4910-4f44-8d01-ae56f64368af"
+    },
+    {
+      "id": "leucovorin-calcium",
+      "name": "Кальция фолинат",
+      "aliases": [
+        {
+          "name": "leucovorin calcium",
+          "evidence": "https://clinicaltrials.gov/study/NCT05677490"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=d6e211a6-f4ed-4efc-a9c6-64f2e81885f0"
+    },
+    {
+      "id": "leuprolide",
+      "name": "Лейпрорелин",
+      "aliases": [
+        {
+          "name": "leuprolide",
+          "evidence": "https://clinicaltrials.gov/study/NCT02319837"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=1e3015c4-0b92-4a6a-8532-63fc34856369"
+    },
+    {
+      "id": "oxaliplatin",
+      "name": "Оксалиплатин",
+      "aliases": [
+        {
+          "name": "oxaliplatin",
+          "evidence": "https://clinicaltrials.gov/study/NCT05677490"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=00b07ae6-7306-45a6-adfd-1f84e7c4412e"
+    },
+    {
+      "id": "paclitaxel",
+      "name": "Паклитаксел",
+      "aliases": [
+        {
+          "name": "paclitaxel",
+          "evidence": "https://clinicaltrials.gov/study/NCT03474107"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=33017a24-9cfc-4682-be5c-d8de70fc98a4"
+    },
+    {
+      "id": "prednisolone",
+      "name": "Преднизолон",
+      "aliases": [
+        {
+          "name": "prednisolone",
+          "evidence": "https://clinicaltrials.gov/study/NCT07908524"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=cdb184b8-f375-40fb-9c7f-ad4c7f8fa1ec"
+    },
+    {
+      "id": "vinflunine",
+      "name": "Винфлунин",
+      "aliases": [
+        {
+          "name": "vinflunine",
+          "evidence": "https://clinicaltrials.gov/study/NCT03474107"
+        }
+      ],
+      "evidence": "https://grls.rosminzdrav.ru/Grls_View_v2.aspx?routingGuid=e8be8a2e-112d-46a2-a554-ceffb5d5ca19"
+    }
+  ],
+  "record_links": []
+}

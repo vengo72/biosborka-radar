@@ -1,0 +1,112 @@
+{
+ "results": {
+  "total_num_results": 200,
+  "total_num_pages": 20,
+  "many_results": true,
+  "num_page": 0,
+  "cluster": [
+   {
+    "result": [
+     {
+      "patent": {
+       "title": " Композиции и способы для лечения злокачественной опухоли",
+       "snippet": " Группа изобретений относится к медицине и может быть использована для лечения пациента, у которого диагностирована злокачественная опухоль, ассоциированная с киназой WEE1. Для этого пациенту проводят измерение уровня экспрессии гена PKMYT1 в биологическом образце, содержащем злокачественные клетки &hellip;",
+       "priority_date": "2012-11-28",
+       "filing_date": "2013-11-22",
+       "grant_date": "2018-07-05",
+       "publication_date": "2018-07-05",
+       "assignee": "Мерк Шарп И Доум Корп.",
+       "publication_number": "RU2660349C2",
+       "language": "ru",
+       "pdf": "ad/da/14/01c23146274da8/RU2660349C2.pdf",
+       "family_metadata": {
+        "aggregated": {
+         "country_status": [
+          {
+           "country_code": "EP",
+           "best_patent_stage": {
+            "state": "ACTIVE"
+           }
+          },
+          {
+           "country_code": "RU",
+           "best_patent_stage": {
+            "state": "ACTIVE"
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "patent": {
+       "title": " Сайт-специфичная конъюгация линкерных лекарственных препаратов с антителами и &hellip;",
+       "snippet": " Изобретение относится к конъюгатам антитело-лекарственное средство для лечения солидных опухолей и гематологических злокачественных образований, в котором лекарственное средство с линкером сайт-специфичным образом конъюгировано с антителом или его антигенсвязывающим фрагментом, которое связывается &hellip;",
+       "priority_date": "2014-05-22",
+       "filing_date": "2015-05-22",
+       "grant_date": "2018-10-18",
+       "publication_date": "2018-10-18",
+       "assignee": "Синтон Байофармасьютикалс Б. В.",
+       "publication_number": "RU2670157C2",
+       "language": "ru",
+       "pdf": "d4/4a/ae/56f30b9e52c803/RU2670157C2.pdf",
+       "family_metadata": {
+        "aggregated": {
+         "country_status": [
+          {
+           "country_code": "EP",
+           "best_patent_stage": {
+            "state": "ACTIVE"
+           }
+          },
+          {
+           "country_code": "RU",
+           "best_patent_stage": {
+            "state": "ACTIVE"
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "patent": {
+       "title": " Композиции с паклитакселом, альбумином и связывающим средством и способы их &hellip;",
+       "snippet": " В одном из вариантов осуществления терапевтическое средство представляет собой <b>абиратерон</b>, бендамустин, бортезомиб, карбоплатин, кабацитаксел, цисплатин, хлорамбуцил, дазатиниб, доцетаксел, доксорубицин, эпирубицин, эрлотиниб, этопозид, эверолимус, гефитиниб, идарубицин, иматиниб, гидроксимочевину, &hellip;",
+       "priority_date": "2016-09-06",
+       "filing_date": "2017-09-06",
+       "grant_date": "2021-10-06",
+       "publication_date": "2021-10-06",
+       "assignee": "Мэйо Фаундейшн Фор Медикал Эдьюкейшн Энд Рисерч",
+       "publication_number": "RU2756892C2",
+       "language": "ru",
+       "pdf": "58/00/e6/70f7534ff370b4/RU2756892C2.pdf",
+       "family_metadata": {
+        "aggregated": {
+         "country_status": [
+          {
+           "country_code": "EP",
+           "best_patent_stage": {
+            "state": "ACTIVE"
+           }
+          },
+          {
+           "country_code": "RU",
+           "best_patent_stage": {
+            "state": "ACTIVE"
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "chem_exhausted": false,
+  "summary": {}
+ }
+}

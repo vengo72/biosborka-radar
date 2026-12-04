@@ -1,0 +1,45 @@
+<!-- ФИПС, реестр изобретений RUPAT, сокращено 01.12.2026: форма поиска реестра -->
+<form id="form1" name="form1" method="post" action="/registers-web/action?acName=searchFormSubmit" onsubmit="DocNumber.value=searchParValue.value" target="_blank" accept-charset="UTF-8">
+					<input name="DB" value="RUPAT" type="hidden">
+					<input name="DocNumber" value="0" type="hidden">
+					<input name="TypeFile" value="html" type="hidden">
+					<div class="onefield">
+						<div class="name">Параметр:</div>
+						<div class="input">
+							<select name="searchPar" onchange="settext(this.selectedIndex, this);" id="searchPar">
+									
+									<option value="par_5">Номер регистрации</option>
+									
+									<option value="par_3">Дата публикации</option>
+									
+									<option value="par_7">Индекс МПК</option>
+									
+							</select>
+						</div>
+					</div>
+					<div class="onefield">
+						<div class="name">Значение:</div>
+						<div class="input"><input type="text" name="searchParValue" id="searchParValue" value=""></div>
+						<div class="hint" id="searchParHint"></div>
+					</div>
+					<div class="onefield">
+						<div class="name no-on-1100"> </div>
+						<input type="submit" value="Найти">
+					</div>
+					<script>
+			  var tips= new Array("Например: 2245856","Например: 2007.06.27","Например: D04H   1/64");// var tips= new Array("Например: 60000","Например: 2006.04.16","Например: 15-04");
+			  function settext(i, thisObj) {
+				  if (thisObj.options[i].value == "par_5") { //par_15
+					  thisObj.form.action = "/registers-doc-view/fips_servlet"; //http://www1.fips.ru/fips_servl/fips_servlet
+					  thisObj.form.target = "_blank";
+				  } else {
+					  thisObj.form.action = "/registers-web/action?acName=searchFormSubmit"; //action?acName=searchFormSubmit
+					  thisObj.form.target = "";
+				  } //console.log('form.action: '+thisObj.form.action);
+				  //$('#searchParValue').attr('placeholder',tips[i]);//console.log('placeholder: '+$('#searchParValue').attr('placeholder'));
+                  $('#searchParHint').html(tips[i]);
+			  }
+			  settext(document.getElementById("searchPar").selectedIndex, document.getElementById("searchPar"));
+					</script>
+				</form>
+			

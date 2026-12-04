@@ -1,0 +1,92 @@
+{
+ "id": 73538,
+ "region": "EA",
+ "patentNumberI11": "054842",
+ "applicationNumberI21": "202590589",
+ "applicationDateI22": "2023.08.05",
+ "titleRuI54": "ПЕРОРАЛЬНЫЕ КОМПОЗИЦИИ АБИРАТЕРОНА АЦЕТАТА И СПОСОБ ИХ ИЗГОТОВЛЕНИЯ",
+ "titleLatI54": "ORAL FORMULATIONS OF ABIRATERONE ACETATE AND METHOD OF MANUFACTURING SAME",
+ "patentRegistrationDate": "2026.10.08",
+ "currentApplicantsI71": [
+  {
+   "nameRu": "БДР ФАРМАСЬЮТИКАЛЗ ИНТЕРНЭШНЛ ПРАЙВИТ ЛИМИТЕД (IN)",
+   "nameLat": "BDR PHARMACEUTICALS INTERNATIONAL PRIVATE LIMITED (IN)",
+   "countryCode": "IN"
+  }
+ ],
+ "currentOwnersI73": [
+  {
+   "nameRu": "БДР ФАРМАСЬЮТИКАЛЗ ИНТЕРНЭШНЛ ПРАЙВИТ ЛИМИТЕД (IN)",
+   "nameLat": "BDR PHARMACEUTICALS INTERNATIONAL PRIVATE LIMITED (IN)",
+   "countryCode": "IN"
+  }
+ ],
+ "status": "ACTIVE",
+ "ipType": "InventionPatentCase",
+ "publicationDate": "2026.10.09",
+ "expiredDate": "2043.08.05",
+ "priorities": [
+  {
+   "applicationNumberI31": "202221044843",
+   "priorityDateI32": "2022.08.05",
+   "countryCodeI33": "IN"
+  }
+ ],
+ "ipcsI51": [
+  {
+   "ipcClass": "A61K 31/58",
+   "orderNumber": 1
+  },
+  {
+   "ipcClass": "A61K 9/14",
+   "orderNumber": 2
+  }
+ ],
+ "currentMaintenance": {
+  "RU": {
+   "expired": "2043.08.05",
+   "status": "ACTIVE",
+   "reason": "ACTIVE"
+  },
+  "TJ": {
+   "expired": "2043.08.05",
+   "status": "ACTIVE",
+   "reason": "ACTIVE"
+  },
+  "BY": {
+   "expired": "2043.08.05",
+   "status": "ACTIVE",
+   "reason": "ACTIVE"
+  },
+  "MD": {
+   "expired": "2023.08.05",
+   "status": "INACTIVE",
+   "reason": "NOT_MEMBER"
+  },
+  "AZ": {
+   "expired": "2043.08.05",
+   "status": "ACTIVE",
+   "reason": "ACTIVE"
+  },
+  "TM": {
+   "expired": "2043.08.05",
+   "status": "ACTIVE",
+   "reason": "ACTIVE"
+  },
+  "AM": {
+   "expired": "2043.08.05",
+   "status": "ACTIVE",
+   "reason": "ACTIVE"
+  },
+  "KG": {
+   "expired": "2043.08.05",
+   "status": "ACTIVE",
+   "reason": "ACTIVE"
+  },
+  "KZ": {
+   "expired": "2043.08.05",
+   "status": "ACTIVE",
+   "reason": "ACTIVE"
+  }
+ }
+}

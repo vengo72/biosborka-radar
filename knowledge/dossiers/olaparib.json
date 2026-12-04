@@ -1,0 +1,42 @@
+{
+  "molecule": {"inn": "олапариб", "title": "Олапариб", "nosology": "Рак предстательной железы: мКРПЖ с изменениями генов BRCA1, BRCA2, ATM после нового гормонального препарата"},
+  "as_of": "2026-12-03",
+  "target_line": "mCRPC-HRR",
+  "note": "Досье-пример. Значения с пометкой «assumption» — учебные допущения, а не данные источника. Доза в аннотациях PROfound не указана — пункты 11, 12 и 15 не считаются.",
+  "patents_source": "ЕАПВ через скилл source-parsers: по запросу «олапариб» записей нет (03.12.2026); национальные патенты РФ (ФИПС) скилл ищет только по номеру — не проверялись",
+  "patents": [],
+  "values": {
+    "readiness_year": {"value": 2028, "source": "учебное значение: регистрация дженерика через два года", "assumption": true},
+    "patent_lag_years": {"value": 0, "source": "учебное значение: регистрация идёт параллельно с ожиданием патента", "assumption": true},
+    "moa": {"text": "Ингибитор PARP; эффект основан на синтетической летальности при изменениях генов репарации гомологичной рекомбинации", "source": "de Bono 2020, PMID 32343890"},
+    "developers": {"text": "оригинатор — АстраЗенека (исследование при поддержке Merck Sharp & Dohme); в РФ также ООО «АМЕДАРТ» (Олапариб-АМЕДАРТ)", "source": "PubMed 32343890; ГРЛС"},
+    "substance": {"text": "по ГРЛС производители субстанции: Доттикон Эксклюзив Синтезис АГ, Лонца АГ (Линпарза); ООО «АМЕДАРТ», Хетеро Лабс (Олапариб-АМЕДАРТ); итоги инспекций не проверялись", "risk": null, "source": "ГРЛС, запрос «олапариб», 03.12.2026"},
+    "formulation": {"text": "таблетки, покрытые плёночной оболочкой, 100 и 150 мг", "complex": false, "source": "ГРЛС, 03.12.2026"},
+    "production": {"text": null, "features": null, "source": null},
+    "composition_known": {"value": true, "source": "ГРЛС: МНН, лекарственная форма, дозировки"},
+    "new_patients_per_year": {"value": 600, "source": "учебное значение; по методике — заболеваемость × доля стадии × доля показания (изменения BRCA1/2, ATM) × доступность (ЕМИСС и клинрекомендации к скиллу не подключены)", "assumption": true},
+    "share": {"value": null, "source": null},
+    "pack": {"value": null, "source": "доза и кратность приёма в аннотациях PROfound не указаны"},
+    "price": {"value": {"pack_prices_rub": [161238.0], "discount": 0.10}, "source": "ЕИС, 1 контракт 44-ФЗ (ноябрь 2026): Линпарза 150 мг × 56 таблеток — 161 238 ₽"},
+    "pool_orphan": {"value": false, "source": "распространённое онкозаболевание; сверка с перечнем редких заболеваний не проводилась"},
+    "orphan_list": {"value": false, "source": "не входит в перечень редких (орфанных) заболеваний; сверка с перечнем не проводилась"},
+    "zhnvlp": {"value": true, "source": "ГРЛС: признак ЖНВЛП «Да» у 2 из 2 препаратов"},
+    "channels": {"text": null, "source": null},
+    "lifecycle": {"value": {"plateau_years": 5, "decline_annual": 0.06}, "source": "учебные значения по образцу карточки-примера", "assumption": true},
+    "competitor_shares": {"text": "доли по закупкам не считались: в срезе ЕИС 5 записей, с этим МНН найден 1 контракт; другие МНН класса не учитывались", "source": "ограничение метода первой версии"}
+  },
+  "market": {"same_inn_competitors": 1, "registrations": 2, "holders": 2, "source": "ГРЛС, запрос «олапариб», 03.12.2026"},
+  "studies": [
+    {
+      "id": "PROfound", "registry_id": "NCT02987543", "line": "mCRPC-HRR",
+      "population": "мКРПЖ после нового гормонального препарата; когорта A — изменения BRCA1, BRCA2 или ATM",
+      "publication": {"peer_reviewed": true, "doi": "10.1056/NEJMoa2022485", "pmid": "32955174", "year": 2020, "citation": "Hussain M и др. N Engl J Med 2020 — финальный анализ ОС; первичная публикация — de Bono J и др., PMID 32343890"},
+      "design": {"randomized": true, "double_blind": false, "phase": "III", "n": 387, "analysis": "final"},
+      "comparator": {"type": "standard_of_care", "text": "выбор врача: энзалутамид или абиратерон с преднизоном"},
+      "os": {"median_treatment": 19.1, "median_control": 14.7, "hr": 0.69, "ci_lower": 0.50, "ci_upper": 0.97},
+      "pfs": {"name": "PFS по визуализации, когорта A", "median_treatment": 7.4, "median_control": 3.6, "hr": 0.34},
+      "regimen": {"dose_mg": null, "frequency": null, "duration_months": 7.4, "duration_source": "медиана PFS по визуализации"},
+      "background": null, "monitoring": null, "rf_sites": null
+    }
+  ]
+}

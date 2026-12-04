@@ -1,0 +1,24 @@
+# Секреты и локальные настройки окружения
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+
+# Зависимости, кэш и временные файлы
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Локальные данные срезов, журналы сбора и результаты сборки
+data/
+/build/
+/dist/
+
+# Служебные файлы Word для открытых отчётов
+~$*

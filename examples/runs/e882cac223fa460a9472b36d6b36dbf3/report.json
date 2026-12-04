@@ -1,0 +1,866 @@
+{
+  "id": "e882cac223fa460a9472b36d6b36dbf3",
+  "created": "2026-12-04T01:45:52",
+  "mode": "molecule",
+  "molecule": "olaparib",
+  "name": "олапариб",
+  "title": "Олапариб",
+  "start": "2026-11-22",
+  "end": "2026-11-28",
+  "fetched": 52,
+  "sources": [
+    {
+      "id": "us_clinicaltrials",
+      "source": "ClinicalTrials.gov — исследования с площадками в США",
+      "country": "us",
+      "state": "ok",
+      "label": "обработан",
+      "records": 9,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "us_drugsfda",
+      "source": "Drugs@FDA — регуляторные одобрения",
+      "country": "us",
+      "state": "partial",
+      "label": "частичная выдача",
+      "records": 10,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "us_purplebook",
+      "source": "FDA Purple Book — биопрепараты и биоаналоги",
+      "country": "us",
+      "state": "partial",
+      "label": "частичная выдача",
+      "records": 0,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "jp_jrct",
+      "source": "jRCT: реестр клинических исследований Японии",
+      "country": "jp",
+      "state": "partial",
+      "label": "частичная выдача",
+      "records": 10,
+      "errors": [],
+      "notes": [
+        "jRCT: по запросу 'olaparib' найдено 44"
+      ]
+    },
+    {
+      "id": "jp_uminctr",
+      "source": "UMIN-CTR: реестр клинических исследований Японии (через WHO ICTRP)",
+      "country": "jp",
+      "state": "partial",
+      "label": "частичная выдача",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "в зеркале 437 записей с префиксом JPRN-UMIN; без отбора по словам: 0"
+      ]
+    },
+    {
+      "id": "jp_mhlw",
+      "source": "MHLW: прейскурант лекарств 薬価基準収載品目リスト",
+      "country": "jp",
+      "state": "ok",
+      "label": "обработан",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "MHLW: файл прейскуранта tp20261204-01_01.xlsx от 2026-12-04"
+      ]
+    },
+    {
+      "id": "jp_pmda",
+      "source": "PMDA: список одобренных препаратов (List of Approved Drugs)",
+      "country": "jp",
+      "state": "ok",
+      "label": "обработан",
+      "records": 8,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "cn_chictr",
+      "source": "ChiCTR: китайский реестр клинических исследований",
+      "country": "cn",
+      "state": "needs_browser",
+      "label": "нужна выгрузка из браузера",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "Сырьё ждёт в папке data\\browser-input\\cn_chictr\\olaparib — доставьте сценарием скилла browser/cn_chictr.deliver.js"
+      ]
+    },
+    {
+      "id": "cn_nmpa",
+      "source": "NMPA: платформа данных зарегистрированных препаратов",
+      "country": "cn",
+      "state": "blocked",
+      "label": "недоступен",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "Антибот RiverSecurity: HTTP 412 с JS-проверкой вместо данных; домен data.nmpa.gov.cn не существует, поиск на www.nmpa.gov.cn/datasearch. 26.11.2026 встроенный браузер получает от сайта пустой документ даже после перезагрузки и долгого ожидания — антибот его не пропускает. Не обходился. Регистрации препаратов Китая покрывает каталог CDE (cn_cde)."
+      ]
+    },
+    {
+      "id": "cn_cde",
+      "source": "CDE: каталог зарегистрированных химических лекарств 化学药品目录集",
+      "country": "cn",
+      "state": "partial",
+      "label": "частичная выдача",
+      "records": 5,
+      "errors": [],
+      "notes": [
+        "на странице 20 записей, всего по запросу 18104; карточки доставлены для 5"
+      ]
+    },
+    {
+      "id": "cn_chinadrugtrials",
+      "source": "chinadrugtrials: обязательный реестр клинических исследований Китая",
+      "country": "cn",
+      "state": "needs_browser",
+      "label": "нужна выгрузка из браузера",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "Сырьё ждёт в папке data\\browser-input\\cn_chinadrugtrials\\olaparib — доставьте сценарием скилла browser/cn_chinadrugtrials.deliver.js"
+      ]
+    },
+    {
+      "id": "ru_zakupki",
+      "source": "ЕИС закупки: закупки и контракты на лекарства",
+      "country": "ru",
+      "state": "partial",
+      "label": "частичная выдача",
+      "records": 10,
+      "errors": [],
+      "notes": [
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "ЕИС, поиск закупок: по запросу 'олапариб' найдено: более 3 800 записей",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "ЕИС, реестр контрактов 44-ФЗ: по запросу 'олапариб' найдено: более 4 200 записей",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "ЕИС, реестр договоров 223-ФЗ: по запросу 'олапариб' найдено: 341 записей",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "ЕИС: карточки контрактов 44-ФЗ разобраны 3, позиции найдены у 3; договоры 223-ФЗ: карточки 2, позиции у 2"
+      ]
+    },
+    {
+      "id": "ru_cr",
+      "source": "Клинические рекомендации Минздрава (cr.minzdrav.gov.ru)",
+      "country": "ru",
+      "state": "blocked",
+      "label": "недоступен",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "SPA на Vue; в скриптах найдены адреса API apicr.minzdrav.gov.ru и apiapprovecr.minzdrav.gov.ru, но пути запросов не установлены. Проверено 26.11.2026."
+      ]
+    },
+    {
+      "id": "ru_emiss",
+      "source": "ЕМИСС: статистика заболеваемости (fedstat.ru)",
+      "country": "ru",
+      "state": "blocked",
+      "label": "недоступен",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "Данные отдаются только после сессии JS-интерфейса; документированного API с ключом не найдено. Идентификатор показателя по заболеванию не установлен. Проверено 26.11.2026."
+      ]
+    }
+  ],
+  "studies": [
+    {
+      "source": "us_clinicaltrials",
+      "id": "NCT02000622",
+      "title": "Assessment of the Efficacy and Safety of Olaparib Monotherapy Versus Physicians Choice Chemotherapy in the Treatment of Metastatic Breast Cancer Patients With Germline BRCA1/2 Mutations.",
+      "url": "https://clinicaltrials.gov/study/NCT02000622",
+      "date": "2026-11-27",
+      "phase": "PHASE3",
+      "kind": "trial"
+    },
+    {
+      "source": "us_clinicaltrials",
+      "id": "NCT06966700",
+      "title": "A Clinical Study of Sacituzumab Tirumotecan (Sac-TMT, MK-2870) in People With Breast Cancer (MK-2870-032)",
+      "url": "https://clinicaltrials.gov/study/NCT06966700",
+      "date": "2026-11-27",
+      "phase": "PHASE3",
+      "kind": "trial"
+    },
+    {
+      "source": "us_clinicaltrials",
+      "id": "NCT03740165",
+      "title": "Study of Chemotherapy With Pembrolizumab (MK-3475) Followed by Maintenance With Olaparib (MK-7339) for the First-Line Treatment of Women With BRCA Non-mutated Advanced Epithelial Ovarian Cancer (EOC) (MK-7339-001/KEYLYNK-001/ENGOT-ov43/GOG-3036)",
+      "url": "https://clinicaltrials.gov/study/NCT03740165",
+      "date": "2026-11-25",
+      "phase": "PHASE3",
+      "kind": "trial"
+    },
+    {
+      "source": "us_clinicaltrials",
+      "id": "NCT02446600",
+      "title": "Testing the Use of A Single Drug (Olaparib) or the Combination of Two Drugs (Cediranib and Olaparib) Compared to the Usual Chemotherapy for Women With Platinum Sensitive Ovarian, Fallopian Tube, or Primary Peritoneal Cancer",
+      "url": "https://clinicaltrials.gov/study/NCT02446600",
+      "date": "2026-11-25",
+      "phase": "PHASE3",
+      "kind": "trial"
+    },
+    {
+      "source": "us_clinicaltrials",
+      "id": "NCT02502266",
+      "title": "Testing the Combination of Cediranib and Olaparib in Comparison to Each Drug Alone or Other Chemotherapy in Recurrent Platinum-Resistant Ovarian Cancer",
+      "url": "https://clinicaltrials.gov/study/NCT02502266",
+      "date": "2026-11-24",
+      "phase": "PHASE2, PHASE3",
+      "kind": "trial"
+    },
+    {
+      "source": "us_clinicaltrials",
+      "id": "NCT06915025",
+      "title": "Phase 3 Trial Evaluating the Safety & Efficacy of IMNN-001 Administered in Combination w/ Standard NACT & Adjuvant Chemotherapy in Newly Diagnosed Patients w/ Advanced EOC, Fallopian Tube or Primary Peritoneal Cancer",
+      "url": "https://clinicaltrials.gov/study/NCT06915025",
+      "date": "2026-11-24",
+      "phase": "PHASE3",
+      "kind": "trial"
+    },
+    {
+      "source": "us_clinicaltrials",
+      "id": "NCT04086485",
+      "title": "Lu-177-DOTATATE (Lutathera) in Combination With Olaparib in Inoperable Gastroenteropancreatico Neuroendocrine Tumors (GEP-NET)",
+      "url": "https://clinicaltrials.gov/study/NCT04086485",
+      "date": "2026-11-24",
+      "phase": "PHASE1, PHASE2",
+      "kind": "trial"
+    },
+    {
+      "source": "us_clinicaltrials",
+      "id": "NCT03155620",
+      "title": "Targeted Therapy Directed by Genetic Testing in Treating Pediatric Patients With Relapsed or Refractory Advanced Solid Tumors, Non-Hodgkin Lymphomas, or Histiocytic Disorders (The Pediatric MATCH Screening Trial)",
+      "url": "https://clinicaltrials.gov/study/NCT03155620",
+      "date": "2026-11-24",
+      "phase": "PHASE2",
+      "kind": "trial"
+    },
+    {
+      "source": "us_clinicaltrials",
+      "id": "NCT02484404",
+      "title": "Phase I/II Study of the Anti-Programmed Death Ligand-1 Durvalumab Antibody (MEDI4736) in Combination With Olaparib and/or Cediranib for Advanced Solid Tumors and Advanced or Recurrent Ovarian, Triple Negative Breast, Lung, Prostate and Colorectal Can...",
+      "url": "https://clinicaltrials.gov/study/NCT02484404",
+      "date": "2026-11-23",
+      "phase": "PHASE1, PHASE2",
+      "kind": "trial"
+    }
+  ],
+  "patent_hits": [],
+  "active_patent_hits": [],
+  "patent_sources": [
+    {
+      "id": "ru_eapo",
+      "source": "ЕАПВ: евразийские патенты на изобретения",
+      "country": "ru",
+      "state": "ok",
+      "label": "обработан",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "по запросу 'olaparib' в реестре ЕАПВ ничего не найдено",
+        "по запросу 'олапариб' в реестре ЕАПВ ничего не найдено"
+      ]
+    },
+    {
+      "id": "ru_rospatent",
+      "source": "Роспатент: Поисковая платформа",
+      "country": "ru",
+      "state": "needs_key",
+      "label": "нужен API-ключ",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "ROSPATENT_API_KEY"
+      ]
+    },
+    {
+      "id": "ru_google_patents",
+      "source": "Google Patents: патенты РФ по названию (официальный статус — открытый реестр ФИПС)",
+      "country": "ru",
+      "state": "blocked",
+      "label": "недоступен",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "Запасной путь без ключа Роспатента, закрыт антиботом: 01.12.2026 Google Patents отвечает страницей «Sorry… automated queries» (HTTP 503) на автоматические запросы к выдаче поиска (/xhr/query, фильтр country=RU). Не обходился. Адаптер написан и проверен разведкой (JSON с номером, названием, патентообладателем, датами и оценкой статуса; выданным патентам добавляется официальный статус из ФИПС) — включается доступом access='api', если владелец получит разрешение Google. По поручению владельца от 02.12.2026 выдача Google Patents разрешено смотреть вручную во встроенном браузере (один-два поиска за сеанс, без скриптов) — порядок в references/domains.md; найденные номера проверяются статусом через ru_fips. Данные по РФ запаздывают примерно на три месяца — только для досье. УСЛОВИЯ: внутренний адрес сервиса Google, условия использования запрещают автоматический доступ без разрешения. Изобретатели в запись не берутся."
+      ]
+    },
+    {
+      "id": "ru_fips",
+      "source": "ФИПС: открытый реестр патентов — официальный статус по номеру",
+      "country": "ru",
+      "state": "needs_number",
+      "label": "нужен номер патента",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "Российских номеров в выдаче не было — статус по ФИПС не проверялся"
+      ]
+    }
+  ],
+  "card": {
+    "molecule": {
+      "inn": "олапариб",
+      "title": "Олапариб",
+      "nosology": "Рак предстательной железы: мКРПЖ с изменениями генов BRCA1, BRCA2, ATM после нового гормонального препарата"
+    },
+    "as_of": "2026-12-04",
+    "launch": 2028,
+    "launch_source": "расчёт: max(патент + лаг 0; готовность допущение: учебное значение: регистрация дженерика через два года)",
+    "patent": {
+      "text": "патентов на субстанцию не найдено, дженерики в РФ зарегистрированы — субстанция свободна.",
+      "source": "ЕАПВ через скилл source-parsers: по запросу «олапариб» записей нет (03.12.2026); национальные патенты РФ (ФИПС) скилл ищет только по номеру — не проверялись"
+    },
+    "rows": [
+      {
+        "number": "1",
+        "label": "Преимущество МоД",
+        "block": 1,
+        "value": "Ингибитор PARP; эффект основан на синтетической летальности при изменениях генов репарации гомологичной рекомбинации",
+        "source": "de Bono 2020, PMID 32343890"
+      },
+      {
+        "number": "2",
+        "label": "Преимущество эффективности",
+        "block": 1,
+        "value": "Опорное — PROfound: мКРПЖ после нового гормонального препарата; когорта A — изменения BRCA1, BRCA2 или ATM. ОС HR 0,69 (95 % ДИ 0,50–0,97); медиана ОС 19,1 против 14,7 мес; PFS по визуализации, когорта A 7,4 против 3,6 мес.",
+        "source": "PubMed PMID 32955174"
+      },
+      {
+        "number": "3",
+        "label": "Конкуренты / разработчики",
+        "block": 1,
+        "value": "оригинатор — АстраЗенека (исследование при поддержке Merck Sharp & Dohme); в РФ также ООО «АМЕДАРТ» (Олапариб-АМЕДАРТ); 1 препаратов с тем же МНН (всего в ГРЛС — 2), держателей РУ — 2",
+        "source": "PubMed 32343890; ГРЛС; ГРЛС, запрос «олапариб», 03.12.2026"
+      },
+      {
+        "number": "4",
+        "label": "Доступность субстанции",
+        "block": 2,
+        "value": "по ГРЛС производители субстанции: Доттикон Эксклюзив Синтезис АГ, Лонца АГ (Линпарза); ООО «АМЕДАРТ», Хетеро Лабс (Олапариб-АМЕДАРТ); итоги инспекций не проверялись",
+        "source": "ГРЛС, запрос «олапариб», 03.12.2026"
+      },
+      {
+        "number": "5",
+        "label": "Особенности формуляции",
+        "block": 2,
+        "value": "таблетки, покрытые плёночной оболочкой, 100 и 150 мг",
+        "source": "ГРЛС, 03.12.2026"
+      },
+      {
+        "number": "6",
+        "label": "Особенности производства",
+        "block": 2,
+        "value": "Не указано",
+        "source": "источник не указан"
+      },
+      {
+        "number": "7",
+        "label": "Пул пациентов нозологии (молекула), пик",
+        "block": 3,
+        "value": "557 чел.",
+        "source": "расчёт: 600 новых в год × 0.9 лет на терапии (удержание экспоненциальное по медиане 7,4 мес.); допущение: учебное значение; по методике — заболеваемость × доля стадии × доля показания (изменения BRCA1/2, ATM) × доступность (ЕМИСС и клинрекомендации к скиллу не подключены)"
+      },
+      {
+        "number": "8",
+        "label": "Расчётное конкурентное окружение",
+        "block": 3,
+        "value": "1 препаратов с тем же МНН (всего в ГРЛС — 2), держателей РУ — 2; доли по закупкам не считались: в срезе ЕИС 5 записей, с этим МНН найден 1 контракт; другие МНН класса не учитывались",
+        "source": "ГРЛС, запрос «олапариб», 03.12.2026; ограничение метода первой версии"
+      },
+      {
+        "number": "9",
+        "label": "Доля нашего лиценз. дженерика (пик, базовый)",
+        "block": 3,
+        "value": "50 %",
+        "source": "расчёт: 1 / (1 + число конкурентов с тем же МНН)"
+      },
+      {
+        "number": "10",
+        "label": "Наши пациенты на пике (базовый)",
+        "block": 3,
+        "value": "279 чел.",
+        "source": "расчёт: п. 7 × п. 9"
+      },
+      {
+        "number": "11",
+        "label": "Упаковок на пациента в год",
+        "block": 3,
+        "value": "Не указано",
+        "source": ""
+      },
+      {
+        "number": "12",
+        "label": "Упаковок в год на пике (базовый)",
+        "block": 3,
+        "value": "Не указано",
+        "source": ""
+      },
+      {
+        "number": "13",
+        "label": "Справедливая цена (дженерик), RUB/уп.",
+        "block": 4,
+        "value": "Не указано",
+        "source": ""
+      },
+      {
+        "number": "14а",
+        "label": "Орфанный перечень",
+        "block": 4,
+        "value": "Нет",
+        "source": "не входит в перечень редких (орфанных) заболеваний; сверка с перечнем не проводилась"
+      },
+      {
+        "number": "14б",
+        "label": "ЖНВЛП",
+        "block": 4,
+        "value": "Да",
+        "source": "ГРЛС: признак ЖНВЛП «Да» у 2 из 2 препаратов"
+      },
+      {
+        "number": "14в",
+        "label": "Каналы закупок",
+        "block": 4,
+        "value": "Не указано",
+        "source": "источник не указан"
+      },
+      {
+        "number": "15",
+        "label": "Диапазон пиковых продаж, млн RUB",
+        "block": 4,
+        "value": "Не указано",
+        "source": ""
+      },
+      {
+        "number": "16",
+        "label": "Жизненный цикл",
+        "block": 4,
+        "value": "Вывод ≈ 2,0 г. → плато 5 г. → снижение ≈ 6,0 %/год",
+        "source": "вывод — расчёт по медиане PFS опорного исследования; плато и снижение — допущение: учебные значения по образцу карточки-примера"
+      },
+      {
+        "number": "17",
+        "label": "Итоговое заключение",
+        "block": 5,
+        "value": "Плюсы: эффективность подтверждена по ОС, формуляция обычная, пул не орфанный, молекула в ЖНВЛП, состав известен, блокирующего патента нет. Минусы: конкуренты с тем же МНН есть. Сумма +5. Рекомендация — рекомендовать к разработке. Значений по источникам 10, с пометкой «допущение» 4, не указано 6.",
+        "source": "оценка молекулы по 12 условиям — лист «Оценка молекулы»"
+      }
+    ],
+    "studies": [
+      {
+        "study": {
+          "id": "PROfound",
+          "registry_id": "NCT02987543",
+          "line": "mCRPC-HRR",
+          "population": "мКРПЖ после нового гормонального препарата; когорта A — изменения BRCA1, BRCA2 или ATM",
+          "publication": {
+            "peer_reviewed": true,
+            "doi": "10.1056/NEJMoa2022485",
+            "pmid": "32955174",
+            "year": 2020,
+            "citation": "Hussain M и др. N Engl J Med 2020 — финальный анализ ОС; первичная публикация — de Bono J и др., PMID 32343890"
+          },
+          "design": {
+            "randomized": true,
+            "double_blind": false,
+            "phase": "III",
+            "n": 387,
+            "analysis": "final"
+          },
+          "comparator": {
+            "type": "standard_of_care",
+            "text": "выбор врача: энзалутамид или абиратерон с преднизоном"
+          },
+          "os": {
+            "median_treatment": 19.1,
+            "median_control": 14.7,
+            "hr": 0.69,
+            "ci_lower": 0.5,
+            "ci_upper": 0.97
+          },
+          "pfs": {
+            "name": "PFS по визуализации, когорта A",
+            "median_treatment": 7.4,
+            "median_control": 3.6,
+            "hr": 0.34
+          },
+          "regimen": {
+            "dose_mg": null,
+            "frequency": null,
+            "duration_months": 7.4,
+            "duration_source": "медиана PFS по визуализации"
+          },
+          "background": null,
+          "monitoring": null,
+          "rf_sites": null
+        },
+        "id": "PROfound",
+        "scores": {
+          "A1": 1,
+          "A2": 1,
+          "A3": 1,
+          "A4": 0,
+          "A5": 1,
+          "B1": 1,
+          "B2": 1,
+          "B3": 1,
+          "B4": 1,
+          "V1": 1,
+          "V2": 0,
+          "G1": 1,
+          "G2": 0,
+          "G3": 0,
+          "D1": -1,
+          "D2": 1,
+          "D3": -1
+        },
+        "notes": {},
+        "blocks": {
+          "A": 24.0,
+          "B": 30.0,
+          "V": 7.5,
+          "G": 5.0,
+          "D": -3.3333333333333335
+        },
+        "total": 63.166666666666664,
+        "status": "опорное"
+      }
+    ],
+    "molecule_scores": [
+      {
+        "code": "efficacy",
+        "title": "Эффективность",
+        "score": 1,
+        "basis": "PubMed PMID 32955174"
+      },
+      {
+        "code": "substance",
+        "title": "Доступность субстанции",
+        "score": 0,
+        "basis": "ГРЛС, запрос «олапариб», 03.12.2026"
+      },
+      {
+        "code": "formulation",
+        "title": "Формуляция",
+        "score": 1,
+        "basis": "ГРЛС, 03.12.2026"
+      },
+      {
+        "code": "production",
+        "title": "Особенности производства",
+        "score": 0,
+        "basis": "Не указано"
+      },
+      {
+        "code": "competitors",
+        "title": "Конкуренты с тем же МНН",
+        "score": -1,
+        "basis": "ГРЛС, запрос «олапариб», 03.12.2026"
+      },
+      {
+        "code": "pool",
+        "title": "Пул пациентов",
+        "score": 1,
+        "basis": "распространённое онкозаболевание; сверка с перечнем редких заболеваний не проводилась"
+      },
+      {
+        "code": "orphan_list",
+        "title": "Орфанный перечень",
+        "score": 0,
+        "basis": "не входит в перечень редких (орфанных) заболеваний; сверка с перечнем не проводилась"
+      },
+      {
+        "code": "zhnvlp",
+        "title": "ЖНВЛП",
+        "score": 1,
+        "basis": "ГРЛС: признак ЖНВЛП «Да» у 2 из 2 препаратов"
+      },
+      {
+        "code": "sales",
+        "title": "Базовые пиковые продажи",
+        "score": 0,
+        "basis": "п. 15, базовый сценарий"
+      },
+      {
+        "code": "composition",
+        "title": "Состав молекулы и препарата известен",
+        "score": 1,
+        "basis": "ГРЛС: МНН, лекарственная форма, дозировки"
+      },
+      {
+        "code": "patent",
+        "title": "Блокирующий патент",
+        "score": 1,
+        "basis": "блокирующих патентов нет; ЕАПВ через скилл source-parsers: по запросу «олапариб» записей нет (03.12.2026); национальные патенты РФ (ФИПС) скилл ищет только по номеру — не проверялись"
+      },
+      {
+        "code": "sources",
+        "title": "Проверенность источников",
+        "score": 0,
+        "basis": "по источникам 10, с пометкой «допущение» 4, без источника 0"
+      }
+    ],
+    "verdict": {
+      "text": "рекомендовать к разработке",
+      "total": 5,
+      "stop": false
+    },
+    "counts": {
+      "sourced": 10,
+      "assumptions": 4,
+      "unverified": 0,
+      "not_stated": 6
+    },
+    "dossier_as_of": "2026-12-03",
+    "note": "Досье-пример. Значения с пометкой «assumption» — учебные допущения, а не данные источника. Доза в аннотациях PROfound не указана — пункты 11, 12 и 15 не считаются.",
+    "block_titles": [
+      "1–3. Механизм, эффективность, конкуренты",
+      "4–6. Особенности производства в России",
+      "7–12. Воронка пациентов (РФ)",
+      "13–16. Цена, статусы, каналы, продажи, жизненный цикл",
+      "17. Итоговое заключение"
+    ],
+    "reference": {
+      "blocks": {
+        "A": "Проверенность источника",
+        "B": "Сила эффекта",
+        "V": "Сопоставимость",
+        "G": "Относимость к РФ",
+        "D": "Готовность к экономике"
+      },
+      "weights": {
+        "A": 30,
+        "B": 30,
+        "V": 15,
+        "G": 15,
+        "D": 10
+      },
+      "conditions": {
+        "A1": "Публикация",
+        "A2": "Регистрация",
+        "A3": "Дизайн",
+        "A4": "Ослепление",
+        "A5": "Извлекаемость",
+        "B1": "Значимость по ОС",
+        "B2": "Величина HR по ОС",
+        "B3": "Выигрыш по ОС",
+        "B4": "Зрелость",
+        "V1": "Клиническая ситуация",
+        "V2": "Скорректированный эффект",
+        "G1": "Компаратор",
+        "G2": "Россия",
+        "G3": "Свежесть публикации",
+        "D1": "Режим дозирования",
+        "D2": "Длительность терапии",
+        "D3": "Фоновая терапия и мониторинг"
+      },
+      "rules": {
+        "A1": [
+          "рецензируемая, есть DOI или PMID",
+          "—",
+          "только реестр, пресс-релиз, тезисы"
+        ],
+        "A2": [
+          "номер в публичном реестре назван в публикации",
+          "—",
+          "не зарегистрировано"
+        ],
+        "A3": [
+          "рандомизированное контролируемое",
+          "—",
+          "однорамовое или нерандомизированное"
+        ],
+        "A4": [
+          "двойное слепое",
+          "открытое или не указано",
+          "—"
+        ],
+        "A5": [
+          "HR с ДИ и медианы по группам",
+          "что-то одно",
+          "нет ни того, ни другого"
+        ],
+        "B1": [
+          "верхняя граница ДИ HR меньше 1",
+          "—",
+          "иначе; ОС нет"
+        ],
+        "B2": [
+          "0,70 и меньше",
+          "0,71–0,85",
+          "больше 0,85 или нет"
+        ],
+        "B3": [
+          "3 мес и больше",
+          "1 — меньше 3 мес",
+          "меньше 1 мес; медиана не достигнута — +1 с пометкой"
+        ],
+        "B4": [
+          "финальный анализ",
+          "промежуточный",
+          "—"
+        ],
+        "V1": [
+          "та же линия, что у цели; признаки сбалансированы",
+          "признаки не оценены",
+          "другая линия или дисбаланс"
+        ],
+        "V2": [
+          "взят объединённый или непрямой эффект",
+          "в своей линии хватает прямого",
+          "дисбаланс без поправки"
+        ],
+        "G1": [
+          "плацебо или стандарт на фоне стандартной терапии",
+          "устаревший активный",
+          "без контроля"
+        ],
+        "G2": [
+          "российские сайты или пациенты",
+          "не указано",
+          "нет по реестру"
+        ],
+        "G3": [
+          "5 лет и меньше",
+          "6–10 лет",
+          "больше 10 лет или год не указан"
+        ],
+        "D1": [
+          "доза + частота или доза + цикл",
+          "—",
+          "нет (по «КЕЙС» — остановка расчёта)"
+        ],
+        "D2": [
+          "медиана лечения или медиана PFS",
+          "—",
+          "нет"
+        ],
+        "D3": [
+          "описаны фоновая терапия и мониторинг",
+          "описано что-то одно",
+          "не описаны"
+        ]
+      },
+      "molecule_rules": {
+        "composition": [
+          "Состав молекулы и препарата известен",
+          "известен",
+          "не раскрыт"
+        ],
+        "patent": [
+          "Блокирующий патент",
+          "патента нет; ждать 1–3 года — 0",
+          "4–6 лет — минус; 7 и больше — стоп"
+        ],
+        "substance": [
+          "Доступность субстанции",
+          "рисков нет",
+          "есть риск"
+        ],
+        "formulation": [
+          "Формуляция",
+          "обычная",
+          "сложная"
+        ],
+        "production": [
+          "Особенности производства",
+          "нет",
+          "есть"
+        ],
+        "efficacy": [
+          "Эффективность",
+          "превосходство подтверждено по ОС",
+          "не подтверждено"
+        ],
+        "competitors": [
+          "Конкуренты с тем же МНН",
+          "нет",
+          "есть"
+        ],
+        "pool": [
+          "Пул пациентов",
+          "не орфанный",
+          "орфанный"
+        ],
+        "orphan_list": [
+          "Орфанный перечень",
+          "включена",
+          "не включена"
+        ],
+        "zhnvlp": [
+          "ЖНВЛП",
+          "включена",
+          "не включена или «со временем»"
+        ],
+        "sales": [
+          "Базовые пиковые продажи",
+          "300 млн RUB и больше",
+          "меньше 100 млн RUB"
+        ],
+        "sources": [
+          "Проверенность источников",
+          "все значения по источникам",
+          "есть без источника"
+        ]
+      }
+    },
+    "file": "1aa053992a29416b9c37225833324b50.xlsx",
+    "file_name": "Карточка_олапариб_2026-12-04.xlsx"
+  },
+  "card_file": "1aa053992a29416b9c37225833324b50.xlsx",
+  "shortlist": [],
+  "limits": {},
+  "other_records": [
+    {
+      "source": "ru_zakupki",
+      "id": "0319100004926001828",
+      "title": "№ 516/27-КБ на поставку лекарственного препарата для медицинского применения – ОЛАПАРИБ для нужд филиала ФГБУ ФСНКЦ ФМБА России КБ № 42",
+      "url": "https://zakupki.gov.ru/epz/order/notice/ea20/view/common-info.html?regNumber=0319100004926001828",
+      "date": "2026-12-03",
+      "phase": null,
+      "kind": "purchase"
+    },
+    {
+      "source": "ru_zakupki",
+      "id": "32616620938",
+      "title": "Лекарственный препарат МНН: Олапариб для ГАУЗ СО \"ГКБ №14\"",
+      "url": "https://zakupki.gov.ru/223/purchase/public/purchase/info/common-info.html?regNumber=32616620938",
+      "date": "2026-12-03",
+      "phase": null,
+      "kind": "purchase"
+    },
+    {
+      "source": "ru_zakupki",
+      "id": "1732902836226001425",
+      "title": "ОЛАПАРИБ, ТАБЛЕТКИ, ПОКРЫТЫЕ ОБОЛОЧКОЙ 150 мг, единица измерения товара: Штука (ШТ)",
+      "url": "https://zakupki.gov.ru/epz/contract/contractCard/common-info.html?reestrNumber=1732902836226001425",
+      "date": "2026-12-03",
+      "phase": null,
+      "kind": "purchase"
+    }
+  ]
+}

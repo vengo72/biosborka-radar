@@ -1,0 +1,91 @@
+{
+ "content": [
+  {
+   "id": 73538,
+   "region": "EA",
+   "patentNumberI11": "054842",
+   "applicationNumberI21": "202590589",
+   "applicationDateI22": "2023.08.05",
+   "titleRuI54": "ПЕРОРАЛЬНЫЕ КОМПОЗИЦИИ АБИРАТЕРОНА АЦЕТАТА И СПОСОБ ИХ ИЗГОТОВЛЕНИЯ",
+   "titleLatI54": "ORAL FORMULATIONS OF ABIRATERONE ACETATE AND METHOD OF MANUFACTURING SAME",
+   "patentRegistrationDate": "2026.10.08",
+   "currentApplicantsI71": [
+    {
+     "nameRu": "БДР ФАРМАСЬЮТИКАЛЗ ИНТЕРНЭШНЛ ПРАЙВИТ ЛИМИТЕД (IN)",
+     "nameLat": "BDR PHARMACEUTICALS INTERNATIONAL PRIVATE LIMITED (IN)",
+     "countryCode": "IN"
+    }
+   ],
+   "currentOwnersI73": [
+    {
+     "nameRu": "БДР ФАРМАСЬЮТИКАЛЗ ИНТЕРНЭШНЛ ПРАЙВИТ ЛИМИТЕД (IN)",
+     "nameLat": "BDR PHARMACEUTICALS INTERNATIONAL PRIVATE LIMITED (IN)",
+     "countryCode": "IN"
+    }
+   ],
+   "status": "ACTIVE",
+   "ipType": "InventionPatentCase",
+   "publicationDate": "2026.10.09",
+   "title": "ПЕРОРАЛЬНЫЕ КОМПОЗИЦИИ АБИРАТЕРОНА АЦЕТАТА И СПОСОБ ИХ ИЗГОТОВЛЕНИЯ"
+  },
+  {
+   "id": 52895,
+   "region": "EA",
+   "patentNumberI11": "042117",
+   "applicationNumberI21": "201990847",
+   "applicationDateI22": "2017.09.29",
+   "titleRuI54": "СПОСОБЫ ДИАГНОСТИКИ И ЛЕЧЕНИЯ РЕЗИСТЕНТНОГО ИЛИ ЧУВСТВИТЕЛЬНОГО К АБИРАТЕРОНАЦЕТАТ-ГЛЮКОКОРТИКОИДНОЙ ТЕРАПИИ МЕТАСТАТИЧЕСКОГО КАСТРАЦИОННО-РЕЗИСТЕНТНОГО РАКА ПРЕДСТАТЕЛЬНОЙ ЖЕЛЕЗЫ",
+   "patentRegistrationDate": "2023.01.16",
+   "currentApplicantsI71": [
+    {
+     "nameRu": "ЯНССЕН ФАРМАЦЕВТИКА НВ (BE)",
+     "nameLat": "JANSSEN PHARMACEUTICA NV (BE)",
+     "countryCode": null
+    }
+   ],
+   "currentOwnersI73": [
+    {
+     "nameRu": "ЯНССЕН ФАРМАЦЕВТИКА НВ (BE)",
+     "nameLat": "JANSSEN PHARMACEUTICA NV (BE)",
+     "countryCode": null
+    }
+   ],
+   "status": "INACTIVE",
+   "ipType": "InventionPatentCase",
+   "publicationDate": "2023.01.17",
+   "title": "СПОСОБЫ ДИАГНОСТИКИ И ЛЕЧЕНИЯ РЕЗИСТЕНТНОГО ИЛИ ЧУВСТВИТЕЛЬНОГО К АБИРАТЕРОНАЦЕТАТ-ГЛЮКОКОРТИКОИДНОЙ ТЕРАПИИ МЕТАСТАТИЧЕСКОГО КАСТРАЦИОННО-РЕЗИСТЕНТНОГО РАКА ПРЕДСТАТЕЛЬНОЙ ЖЕЛЕЗЫ"
+  },
+  {
+   "id": 81959,
+   "region": "RU",
+   "patentNumberI11": "2643515",
+   "applicationNumberI21": "RU2014130446",
+   "applicationDateI22": "2012.12.20",
+   "titleRuI54": "ДИПЕПТИД, СОДЕРЖАЩИЙ НЕПРОТЕИНОГЕННУЮ АМИНОКИСЛОТУ",
+   "titleLatI54": "DIPEPTIDE, CONTAINING NONPROTEINOGENIC AMINO ACID",
+   "currentOwnersI73": [
+    {
+     "nameRu": "НОВО НОРДИСК А/С (DK)",
+     "nameLat": "NOVO NORDISK A/S (DK)",
+     "countryCode": "DK"
+    }
+   ],
+   "status": "ACTIVE",
+   "ipType": "InventionPatentCase",
+   "title": "ДИПЕПТИД, СОДЕРЖАЩИЙ НЕПРОТЕИНОГЕННУЮ АМИНОКИСЛОТУ"
+  }
+ ],
+ "pageable": {
+  "pageNumber": 0,
+  "pageSize": "25",
+  "paged": true
+ },
+ "totalPages": 1,
+ "totalElements": 6,
+ "numberOfElements": 3,
+ "size": 25,
+ "number": 0,
+ "first": true,
+ "last": false,
+ "empty": false
+}

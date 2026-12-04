@@ -1,0 +1,70 @@
+{
+  "molecule": {"inn": "абиратерон", "title": "Абиратерона ацетат (абиратерон)", "nosology": "Рак предстательной железы: мГРПЖ, мКРПЖ"},
+  "as_of": "2026-12-03",
+  "target_line": "mHSPC",
+  "note": "Досье-пример. Значения с пометкой «assumption» — учебные допущения, а не данные источника.",
+  "patents_source": "ЕАПВ через скилл source-parsers, запрос «абиратерон», 03.12.2026: 6 патентов",
+  "patents": [
+    {"no": "054842", "kind": "formulation", "status": "active", "validity_end": "2043-08-05", "source": "ЕАПВ 054842"},
+    {"no": "053488", "kind": "use", "status": "active", "validity_end": "2041-05-07", "source": "ЕАПВ 053488"},
+    {"no": "053188", "kind": "formulation", "status": "active", "validity_end": "2041-05-07", "source": "ЕАПВ 053188"},
+    {"no": "052058", "kind": "use", "status": "active", "validity_end": "2041-05-07", "source": "ЕАПВ 052058"},
+    {"no": "041052", "kind": "formulation", "status": "active", "validity_end": "2038-04-05", "source": "ЕАПВ 041052"}
+  ],
+  "values": {
+    "readiness_year": {"value": 2028, "source": "учебное значение: регистрация дженерика через два года", "assumption": true},
+    "patent_lag_years": {"value": 0, "source": "учебное значение: регистрация идёт параллельно с ожиданием патента", "assumption": true},
+    "moa": {"text": "Ингибитор биосинтеза андрогенов (CYP17); приём внутрь один раз в сутки, 1000 мг — 4 таблетки по 250 мг", "source": "de Bono 2011, PMID 21612468; Fizazi 2017, PMID 28578607"},
+    "developers": {"text": "оригинатор — Янссен (Джонсон & Джонсон, ранее Cougar Biotechnology); держатель РУ в РФ — ООО «Джонсон & Джонсон»", "source": "PubMed 21612468, 23228172; ГРЛС"},
+    "substance": {"text": "по ГРЛС производителей субстанции 14 компаний (Янссен — оригинатор; Индия, Россия, Италия, Мексика, Аргентина); итоги инспекций не проверялись", "risk": null, "source": "ГРЛС, запрос «абиратерон», 03.12.2026"},
+    "formulation": {"text": "таблетки 250 мг обычного высвобождения (у Абирапрост также 500 мг)", "complex": false, "source": "ГРЛС, 03.12.2026"},
+    "production": {"text": null, "features": null, "source": null},
+    "composition_known": {"value": true, "source": "ГРЛС: МНН, лекарственная форма, дозировки"},
+    "new_patients_per_year": {"value": 6000, "source": "учебное значение; по методике — заболеваемость × доля стадии × доля показания × доступность (ЕМИСС и клинрекомендации к скиллу не подключены)", "assumption": true},
+    "share": {"value": null, "source": null},
+    "pack": {"value": {"dose_mg_day": 1000, "unit_mg": 250, "units_per_pack": 120}, "source": "ЕИС, контракты 44-ФЗ: упаковка 120 таблеток по 250 мг"},
+    "price": {"value": {"pack_prices_rub": [32098.8, 32098.8, 32098.8, 32098.8, 32098.8, 83997.9], "discount": 0.10}, "source": "ЕИС, 6 позиций в 5 контрактах 44-ФЗ за август–ноябрь 2026: Абитера — 32 098,8 ₽, Абирапрост — 83 997,9 ₽ за упаковку 120 × 250 мг"},
+    "pool_orphan": {"value": false, "source": "распространённое онкозаболевание; сверка с перечнем редких заболеваний не проводилась"},
+    "orphan_list": {"value": false, "source": "не входит в перечень редких (орфанных) заболеваний; сверка с перечнем не проводилась"},
+    "zhnvlp": {"value": true, "source": "ГРЛС: признак ЖНВЛП «Да» у 13 из 13 препаратов"},
+    "channels": {"text": null, "source": null},
+    "lifecycle": {"value": {"plateau_years": 5, "decline_annual": 0.06}, "source": "учебные значения по образцу карточки-примера", "assumption": true},
+    "competitor_shares": {"text": "доли по закупкам не считались; другие МНН класса (энзалутамид, апалутамид, даролутамид) не учитывались", "source": "ограничение метода первой версии"}
+  },
+  "market": {"same_inn_competitors": 12, "registrations": 13, "holders": 13, "source": "ГРЛС, запрос «абиратерон», 03.12.2026"},
+  "studies": [
+    {
+      "id": "COU-AA-301", "registry_id": "NCT00638690", "line": "mCRPC-post",
+      "population": "мКРПЖ после доцетаксела",
+      "publication": {"peer_reviewed": true, "doi": "10.1056/NEJMoa1014618", "pmid": "21612468", "year": 2011, "citation": "de Bono JS и др. N Engl J Med 2011;364:1995–2005"},
+      "design": {"randomized": true, "double_blind": true, "phase": "не указано в аннотации", "n": 1195, "analysis": "interim"},
+      "comparator": {"type": "placebo", "text": "плацебо + преднизон"},
+      "os": {"median_treatment": 14.8, "median_control": 10.9, "hr": 0.65, "ci_lower": 0.54, "ci_upper": 0.77},
+      "pfs": {"name": "PFS", "median_treatment": 5.6, "median_control": 3.6, "hr": null},
+      "regimen": {"dose_mg": 1000, "frequency": "1 раз в сутки", "duration_months": 5.6, "duration_source": "медиана PFS"},
+      "background": "преднизон 5 мг 2 раза в сутки", "monitoring": null, "rf_sites": null
+    },
+    {
+      "id": "COU-AA-302", "registry_id": "NCT00887198", "line": "mCRPC-naive",
+      "population": "мКРПЖ без химиотерапии",
+      "publication": {"peer_reviewed": true, "doi": "10.1016/S1470-2045(14)71205-7", "pmid": "25601341", "year": 2015, "citation": "Ryan CJ и др. Lancet Oncol 2015;16:152–160 — финальный анализ ОС; первичная публикация — N Engl J Med 2013, PMID 23228172"},
+      "design": {"randomized": true, "double_blind": true, "phase": "III", "n": 1088, "analysis": "final"},
+      "comparator": {"type": "placebo", "text": "плацебо + преднизон"},
+      "os": {"median_treatment": 34.7, "median_control": 30.3, "hr": 0.81, "ci_lower": 0.70, "ci_upper": 0.93},
+      "pfs": {"name": "rPFS", "median_treatment": 16.5, "median_control": 8.3, "hr": 0.53},
+      "regimen": {"dose_mg": 1000, "frequency": "1 раз в сутки", "duration_months": 16.5, "duration_source": "медиана rPFS"},
+      "background": "преднизон 5 мг 2 раза в сутки", "monitoring": null, "rf_sites": null
+    },
+    {
+      "id": "LATITUDE", "registry_id": "NCT01715285", "line": "mHSPC",
+      "population": "впервые диагностированный метастатический кастрационно-чувствительный РПЖ",
+      "publication": {"peer_reviewed": true, "doi": "10.1056/NEJMoa1704174", "pmid": "28578607", "year": 2017, "citation": "Fizazi K и др. N Engl J Med 2017;377:352–360"},
+      "design": {"randomized": true, "double_blind": true, "phase": "III", "n": 1199, "analysis": "interim"},
+      "comparator": {"type": "placebo", "text": "плацебо + АДТ"},
+      "os": {"median_treatment": null, "median_control": 34.7, "median_not_reached": true, "hr": 0.62, "ci_lower": 0.51, "ci_upper": 0.76},
+      "pfs": {"name": "rPFS", "median_treatment": 33.0, "median_control": 14.8, "hr": 0.47},
+      "regimen": {"dose_mg": 1000, "frequency": "1 раз в сутки (4 таблетки по 250 мг)", "duration_months": 33.0, "duration_source": "медиана rPFS"},
+      "background": "преднизон 5 мг в сутки + АДТ", "monitoring": null, "rf_sites": true
+    }
+  ]
+}

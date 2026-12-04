@@ -1,0 +1,1492 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Биосборка — радар лекарственных кандидатов</title>
+<style>
+:root{color-scheme:light;--ink:#202642;--muted:#59627b;--line:#e1e4ee;--wash:#f6f7fb;--accent:#503cb5;--mint:#ece8ff;--amber:#fff0d9;--red:#fde8e8;--good:#e2f5ec;font-family:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #21b7a3;outline-offset:3px}a{color:var(--accent)}p{line-height:1.55}
+.shell{min-height:100vh;display:grid;grid-template-columns:220px minmax(0,1fr)}
+.side{background:linear-gradient(165deg,#26284a,#191d35);border-right:1px solid #13172f;padding:30px 19px;color:#dfeeed;display:flex;flex-direction:column;gap:40px}
+.brand{display:flex;gap:11px;align-items:center;font-size:19px;font-weight:750;color:#fff}.mark{width:34px;height:34px;border-radius:10px;background:#6855c8;display:grid;place-items:center}.mark i{width:16px;height:16px;border:1px solid #e4dcff;border-radius:50%;box-shadow:0 0 0 4px #8a75db;position:relative}.mark i:after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.side nav{display:grid;gap:7px}.side button{background:transparent;color:#dee0fb;text-align:left;border:0;padding:12px 14px;border-radius:8px;font-size:14px}.side button:hover,.side button[aria-current="page"]{background:#373463}.side button[aria-current="page"]{color:#fff;font-weight:650}
+.side-note{margin-top:auto;border-top:1px solid #36515a;padding:20px 4px 0;color:#a6a9d6;font-size:13px;line-height:1.5}.side-note strong{display:block;color:#e3e7ff;margin-bottom:4px}
+.main{width:100%;min-width:0;max-width:1480px;padding:35px clamp(19px,4vw,55px) 55px;margin:0 auto}.top{margin-bottom:26px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.breadcrumb{font-size:14px;color:var(--muted)}h1{font-size:clamp(29px,4vw,44px);line-height:1.15;letter-spacing:-.045em;margin:8px 0 7px}h2{font-size:20px;margin:0;letter-spacing:-.02em}h3{margin:0 0 8px;font-size:16px}.sub{color:var(--muted);margin:0;font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px #25234a08}.panel{padding:18px 22px;margin-bottom:19px}
+.head,.toolbar,.rowline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fields{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:17px 0 0}.fields label{min-width:160px;flex:1 1 160px}.fields label span,.form label span{display:block;color:var(--muted);font-size:14px;margin-bottom:5px}.form{display:grid;gap:15px}.form input,.form select{width:100%}
+input,select{border:1px solid #cbdade;background:#fff;color:var(--ink);border-radius:8px;padding:9px 10px;min-height:41px}
+.btn{border:1px solid #cddcde;background:#fff;color:var(--ink);padding:9px 13px;border-radius:8px;font-size:14px;font-weight:650;min-height:41px;text-decoration:none;display:inline-flex;align-items:center}.btn:hover{border-color:var(--accent)}.primary{background:var(--accent);border-color:var(--accent);color:#fff}.primary:hover{background:#402b9e}.soft{color:var(--accent);background:#f1edff;border-color:#e3dafd}
+.collect-button{font-size:18px;min-height:57px;min-width:min(100%,225px);padding:12px 25px;border-radius:11px;box-shadow:0 4px 10px #503cb530;justify-content:center;text-align:center}
+.collect-actions{display:flex;justify-content:center;margin-top:16px}
+#live-form .fields label{flex:1 1 145px}
+#live-form .fields input{width:100%}
+.area-picker{min-width:0;margin:17px 0 0;padding:13px;border:1px solid var(--line);border-radius:11px}
+.area-picker legend{padding:0 5px;font-weight:650}.area-picker .toolbar{padding:0;border:0;margin:0 0 9px}
+.area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:7px}
+.area-option{display:flex;align-items:center;gap:8px;min-height:42px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:14px;cursor:pointer;overflow-wrap:anywhere}
+.area-option:has(input:checked){background:#f4f0ff;border-color:#cfc4f2}.area-option input{min-height:0;accent-color:var(--accent);margin:0;flex:none}
+.custom-area{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.custom-area input{flex:1 1 190px;min-width:0}
+.run-batch-list{display:grid;gap:4px;margin-top:12px}.run-batch-list .event{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.status{margin-top:12px;color:var(--muted);font-size:14px}.notice{font-size:14px;color:#744911;margin:10px 0 0}
+.pill{display:inline-block;max-width:100%;overflow-wrap:anywhere;background:var(--mint);color:#4833a4;border-radius:20px;padding:5px 10px;font-weight:650;font-size:13px}.pill.neutral{background:#eaf0f3;color:#43516e}.pill.warn{background:var(--amber);color:#744911}.pill.good{background:var(--good);color:#0d5c3d}.pill.bad{background:var(--red);color:#8a1f1f}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 19px}.tile{padding:15px 19px}.tile span{color:var(--muted);font-size:14px}.tile strong{display:block;font-size:29px;letter-spacing:-.03em}
+.toolbar{padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}.tabs{display:flex;gap:3px;padding:4px;background:#eeedf8;border-radius:9px;flex-wrap:wrap}.tabs button{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:6px;font-size:14px}.tabs button[aria-pressed=true]{background:#fff;color:var(--accent);box-shadow:0 1px 3px #153d3920;font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filters input,.filters select{max-width:100%;min-height:37px;padding:6px 9px;font-size:14px}.filters input[type=search]{min-width:min(100%,190px)}.filters label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.tablewrap{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-size:13px;color:var(--muted);background:#f4f8f9}td{font-size:14px}tbody tr:last-child td{border-bottom:0}
+.compact th,.compact td{padding:10px 12px}.compact td .btn{min-height:36px}.row-actions{display:flex;flex-wrap:wrap;gap:6px;min-width:max-content}.compact .verdict-cell{min-width:166px}
+.ranking-table th:first-child,.ranking-table td:first-child{width:72px;min-width:68px;white-space:nowrap;overflow-wrap:normal;text-align:center}
+tr.row-main{cursor:pointer}tr.row-main:hover{background:#f5f3fd}tr.row-detail>td{background:#fbfaff;padding:16px 22px 20px}.detail{display:block;color:var(--muted);font-size:13px;margin-top:3px}.empty{padding:24px;color:var(--muted)}.num{text-align:right;white-space:nowrap}
+.source{padding:14px 0;border-bottom:1px solid var(--line)}.source:last-child{border-bottom:0}.source .rowline{justify-content:flex-start;gap:10px}
+.event{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.event:last-child{border:0}.event a{margin-top:4px;display:inline-block;overflow-wrap:anywhere}.source a{overflow-wrap:anywhere}
+.section{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff}.section h3{margin-bottom:9px}details{margin:8px 0}summary{cursor:pointer;font-weight:650}ul.plain{margin:8px 0;padding-left:20px}ul.plain li{padding:3px 0}
+.progress-box{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fbfaff;font-size:14px}
+.run-ai{display:grid;gap:7px;margin:12px 0 0}.run-ai .check{display:flex;align-items:center;gap:8px;font-size:14px}.run-ai input[type=checkbox]{min-height:0;accent-color:var(--accent)}
+.run-ai .question{display:grid;gap:5px;font-size:14px;color:var(--muted);max-width:640px}.run-ai .detail{margin:0}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.shelf article{border:1px solid var(--line);border-radius:11px;padding:14px;background:#fcfcff}.shelf b{display:block;font-size:16px}.shelf p{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.card-sheet{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}.card-sheet .row{display:grid;grid-template-columns:minmax(190px,34%) minmax(0,1fr) minmax(170px,30%)}.card-sheet .row>div{padding:9px 12px;font-size:14px;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}.card-sheet .row>div:nth-child(2){border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.card-sheet .column-head>div,.card-sheet .block>div{background:#efedf6;font-weight:700}.card-sheet .block>div{grid-column:1/-1}
+.card-sheet .row>div[data-column]::before{display:none}.card-sheet .missing{color:var(--muted)}
+.ranking-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px;margin:12px 0 16px}
+.ranking-top article{border:1px solid var(--line);background:#fbfaff;border-radius:10px;padding:12px}
+.ranking-top p{margin:5px 0}.ranking-select{display:grid;gap:4px;color:var(--muted);min-width:0;font-size:14px}.ranking-select select{max-width:100%}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+dialog{width:min(1000px,calc(100% - 24px));max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:23px;background:#fff;color:var(--ink);box-shadow:0 20px 65px #0e292e40}dialog::backdrop{background:#112e3890}.dialoghead{margin-bottom:17px}.dialoghead button{font-size:19px;padding:3px 10px;min-height:35px}
+#card-dialog[open]{display:flex;flex-direction:column;overflow:hidden}#card-dialog .dialoghead{flex:none}#card-body{min-height:0;overflow:auto;overscroll-behavior:contain}
+.codex-chat textarea{font:inherit;width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical;color:var(--ink)}
+.codex-chat .message{margin:8px 0;padding:12px;border-radius:8px;background:#f6f7fb;white-space:pre-wrap;overflow-wrap:anywhere}
+.codex-chat .message.user{background:#f1edff}.codex-chat pre{max-height:360px;overflow:auto}.codex-chat .path{overflow-wrap:anywhere}
+.ai-output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;border:1px solid var(--line);border-radius:8px;padding:14px;background:#f8f7ff;margin:0}
+[hidden]{display:none!important}
+@media(max-width:850px){.shell{grid-template-columns:minmax(0,1fr)}.side{padding:13px 17px;gap:12px}.side nav{display:flex;flex-wrap:wrap}.side button{padding:7px 10px}.side-note{display:none}.main{padding-top:18px}.shelf,.settings-grid{grid-template-columns:1fr}.card-sheet .row{grid-template-columns:1fr}.card-sheet .row>div:nth-child(2){border-left:0;border-right:0}}
+@media(max-width:850px){.card-sheet .row.column-head{display:none}.card-sheet .row>div[data-column]::before{content:attr(data-column);display:block;color:var(--muted);font-size:12px;font-weight:650}.card-sheet .row:not(.block){border-bottom:1px solid var(--line)}.card-sheet .row:not(.block)>div{border-bottom:0}}
+@media(max-width:540px){.tiles{gap:6px}.tile{padding:10px}.tile strong{font-size:22px}.panel{padding:13px}.fields label{min-width:0}.collect-button{width:100%}}
+</style>
+</head>
+<body>
+<div id="disconnected" class="card panel" hidden>
+  <h2>Страница открыта без программы</h2>
+  <p class="sub">Этот файл — страница радара, отдельно от программы она не работает. Откройте ярлык «Биосборка - Radar» на рабочем столе.</p>
+</div>
+<div class="shell" id="shell" hidden>
+<aside class="side">
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i></span>Биосборка</div>
+  <nav aria-label="Разделы радара">
+    <button type="button" data-page="ranking" aria-current="page">Рейтинг недели</button>
+    <button type="button" data-page="overview">Обзор радара</button>
+    <button type="button" data-page="sources">Источники</button>
+    <button type="button" data-page="history">История сборов</button>
+    <button type="button" data-page="settings">Настройки</button>
+  </nav>
+  <div class="side-note"><strong>Локальный радар</strong>Запросы идут с этого компьютера в открытые реестры. История и отчёты хранятся на диске.</div>
+</aside>
+<main class="main">
+  <header class="top">
+    <div><div class="breadcrumb">Биосборка / Радар</div><h1 id="page-title">Рейтинг недели</h1><p id="subtitle" class="sub">Кандидаты из завершённого прогона по области</p></div>
+  </header>
+
+  <section id="ranking" class="card panel">
+    <div class="head"><h2 id="ranking-title">Кандидаты</h2><label class="ranking-select">Область и период<select id="ranking-period"></select></label></div>
+    <div id="ranking-content" aria-live="polite"><p class="empty">Загружаем рейтинг…</p></div>
+  </section>
+
+  <section id="overview" hidden>
+    <form id="live-form" class="card panel">
+      <div class="head"><div><h2>Запуск радара</h2><p class="sub">Реестры России, Японии, Китая и США. Даты ограничивают исследования и одобрения; патенты проверяются за всё время.</p></div></div>
+      <fieldset id="area-picker" class="area-picker">
+        <legend>Направления исследования</legend>
+        <div class="toolbar">
+          <span id="area-count" class="detail" aria-live="polite">Направления не выбраны</span>
+          <div class="actions">
+            <button type="button" class="btn" id="area-all">Выбрать все из списка</button>
+            <button type="button" class="btn" id="area-clear">Снять выбор</button>
+          </div>
+        </div>
+        <div id="area-options" class="area-grid"></div>
+        <div class="custom-area">
+          <input id="custom-area" aria-label="Своё направление" placeholder="Своё направление" maxlength="100">
+          <button type="button" class="btn" id="area-add">Добавить</button>
+        </div>
+        <p id="area-error" class="notice" role="status" hidden></p>
+      </fieldset>
+      <div class="fields">
+        <label><span>Начало</span><input id="live-start" type="date" required></label>
+        <label><span>Конец</span><input id="live-end" type="date" required></label>
+      </div>
+      <div class="run-ai">
+        <label class="check"><input id="auto-analysis" type="checkbox" checked disabled> Анализировать сводку моделью после сбора</label>
+        <p id="auto-analysis-hint" class="detail"></p>
+        <label id="auto-question-label" class="question" hidden>Вопрос к модели (необязательно)
+          <input id="auto-question" maxlength="500" placeholder="Например, какие кандидаты стоит проверить первыми?">
+        </label>
+      </div>
+      <div class="collect-actions"><button id="live-submit" class="btn primary collect-button" type="submit" disabled>Запустить радар</button></div>
+      <p class="status" id="live-status" role="status">Выберите направления и общий период сбора.</p>
+      <div id="progress" class="progress-box" hidden></div>
+    </form>
+    <section id="run-batch" class="card panel" hidden></section>
+    <div id="run-results" hidden></div>
+    <section class="card panel" id="dossier-shelf">
+      <div class="head"><div><h2>Подготовленные карточки по методике</h2><p class="sub" id="dossier-sub"></p></div></div>
+      <div id="dossier-list" class="shelf"></div>
+    </section>
+  </section>
+
+  <section id="sources" class="card panel" hidden>
+    <div class="head"><div><h2>Источники радара</h2><p class="sub">Реестр скилла source-parsers: что отдаёт источник, как читается и что дал последний прогон.</p></div></div>
+    <div class="tiles" id="source-tiles"></div>
+    <p class="legend" id="source-legend"></p>
+    <div id="sources-list"></div>
+  </section>
+
+  <section id="history" class="card panel" hidden>
+    <div class="head"><div><h2>История сборов</h2><p class="sub">Каждый запуск сохраняется на диске. Откройте прогон, чтобы вернуться к его результатам.</p></div>
+      <div class="actions"><input id="import-file" type="file" accept=".json,application/json" hidden><button id="import-button" class="btn" type="button">Импорт отчёта (.json)</button></div></div>
+    <p class="notice" id="import-error" role="alert" hidden></p>
+    <div class="filters">
+      <input type="search" id="history-query" placeholder="Область или молекула" aria-label="Область или молекула">
+      <select id="history-source" aria-label="Источник"></select>
+      <select id="history-result" aria-label="Результат">
+        <option value="">Любой результат</option>
+        <option value="shortlist">Есть кандидаты в шорт-листе</option>
+        <option value="cards">Есть оценка по досье</option>
+        <option value="candidates">Есть кандидаты для проверки</option>
+        <option value="empty">ничего не найдено</option>
+      </select>
+      <label>запуск от <input id="history-from" type="date"></label>
+      <label>до <input id="history-to" type="date"></label>
+    </div>
+    <div id="history-list"></div>
+  </section>
+
+  <section id="settings" class="card panel" hidden>
+    <div class="head"><div><h2>Настройки</h2><p class="sub">Настройки хранятся на этом компьютере, в репозиторий не попадают.</p></div></div>
+    <div class="settings-grid">
+      <form id="ai-form" class="form section">
+        <h3>Нейросеть для анализа сводки</h3>
+        <label><span>Подключение</span><select id="ai-provider"><option value="codex">Codex · вход через ChatGPT</option><option value="ollama">Ollama на этом компьютере</option><option value="openai">OpenAI API</option></select></label>
+        <label><span>Название модели</span><input id="ai-model" maxlength="100" placeholder="Для Codex можно оставить пустым"></label>
+        <label id="ai-key-label"><span>Ключ OpenAI</span><input id="ai-key" type="password" autocomplete="off" placeholder="sk-…"></label>
+        <p class="sub" id="ai-key-state"></p>
+        <p class="sub" id="ai-hint"></p>
+        <p class="status" id="ai-status" role="status"></p>
+        <div class="actions"><button class="btn primary" type="submit">Сохранить</button>
+          <button id="openai-sample" class="btn" type="submit" value="openai-sample" hidden>Сохранить и отправить пробный анализ</button></div>
+        <pre id="openai-sample-answer" class="ai-output" hidden></pre>
+      </form>
+      <form id="reports-form" class="form section">
+        <h3>Отчёты</h3>
+        <label><span>Папка отчётов</span><input id="reports-dir" maxlength="200"></label>
+        <p class="sub">Сюда складывается каждый Excel: сводка прогона и карточки молекул. Установщик создаёт папку на рабочем столе рядом с ярлыком.</p>
+        <p class="status" id="reports-status" role="status"></p>
+        <div class="actions"><button class="btn primary" type="submit">Сохранить</button><button id="reports-open" class="btn soft" type="button">Открыть папку</button></div>
+      </form>
+    </div>
+    <section class="section codex-chat">
+      <h3>Чат по доработке радара</h3>
+      <p class="sub">Codex получает код и правила выбранного проекта. Правки сначала появляются в отдельной копии, где их можно просмотреть.</p>
+      <form id="codex-form" class="form">
+        <label><span>Папка проекта</span><input id="codex-project" maxlength="400" required></label>
+        <div id="codex-messages" aria-live="polite"></div>
+        <label><span>Вопрос или задача</span><textarea id="codex-prompt" rows="3" maxlength="3000" required placeholder="Например, добавь фильтр по фазе клинического исследования"></textarea></label>
+        <p id="codex-status" class="sub" role="status"></p>
+        <div><button id="codex-send" class="btn primary" type="submit">Отправить в Codex</button></div>
+      </form>
+    </section>
+  </section>
+</main>
+</div>
+<dialog id="card-dialog" aria-labelledby="card-title"><div class="head dialoghead"><div><p class="sub" id="card-caption"></p><h2 id="card-title"></h2></div><button class="btn close" type="button" aria-label="Закрыть">×</button></div><div id="card-body"></div></dialog>
+<dialog id="ai-dialog"><div class="head dialoghead"><div><h2>Анализ сводки нейросетью</h2><p class="sub" id="ai-dialog-model"></p></div><button class="btn close" type="button" aria-label="Закрыть">×</button></div><p class="status" id="ai-out-status" role="status"></p><pre id="ai-result" class="ai-output" hidden></pre></dialog>
+<script>
+"use strict";
+const appSession = "__RADAR_SESSION__";
+const appConnected = appSession.length > 30 && location.protocol === "http:";
+const $ = id => document.getElementById(id);
+const HEADERS = {"Content-Type": "application/json", "X-Radar-Session": appSession};
+const COUNTRY = {ru: "Россия", jp: "Япония", cn: "Китай", us: "США"};
+const STATE = {ok: "обработан", partial: "частичная выдача", failed: "ошибка источника", blocked: "недоступен",
+  needs_key: "нужен API-ключ", needs_browser: "нужна выгрузка из браузера", needs_number: "нужен номер патента",
+  skipped: "не запускался"};
+const ACCESS = {direct: ["работает напрямую", "good"], browser: ["нужна выгрузка из браузера", "warn"],
+  ready: ["работает с ключом", "good"], needs_key: ["нужен ключ", "warn"], blocked: ["ограничен доступ", "warn"],
+  no_adapter: ["автосбор не подключён", "neutral"]};
+const SOURCE_PAGES = {
+  ru_cr: {url: "https://cr.minzdrav.gov.ru/", noAdapter: true,
+    next: "Откройте рубрикатор, найдите клиническую рекомендацию по названию заболевания или коду МКБ."},
+  ru_emiss: {url: "https://www.fedstat.ru/", noAdapter: true,
+    next: "Откройте каталог показателей и уточните заболевание, период и единицу измерения перед использованием данных.",
+    alternative: "https://www.rosstat.gov.ru/folder/165737"},
+  cn_nmpa: {url: "https://www.nmpa.gov.cn/datasearch",
+    next: "Проверьте доступность каталога в браузере. Автоматический сбор ограничен защитой сайта."},
+  ru_google_patents: {url: "https://patents.google.com/",
+    next: "Доступ автоматических запросов ограничен. Поиск можно открыть в браузере."},
+};
+const RECOMMENDATION = {"рекомендовать к разработке": 0, "условно, нишевый потенциал": 1, "не включать": 2};
+const TONE = {cleared: "good", active_patents: "warn", patent_review: "warn", unconfirmed: "neutral",
+  registered: "neutral", error: "bad", skipped: "neutral"};
+const RESULT = {shortlist: ["есть кандидаты в шорт-листе", "good"], cards: ["есть оценка по досье", "good"],
+  candidates: ["есть кандидаты для проверки", "neutral"], empty: ["ничего не найдено", "neutral"]};
+const STUDY_STATUS = "Статус исследования: 60 и выше — опорное, 30–59 — поддерживающее, 0–29 — слабое, ниже 0 — не использовать";
+const pageText = {
+  ranking: ["Рейтинг недели", "Кандидаты из завершённого прогона по области"],
+  overview: ["Радар исследований", "Сбор сигналов и отбор лекарственных кандидатов"],
+  sources: ["Источники", "Реестры четырёх стран: что читается, как и с каким результатом"],
+  history: ["История сборов", "Результаты запусков радара на этом компьютере"],
+  settings: ["Настройки", "Нейросеть для анализа сводки и папка отчётов"]
+};
+let catalog = {items: [], areas: []};
+let runs = [], dossiers = [], settings = null, current = null;
+let rankingRequest = 0;
+let collecting = false;
+const automaticAnalyses = new Map();
+const expanded = new Set();
+const view = {tab: "candidates", query: "", source: "", country: "", status: ""};
+const history = {query: "", source: "", result: "", from: "", to: ""};
+
+// --- Помощники ---------------------------------------------------------------
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+function add(parent, ...children) {
+  for (const child of children) if (child !== null && child !== undefined && child !== false) parent.append(child);
+  return parent;
+}
+function option(label, value) { const node = element("option", label); node.value = value; return node; }
+function cell(className, ...children) { return add(element("td", undefined, className), ...children); }
+function headRow(headers) {
+  const head = element("thead"), line = element("tr");
+  for (const header of headers) { const node = element("th", header); node.scope = "col"; line.append(node); }
+  head.append(line);
+  return head;
+}
+function table(headers, rows, className) {
+  const node = element("table", undefined, className);
+  node.append(headRow(headers));
+  const body = element("tbody");
+  for (const cells of rows) {
+    const line = element("tr");
+    for (const value of cells) line.append(value instanceof Node ? value : element("td", String(value)));
+    body.append(line);
+  }
+  node.append(body);
+  return add(element("div", undefined, "tablewrap"), node);
+}
+function link(label, url, className) {
+  if (typeof url === "string" && /^https?:\/\//i.test(url)) {
+    const node = element("a", label, className);
+    node.href = url; node.target = "_blank"; node.rel = "noopener noreferrer";
+    return node;
+  }
+  return element("span", label, className);
+}
+function downloadLink(label, path, name) {
+  const node = element("a", label, "btn soft");
+  node.href = path; node.download = name;
+  return node;
+}
+function reportDownload(label, url, filename) {
+  const link = downloadLink(label, url, filename);
+  const status = element("span", "", "detail");
+  status.setAttribute("role", "status");
+  link.addEventListener("click", async event => {
+    event.preventDefault();
+    status.textContent = "";
+    try {
+      const response = await fetch(url, {headers: HEADERS});
+      if (!response.ok) throw new Error((await response.json()).error || "Не удалось выгрузить Excel.");
+      const blob = URL.createObjectURL(await response.blob());
+      const temporary = downloadLink(label, blob, filename);
+      document.body.append(temporary);
+      temporary.click();
+      temporary.remove();
+      setTimeout(() => URL.revokeObjectURL(blob), 1000);
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  });
+  return add(element("span"), link, status);
+}
+function pill(text, tone) { return element("span", text, "pill " + (tone || "")); }
+function labelDate(value) {
+  return /^\d{4}-\d{2}-\d{2}/.test(value || "") ? value.slice(8, 10) + "." + value.slice(5, 7) + "." + value.slice(0, 4) : "—";
+}
+function labelTime(value) { return /^\d{4}-\d{2}-\d{2}T/.test(value || "") ? labelDate(value) + " " + value.slice(11, 16) : "—"; }
+function period(start, end) { return labelDate(start) + " — " + labelDate(end); }
+function fmt(value, digits) {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "Не указано";
+  return value.toLocaleString("ru-RU", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+}
+function signed(value) { return (value > 0 ? "+" : "") + fmt(value, 0); }
+function score(value) { return value === null ? "—" : value === 1 ? "+1" : value === -1 ? "−1" : "0"; }
+function verdictTone(text) { return /^рекомендовать/.test(text) ? "good" : /^не включать/.test(text) ? "bad" : "warn"; }
+function stateLabel(item) {
+  if (item?.state === "blocked" && SOURCE_PAGES[item.id]?.noAdapter) return "автосбор не подключён";
+  return (item && (item.label || STATE[item.state])) || (item ? item.state : "");
+}
+function stateTone(state) { return state === "ok" ? "good" : ["failed", "blocked"].includes(state) ? "bad" : "neutral"; }
+function shortName(id) { const item = catalog.items.find(item => item.id === id); return item ? item.short : id; }
+function setStatus(message) { $("live-status").textContent = message; }
+async function api(path, body) {
+  const options = {headers: HEADERS};
+  if (body !== undefined) { options.method = "POST"; options.body = JSON.stringify(body); }
+  const response = await fetch(path, options);
+  const output = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(output.error || "Запрос не выполнен.");
+  return output;
+}
+
+function show(page) {
+  for (const key of Object.keys(pageText)) $(key).hidden = key !== page;
+  for (const button of document.querySelectorAll("nav [data-page]")) {
+    if (button.dataset.page === page) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  }
+  [$("page-title").textContent, $("subtitle").textContent] = pageText[page];
+  if (page === "ranking") refreshRanking();
+  if (page === "sources") renderSources();
+  if (page === "history") renderHistory();
+  if (page === "settings") fillSettings();
+}
+document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => show(button.dataset.page)));
+document.querySelectorAll(".close").forEach(button => button.addEventListener("click", () => button.closest("dialog").close()));
+$("card-dialog").addEventListener("click", event => {
+  const dialog = event.currentTarget;
+  const rect = dialog.getBoundingClientRect();
+  if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right
+      || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+});
+
+// --- Рейтинг по области и периоду -------------------------------------------
+
+function indicationKey(value) {
+  const name = (value || "").split(":")[0].trim().toLocaleLowerCase("ru");
+  return ["рпж", "prostate cancer", "prostate"].includes(name) ? "рак предстательной железы" : name;
+}
+function rankedCandidates(report) {
+  if (Array.isArray(report.ranking)) return report.ranking.map(row => ({...row, candidate: report.candidates[row.index]}));
+  const indication = indicationKey(report.area);
+  const rows = (report.candidates || []).map(candidate => {
+    const card = candidate.card;
+    const verdict = indication && indication === indicationKey(card?.molecule?.nosology) ? card.verdict : null;
+    const order = verdict && RECOMMENDATION[verdict.text];
+    return {candidate, verdict: Number.isInteger(order) && Number.isFinite(verdict.total) ? verdict : null,
+      order: Number.isInteger(order) ? order : 3};
+  });
+  return rows.sort((a, b) => Number(!a.verdict) - Number(!b.verdict) || a.order - b.order
+    || (b.verdict?.total || 0) - (a.verdict?.total || 0) || a.candidate.name.localeCompare(b.candidate.name, "ru"));
+}
+function openRegistryDossier(candidate, report) {
+  const indication = candidate.card?.molecule?.nosology;
+  if (candidate.preliminary) {
+    showCard(candidate.preliminary, candidate.name, candidateDetail(candidate, false));
+    if (indication && indicationKey(indication) !== indicationKey(report.area)) {
+      $("card-body").prepend(element("p", "Подготовленная карточка относится к другой области: " + indication + ".", "notice"));
+    }
+    return;
+  }
+  $("card-caption").textContent = "Досье по реестрам · " + period(report.start, report.end);
+  $("card-title").textContent = candidate.name;
+  $("card-body").replaceChildren(
+    element("p", "Решение о разработке ещё не оценено. Для оценки нужны подтверждённые результаты исследований, проверка применимости патентов и данные для экономики.", "notice"),
+    indication && indicationKey(indication) !== indicationKey(report.area)
+      ? element("p", "Подготовленная карточка относится к другой области: " + indication + ".", "sub") : null,
+    candidateDetail({...candidate, card: null})
+  );
+  $("card-dialog").showModal();
+}
+function rankingSummary(report) {
+  const rows = rankedCandidates(report);
+  const evaluated = rows.filter(row => row.verdict);
+  const top = rows.filter(row => row.shortlisted).slice(0, 3);
+  const registered = rows.filter(row => row.candidate.market?.status === "registered").length;
+  const open = element("button", "Открыть отчёт прогона", "btn");
+  open.type = "button";
+  open.addEventListener("click", () => openRun(report.id));
+  const summary = add(element("div"), add(element("p"), element("b", period(report.start, report.end)),
+    element("span", " · кандидатов " + rows.length + " · зарегистрированы в РФ " + registered
+      + " · есть оценка по досье " + evaluated.length, "sub")));
+  if (top.length) {
+    summary.append(element("h3", "До трёх кандидатов к рассмотрению"), add(element("div", undefined, "ranking-top"),
+      ...top.map(({candidate, verdict}, index) => add(element("article"),
+        element("b", (index + 1) + ". " + candidate.name), element("p", signed(verdict.total) + " баллов"),
+        pill(verdict.text, verdictTone(verdict.text))))));
+  } else {
+    summary.append(element("p", "Нет кандидатов, прошедших отбор новых препаратов за этот период.", "sub"));
+  }
+  if (rows.length) summary.append(element("p",
+    "Приоритет проверки показывает, где больше данных для следующего шага. В карточке видны баллы за фазу, записи реестров и публикации. Для рекомендации нужны ГРЛС, проверка патентов и оценка по досье.",
+    "sub"));
+  const byLine = rows.map(({candidate, verdict, place, text, total, evaluated, shortlisted, publications, priority}) => {
+    const button = verdict ? openCardButton(candidate.card, candidate.name, text) : element("button", "Открыть карточку", "btn");
+    if (!verdict) {
+      button.type = "button";
+      button.addEventListener("click", () => openRegistryDossier(candidate, report));
+    }
+    const coverage = typeof evaluated === "number" ? evaluated + " из 12 критериев" : "";
+    return [place ? String(place) : "—",
+      add(cell("", element("b", candidate.name)), element("span", (candidate.studies || []).length + " исслед. за период"
+        + (publications ? " · PubMed: " + publications : ""), "detail")),
+      cell("verdict-cell", pill(text || "Нужны данные для решения", shortlisted ? verdictTone(text) : "neutral")),
+      add(cell("", element("b", priorityLabel(priority))),
+        priority?.reason ? element("span", priority.reason, "detail") : null),
+      add(cell("", element("b", Number.isFinite(total) ? signed(total) : "—")),
+        coverage ? element("span", coverage, "detail") : null),
+      candidate.market?.label || "Не проверялась", buttonCell(button)];
+  });
+  if (byLine.length) summary.append(evidenceControls(report, () => loadRanking(report.id)),
+    table(["Место", "Кандидат", "Решение по отбору", "Приоритет проверки", "Балл досье", "Регистрация в РФ", "Досье"], byLine, "compact ranking-table"));
+  summary.append(add(element("div", undefined, "actions status"), open, excelButtons(report)));
+  return summary;
+}
+function evidenceControls(report, refresh) {
+  const status = element("span", "", "sub");
+  status.setAttribute("role", "status");
+  const evidence = report.evidence;
+  if (evidence) {
+    const entries = Object.values(evidence.candidates || {});
+    status.textContent = "Публикации найдены для " + entries.filter(entry => entry.publications?.length).length
+      + " из " + entries.length + " кандидатов с неполным досье."
+      + (evidence.model === "failed" ? " Ссылки сохранены. Модель не подготовила выдержки."
+         : evidence.model === "partial" ? " Модель обработала часть аннотаций. Можно повторить поиск." : "");
+  }
+  const search = element("button", evidence ? "Обновить поиск для досье" : "Найти данные для досье", "btn");
+  search.type = "button";
+  search.addEventListener("click", async () => {
+    search.disabled = true;
+    try { await searchEvidence(report.id, status); refresh(); }
+    catch (error) { status.textContent = error.message; }
+    finally { search.disabled = false; }
+  });
+  return add(element("div", undefined, "actions status"), search, status,
+    link("Условия NCBI", "https://www.ncbi.nlm.nih.gov/home/about/policies/", "detail"));
+}
+async function searchEvidence(runId, status) {
+  const url = "/api/runs/" + runId + "/evidence";
+  let state = await api(url, {});
+  while (state.status === "working") {
+    status.textContent = state.total && state.checked === state.total
+      ? "Сверяем результаты исследований и данные реестров…"
+      : "Поиск PubMed" + (state.total ? " " + state.checked + " из " + state.total : "") + "…";
+    await new Promise(resolve => setTimeout(resolve, 1250));
+    state = await api(url);
+  }
+  if (state.status === "busy") throw new Error("Поиск публикаций уже идёт по другому прогону.");
+  if (state.status === "failed") throw new Error(state.error);
+}
+function buttonCell(button) {
+  return cell("", add(element("div", undefined, "row-actions"), button));
+}
+async function loadRanking(id) {
+  const request = ++rankingRequest;
+  const content = $("ranking-content");
+  $("ranking-title").textContent = "Кандидаты";
+  if (!id) {
+    const launch = element("button", "Перейти к запуску", "btn");
+    launch.type = "button";
+    launch.addEventListener("click", () => show("overview"));
+    content.replaceChildren(element("p", "Пока нет завершённого прогона по области с указанным периодом."), launch);
+    return;
+  }
+  content.replaceChildren(element("p", "Загружаем рейтинг…", "empty"));
+  try {
+    const report = await api("/api/runs/" + id);
+    if (request !== rankingRequest) return;
+    $("ranking-title").textContent = report.area || "Кандидаты";
+    content.replaceChildren(rankingSummary(report));
+  } catch (error) {
+    if (request === rankingRequest) content.replaceChildren(element("p", error.message, "notice"));
+  }
+}
+function refreshRanking() {
+  const select = $("ranking-period");
+  const periods = new Map();
+  for (const run of runs.filter(run => run.mode === "area" && run.start && run.end)) {
+    const key = JSON.stringify([run.query, run.start, run.end]);
+    if (!periods.has(key)) periods.set(key, run);
+  }
+  const options = [...periods.values()].sort((a, b) => b.end.localeCompare(a.end)
+    || (b.created || "").localeCompare(a.created || ""));
+  const selected = options.find(run => run.id === select.value) || options[0];
+  select.replaceChildren(...options.map(run => option(run.query + " · " + period(run.start, run.end), run.id)));
+  select.disabled = !selected;
+  if (selected) select.value = selected.id;
+  loadRanking(select.value);
+}
+$("ranking-period").addEventListener("change", event => loadRanking(event.target.value));
+
+// --- Обзор: запуск и ход сбора ----------------------------------------------
+
+function paintProgress(snapshot) {
+  const box = $("progress");
+  box.replaceChildren(element("b", snapshot.stage || "Готовим поиск…"));
+  if (snapshot.area) {
+    box.prepend(element("div", snapshot.position + " из " + snapshot.total + " · " + snapshot.area, "detail"));
+    const finished = snapshot.finished || [];
+    if (finished.length) box.append(element("p", "Обработано направлений: " + finished.length + " из " + snapshot.total, "detail"));
+  }
+  const list = element("ul", undefined, "plain");
+  for (const item of snapshot.sources || []) {
+    list.append(element("li", shortName(item.id) + " · " + stateLabel(item) + (item.records ? " · записей: " + item.records : "")));
+  }
+  if (list.children.length) box.append(list);
+}
+function selectedAreas() {
+  return Array.from($("area-options").querySelectorAll("input:checked"), input => input.value);
+}
+function syncAreaPicker() {
+  const count = selectedAreas().length;
+  $("area-count").textContent = count ? "Выбрано направлений: " + count : "Направления не выбраны";
+  $("live-submit").disabled = collecting || count === 0;
+  $("area-picker").disabled = collecting;
+  $("area-clear").disabled = count === 0;
+}
+function areaOption(area, checked = false) {
+  const input = element("input");
+  input.type = "checkbox"; input.value = area; input.checked = checked;
+  return add(element("label", undefined, "area-option"), input, element("span", area));
+}
+function addCustomArea() {
+  const input = $("custom-area"), area = input.value.trim().replace(/\s+/gu, " ");
+  const notice = $("area-error");
+  if (!/^[\p{L}\p{N}_ -]{2,100}$/u.test(area)) {
+    notice.textContent = "Введите название направления. Можно использовать буквы, цифры, пробел и дефис.";
+    notice.hidden = false;
+    input.focus();
+    return false;
+  }
+  const existing = Array.from($("area-options").querySelectorAll("input"))
+    .find(option => option.value.toLocaleLowerCase("ru") === area.toLocaleLowerCase("ru"));
+  if (existing) existing.checked = true;
+  else $("area-options").append(areaOption(area, true));
+  input.value = ""; notice.hidden = true;
+  syncAreaPicker();
+  return true;
+}
+$("area-options").addEventListener("change", syncAreaPicker);
+$("area-add").addEventListener("click", addCustomArea);
+$("custom-area").addEventListener("keydown", event => {
+  if (event.key === "Enter") { event.preventDefault(); addCustomArea(); }
+});
+for (const [id, checked] of [["area-all", true], ["area-clear", false]]) {
+  $(id).addEventListener("click", () => {
+    for (const input of $("area-options").querySelectorAll("input")) input.checked = checked;
+    syncAreaPicker();
+  });
+}
+function showBatch(batch) {
+  const section = $("run-batch"), statuses = new Map();
+  const finished = batch.results.filter(item => item.id).length;
+  const list = element("div", undefined, "run-batch-list");
+  for (const item of batch.results) {
+    const badge = item.error ? pill("Сбор не завершён", "bad") : pill("Готово", "good");
+    const status = element("div", item.error || (item.candidates + " кандидатов"), "detail");
+    const description = add(element("div"), element("b", item.area), status);
+    const actions = add(element("div", undefined, "actions"), badge);
+    if (item.id) {
+      const open = element("button", "Открыть отчёт", "btn");
+      open.type = "button";
+      open.setAttribute("aria-label", "Открыть отчёт — " + item.area);
+      open.addEventListener("click", () => openRun(item.id));
+      actions.append(open);
+      const analysis = element("p", "", "detail");
+      analysis.setAttribute("role", "status");
+      description.append(analysis);
+      statuses.set(item.id, analysis);
+    }
+    list.append(add(element("div", undefined, "event"), description, actions));
+  }
+  section.replaceChildren(element("h2", "Результаты по направлениям"),
+    element("p", period(batch.start, batch.end) + " · Готово " + finished + " из " + batch.results.length, "sub"), list);
+  section.hidden = false;
+  return statuses;
+}
+async function analyzeBatch(batch, statuses, question) {
+  for (const item of batch.results) {
+    if (!item.id) continue;
+    const status = statuses.get(item.id);
+    try {
+      status.textContent = "Подготовка анализа…";
+      const report = await api("/api/runs/" + item.id);
+      await followUpCollection(report, question, status);
+    } catch (error) { status.textContent = error.message; }
+  }
+}
+async function collect(payload, label, analysis = null) {
+  if (collecting) return;
+  collecting = true;
+  syncAreaPicker();
+  $("progress").hidden = false;
+  $("progress").replaceChildren(element("b", "Готовим поиск…"));
+  setStatus(label);
+  const timer = setInterval(() => api("/api/progress").then(paintProgress, () => {}), 2000);
+  try {
+    const report = await api("/api/collect", payload);
+    [runs, catalog] = await Promise.all([api("/api/runs"), api("/api/sources")]);
+    renderHistory(); renderSources(); renderDossiers();
+    if (Array.isArray(report.results)) {
+      const statuses = showBatch(report);
+      $("ranking-period").value = "";
+      $("run-results").hidden = true;
+      if (report.results.length === 1 && report.results[0].id) await openRun(report.results[0].id);
+      else $("run-batch").scrollIntoView({block: "start"});
+      setStatus("Завершено направлений: " + statuses.size + " из " + report.results.length + ".");
+      clearInterval(timer); $("progress").hidden = true;
+      if (analysis) await analyzeBatch(report, statuses, analysis.question);
+      return;
+    }
+    $("run-batch").hidden = true;
+    renderRun(report);
+    if (report.mode === "area") $("ranking-period").value = "";
+    $("run-results").scrollIntoView({block: "start"});
+    setStatus("Сбор завершён: " + finishedLine(report));
+    if (analysis) followUpCollection(report, analysis.question);
+  } catch (error) { setStatus("Сбор не завершён. " + error.message); }
+  finally { clearInterval(timer); $("progress").hidden = true; collecting = false; syncAreaPicker(); }
+}
+function finishedLine(report) {
+  const sources = report.sources || [];
+  const limited = sources.filter(item => !["ok", "skipped"].includes(item.state));
+  return "источников без замечаний " + sources.filter(item => item.state === "ok").length + " из " + sources.length
+    + (limited.length ? "; с ограничениями: " + limited.map(item => shortName(item.id)).join(", ") : "") + ".";
+}
+function formDates() {
+  const start = $("live-start").value, end = $("live-end").value;
+  if (start > end) throw new Error("Дата начала должна быть раньше даты окончания или совпадать с ней.");
+  return {start, end};
+}
+$("live-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  try {
+    const dates = formDates();
+    if ($("custom-area").value.trim() && !addCustomArea()) return;
+    const areas = selectedAreas();
+    if (!areas.length) throw new Error("Выберите хотя бы одно направление.");
+    const enabled = !$("auto-analysis").disabled && $("auto-analysis").checked;
+    await collect({areas, ...dates},
+                  "Сбор по выбранным направлениям. Ход работы виден ниже.",
+                  enabled ? {question: $("auto-question").value.trim()} : null);
+  } catch (error) { setStatus(error.message); }
+});
+async function openReport(name) {
+  try { await api("/api/open", {target: "report", name}); }
+  catch (error) { setStatus(error.message); }
+}
+async function openReportsFolder() {
+  try { await api("/api/open", {target: "reports"}); }
+  catch (error) { ($("settings").hidden ? $("live-status") : $("reports-status")).textContent = error.message; }
+}
+function folderButton() {
+  const button = element("button", "Папка отчётов", "btn");
+  button.type = "button";
+  button.addEventListener("click", openReportsFolder);
+  return button;
+}
+function excelButtons(report) {
+  const actions = element("div", undefined, "actions");
+  if (report.excel_url) {
+    const filename = report.excel_name || ("Радар_" + (report.area || report.name || report.id) + ".xlsx");
+    actions.append(reportDownload("Скачать сводку в Excel", report.excel_url, filename));
+  }
+  if (report.excel && report.excel_name) {
+    if (!report.excel_url) actions.append(downloadLink("Скачать сводку в Excel", "/cards/" + report.excel, report.excel_name));
+    const open = element("button", "Открыть сохранённый Excel", "btn");
+    open.type = "button";
+    open.addEventListener("click", () => openReport(report.excel_name));
+    actions.append(open);
+  }
+  return actions;
+}
+function cardActions(card) {
+  const actions = element("div", undefined, "actions");
+  if (card.excel_url) {
+    const filename = card.file_name || ("Карточка_" + (card.molecule.inn || card.molecule.title) + ".xlsx");
+    actions.append(reportDownload("Скачать карточку Excel", card.excel_url, filename));
+  }
+  if (card.file && card.file_name) {
+    if (!card.excel_url) actions.append(downloadLink("Скачать карточку Excel", "/cards/" + card.file, card.file_name));
+    const open = element("button", "Открыть сохранённый Excel", "btn");
+    open.type = "button";
+    open.addEventListener("click", () => openReport(card.file_name));
+    actions.append(open);
+  }
+  return actions;
+}
+function openCardButton(card, title, selection = "") {
+  const button = element("button", "Открыть карточку", "btn primary");
+  button.type = "button";
+  button.addEventListener("click", () => {
+    showCard(card, title);
+    if (selection) $("card-body").prepend(element("p", selection, "notice"));
+  });
+  return button;
+}
+function aiButton(rows) {
+  if (!settings || (!settings.model && settings.provider !== "codex")) return null;
+  const button = element("button", "Анализ нейросетью", "btn soft");
+  button.type = "button";
+  button.disabled = !rows.length;
+  button.addEventListener("click", () => runAnalysis(rows));
+  return button;
+}
+async function runAnalysis(rows) {
+  $("ai-dialog-model").textContent = [providerName(settings.provider), settings.model].filter(Boolean).join(" · ");
+  $("ai-out-status").textContent = "Модель анализирует видимые строки сводки…";
+  $("ai-result").hidden = true;
+  $("ai-dialog").showModal();
+  try {
+    const output = await api("/api/analyze", {rows: rows.slice(0, 30)});
+    $("ai-result").textContent = output.analysis;
+    $("ai-result").hidden = false;
+    $("ai-out-status").textContent = "Готово";
+  } catch (error) { $("ai-out-status").textContent = error.message; }
+}
+function automaticAnalysisPanel(state) {
+  const box = add(element("section", undefined, "card panel"),
+    element("h2", "Анализ сводки нейросетью"), element("p", state.message, "status"));
+  box.id = "run-analysis";
+  box.setAttribute("aria-live", "polite");
+  if (state.output) box.append(element("pre", state.output, "ai-output"));
+  return box;
+}
+function setAutomaticAnalysis(id, state) {
+  automaticAnalyses.set(id, state);
+  if (current?.id !== id) return;
+  const rendered = $("run-analysis");
+  if (rendered) rendered.replaceWith(automaticAnalysisPanel(state));
+  else $("run-results").firstElementChild.after(automaticAnalysisPanel(state));
+}
+async function analyzeCollectedReport(report, question) {
+  const rows = analysisRows((report.candidates || []).slice(0, 30));
+  if (!rows.length) {
+    setAutomaticAnalysis(report.id, {message: "В этом прогоне нет кандидатов для анализа."});
+    return;
+  }
+  setAutomaticAnalysis(report.id, {message: "Сбор завершён, модель анализирует " + rows.length + " строк сводки…"});
+  try {
+    const result = await api("/api/analyze", question ? {rows, question} : {rows});
+    setAutomaticAnalysis(report.id, {message: "Ответ модели", output: result.analysis});
+  } catch (error) {
+    setAutomaticAnalysis(report.id, {message: "Сводка и Excel сохранены. Анализ не выполнен. " + error.message});
+  }
+}
+async function followUpCollection(report, question, batchStatus = null) {
+  if (report.mode !== "area" || !(report.candidates || []).length) {
+    if (batchStatus) batchStatus.textContent = "Нет кандидатов для анализа.";
+    return;
+  }
+  const status = batchStatus || element("p", "", "status");
+  if (!batchStatus) {
+    const panel = add(element("section", undefined, "card panel"), element("h2", "Поиск публикаций PubMed"), status);
+    $("run-results").firstElementChild.after(panel);
+  }
+  let evidenceError = "";
+  try {
+    await searchEvidence(report.id, status);
+    report = await api("/api/runs/" + report.id);
+    if (current?.id === report.id) renderRun(report);
+  } catch (error) {
+    status.textContent = error.message;
+    evidenceError = error.message;
+  }
+  if (batchStatus || current?.id === report.id) {
+    if (batchStatus) status.textContent = "Модель анализирует сводку…";
+    await analyzeCollectedReport(report, question);
+    if (batchStatus) {
+      const state = automaticAnalyses.get(report.id);
+      status.textContent = [evidenceError, state?.output ? "Анализ доступен в отчёте." : state?.message].filter(Boolean).join(" ");
+    }
+  }
+}
+
+// --- Обзор: отчёт о прогоне --------------------------------------------------
+
+function renderRun(report) {
+  if (!current || current.id !== report.id) {
+    expanded.clear();
+    Object.assign(view, {tab: "candidates", query: "", source: "", country: "", status: ""});
+  }
+  current = report;
+  const box = $("run-results");
+  box.hidden = false;
+  box.replaceChildren(runHeader(report));
+  if (automaticAnalyses.has(report.id)) box.append(automaticAnalysisPanel(automaticAnalyses.get(report.id)));
+  box.append(report.legacy ? legacyBody(report) : report.mode === "molecule" ? moleculeBody(report) : areaBody(report));
+}
+async function openRun(id) {
+  try {
+    renderRun(await api("/api/runs/" + id));
+    show("overview");
+    $("run-results").scrollIntoView({block: "start"});
+  } catch (error) { setStatus(error.message); }
+}
+function coverageList(sources) {
+  const list = element("ul", undefined, "plain");
+  for (const item of sources || []) {
+    const line = element("li", shortName(item.id) + " · " + stateLabel(item) + " · записей: " + (item.records || 0));
+    const notes = [...(item.errors || []), ...(item.notes || [])];
+    if (notes.length) line.append(element("span", notes.join(" · "), "detail"));
+    list.append(line);
+  }
+  return list;
+}
+function coverageBlock(sources) {
+  const node = element("details");
+  node.append(element("summary", "Охват источников (" + (sources || []).length + ")"), coverageList(sources));
+  return node;
+}
+function runHeader(report) {
+  const head = element("section", undefined, "card panel");
+  const kind = report.mode === "molecule" ? "Карточка молекулы" : "Поиск по области";
+  const title = add(element("div"), element("h2", report.mode === "molecule" ? report.title : report.area || "Прогон радара"),
+    element("p", kind + (report.start ? " · период " + period(report.start, report.end) : "") + " · запуск " + labelTime(report.created), "sub"));
+  head.append(add(element("div", undefined, "head"), title, add(element("div", undefined, "actions"), excelButtons(report), folderButton())));
+  const limited = (report.sources || []).filter(item => !["ok", "skipped"].includes(item.state));
+  if (limited.length) head.append(element("p", "Ограничения прогона: " + limited.map(item => shortName(item.id) + " — " + stateLabel(item)).join("; ") + ".", "notice"));
+  if (report.legacy) head.append(element("p", "Прогон сохранён предыдущей версией программы: без проверки регистрации по кандидатам.", "notice"));
+  head.append(coverageBlock(report.sources));
+  return head;
+}
+function studyLine(study) {
+  return add(element("div", undefined, "event"), link(study.id + " · " + study.title, study.url),
+    element("span", [shortName(study.source), labelDate(study.date), study.phase].filter(Boolean).join(" · "), "detail"));
+}
+function recordLine(record) {
+  return add(element("div", undefined, "event"), link(record.title, record.url),
+    element("span", [shortName(record.source), labelDate(record.date)].filter(Boolean).join(" · "), "detail"));
+}
+function patentLine(patent, active) {
+  const line = add(element("div", undefined, "event"), link(patent.number, patent.url),
+    element("span", patent.title || patent.title_en || "", "detail"),
+    element("span", [patent.status_ru || patent.status, patent.validity_end ? "действует до " + labelDate(patent.validity_end) : "",
+      patent.territory ? "территория " + patent.territory : ""].filter(Boolean).join(" · "), "detail"));
+  if (active) line.prepend(pill("действующий", "warn"));
+  return line;
+}
+function candidateSources(candidate) {
+  return [...new Set([...(candidate.studies || []), ...(candidate.approvals || [])].map(item => item.source))];
+}
+function candidateDetail(candidate, includeCard = true) {
+  const body = element("div");
+  if (includeCard && candidate.card) {
+    const card = candidate.card;
+    const section = add(element("section", undefined, "section"), element("h3", "Карточка молекулы"),
+      add(element("p"), pill(card.verdict.text, verdictTone(card.verdict.text)),
+        element("span", " сумма " + signed(card.verdict.total) + " по 12 условиям · данные досье на " + labelDate(card.dossier_as_of), "sub")));
+    section.append(add(element("div", undefined, "actions"), openCardButton(card, candidate.name), cardActions(card)));
+    body.append(section);
+  }
+  if (includeCard && !candidate.card && candidate.preliminary) {
+    const button = element("button", "Открыть предварительную карточку", "btn primary");
+    button.type = "button";
+    button.addEventListener("click", () => openRegistryDossier(candidate, current));
+    body.append(add(element("div", undefined, "actions"), button));
+  }
+  const market = candidate.market || {};
+  const registration = add(element("section", undefined, "section"), element("h3", "Регистрация в РФ (ГРЛС)"),
+    element("p", (market.label || "Регистрация не проверялась") + ((market.searched || []).length ? " · искали: " + market.searched.join(", ") : ""), "sub"));
+  for (const record of market.records || []) registration.append(recordLine(record));
+  body.append(registration);
+  const patents = candidate.active_patents || [];
+  const patentSection = add(element("section", undefined, "section"), element("h3", "Патенты"),
+    element("p", patents.length
+      ? "Действующих с названием молекулы: " + patents.length + ". Тип патента (субстанция, формуляция, применение) знает только досье; без досье это повод для проверки, а не отказ."
+      : candidate.checked_patents ? "В проверенной выдаче нет совпадений по действующим патентам."
+      : "Патентный поиск по этому кандидату не запускался.", "sub"));
+  for (const patent of patents) patentSection.append(patentLine(patent, false));
+  for (const patent of candidate.patents || []) {
+    if (!patents.some(active => active.number === patent.number)) patentSection.append(patentLine(patent, false));
+  }
+  patentSection.append(coverageBlock(candidate.patent_sources));
+  body.append(patentSection);
+  const studies = add(element("section", undefined, "section"), element("h3", "Исследования (" + (candidate.studies || []).length + ")"));
+  for (const study of candidate.studies || []) studies.append(studyLine(study));
+  if (!(candidate.studies || []).length) studies.append(element("p", "В срезе нет связанных исследований за выбранный период.", "sub"));
+  body.append(studies);
+  if ((candidate.approvals || []).length) {
+    const approvals = add(element("section", undefined, "section"), element("h3", "Одобрения (" + candidate.approvals.length + ")"));
+    for (const record of candidate.approvals) approvals.append(recordLine(record));
+    body.append(approvals);
+  }
+  return body;
+}
+function visibleCandidates() {
+  const query = view.query.trim().toLocaleLowerCase("ru");
+  return (current.candidates || []).filter(candidate => {
+    const sources = candidateSources(candidate);
+    const haystack = [candidate.name, ...(candidate.russian_names || [])].join(" ").toLocaleLowerCase("ru");
+    return (!query || haystack.includes(query)) && (!view.source || sources.includes(view.source))
+      && (!view.country || sources.some(id => id.startsWith(view.country + "_")))
+      && (!view.status || candidate.screening === view.status);
+  });
+}
+function candidatesTable(rows) {
+  const node = element("table");
+  node.append(headRow(["Молекула", "Статус", "Исследований", "Реестры", "Карточка"]));
+  const body = element("tbody");
+  for (const candidate of rows) {
+    const open = expanded.has(candidate.key);
+    const line = element("tr", undefined, "row-main");
+    line.setAttribute("aria-expanded", String(open));
+    const names = [element("b", candidate.name)];
+    if ((candidate.russian_names || []).length) names.push(element("span", "русское МНН: " + candidate.russian_names.join(", "), "detail"));
+    const card = element("td");
+    if (candidate.card) card.append(pill(candidate.card.verdict.text, verdictTone(candidate.card.verdict.text)));
+    else card.append(element("span", "досье по реестрам", "detail"));
+    line.append(cell("", ...names), cell("", pill(candidate.screening_label || candidate.screening, TONE[candidate.screening])),
+      cell("num", String((candidate.studies || []).length)), cell("", candidateSources(candidate).map(shortName).join(", ") || "—"), card);
+    line.addEventListener("click", () => {
+      if (expanded.has(candidate.key)) expanded.delete(candidate.key); else expanded.add(candidate.key);
+      renderRun(current);
+    });
+    body.append(line);
+    if (open) {
+      const detail = element("tr", undefined, "row-detail"), wide = cell("", candidateDetail(candidate));
+      wide.colSpan = 5;
+      detail.append(wide);
+      body.append(detail);
+    }
+  }
+  node.append(body);
+  return add(element("div", undefined, "tablewrap"), node);
+}
+function analysisRows(rows) {
+  return rows.map(candidate => ({молекула: candidate.name, статус: candidate.screening_label,
+    исследований: (candidate.studies || []).length, реестры: candidateSources(candidate).map(shortName).join(", "),
+    регистрация_в_РФ: (candidate.market || {}).label, действующих_патентов: (candidate.active_patents || []).length,
+    публикации: (candidate.preliminary?.evidence?.publications || []).map(paper => "PMID " + paper.pmid + " " + paper.title).join(" | "),
+    карточка: candidate.card ? candidate.card.verdict.text : "предварительная"}));
+}
+function filterBar(refresh) {
+  const bar = element("div", undefined, "filters");
+  const search = element("input");
+  search.type = "search"; search.placeholder = "Молекула"; search.value = view.query;
+  search.setAttribute("aria-label", "Поиск молекулы");
+  search.addEventListener("input", () => { view.query = search.value; refresh(); });
+  const ids = new Set();
+  for (const candidate of current.candidates || []) for (const id of candidateSources(candidate)) ids.add(id);
+  const source = element("select");
+  source.setAttribute("aria-label", "Источник");
+  source.append(option("Все источники", ""));
+  for (const id of [...ids].sort((a, b) => shortName(a).localeCompare(shortName(b), "ru"))) source.append(option(shortName(id), id));
+  source.value = view.source;
+  source.addEventListener("change", () => { view.source = source.value; refresh(); });
+  const country = element("select");
+  country.setAttribute("aria-label", "Страна");
+  country.append(option("Все страны", ""));
+  for (const [code, name] of Object.entries(COUNTRY)) country.append(option(name, code));
+  country.value = view.country;
+  country.addEventListener("change", () => { view.country = country.value; refresh(); });
+  const status = element("select");
+  status.setAttribute("aria-label", "Статус");
+  status.append(option("Любой статус", ""));
+  const seen = new Set();
+  for (const candidate of current.candidates || []) {
+    if (!candidate.screening || seen.has(candidate.screening)) continue;
+    seen.add(candidate.screening);
+    status.append(option(candidate.screening_label || candidate.screening, candidate.screening));
+  }
+  status.value = view.status;
+  status.addEventListener("change", () => { view.status = status.value; refresh(); });
+  bar.append(search, source, country, status);
+  return bar;
+}
+function areaBody(report) {
+  const box = element("section", undefined, "card panel");
+  const shortlist = report.shortlist || [];
+  const candidates = report.candidates || [];
+  const count = candidates.length;
+  const limits = report.limits || {};
+  box.append(add(element("div"), element("h2", "Кандидаты"),
+    element("p", count + " молекул в записях периода · " + (shortlist.length
+      ? "нет регистрации в РФ и действующих патентов: " + shortlist.join(", ")
+      : "молекул без регистрации и действующих патентов не найдено")
+      + (report.trials_skipped ? " · отсеяно исследований без препарата: " + report.trials_skipped : "")
+      + (limits.registration && count > limits.registration
+        ? " · регистрация проверена у первых " + limits.registration + " по числу исследований" : ""), "sub")));
+  if (candidates.some(candidate => candidate.screening === "unconfirmed")) box.append(element("p",
+    "«Регистрация не подтверждена»: в ГРЛС искали по имеющемуся названию (коду или латинскому МНН) и ничего не нашли, " +
+    "но препарат мог быть зарегистрирован под русским МНН или торговым именем. Такой кандидат требует ручной проверки.",
+    "notice"));
+  const content = element("div");
+  const refresh = () => content.replaceChildren(tabContent());
+  box.append(add(element("div", undefined, "toolbar"), tabs(), view.tab === "candidates" ? filterBar(refresh) : null), content);
+  refresh();
+  return box;
+}
+function tabs() {
+  const node = element("div", undefined, "tabs");
+  node.setAttribute("aria-label", "Разделы результатов");
+  for (const [key, label] of [["candidates", "Кандидаты"], ["studies", "Исследования"], ["other", "Регистрации и закупки"]]) {
+    const button = element("button", label);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(view.tab === key));
+    button.addEventListener("click", () => { view.tab = key; renderRun(current); });
+    node.append(button);
+  }
+  return node;
+}
+function tabContent() {
+  if (view.tab === "candidates") {
+    const rows = visibleCandidates();
+    return add(element("div"), rows.length ? candidatesTable(rows) : element("p", "По выбранным фильтрам кандидатов нет.", "empty"), aiButton(analysisRows(rows)));
+  }
+  const records = view.tab === "studies" ? current.studies || [] : current.other_records || [];
+  const title = view.tab === "studies" ? "За период исследований не найдено." : "За период регистраций и закупок не найдено.";
+  if (!records.length) return element("p", title, "empty");
+  return view.tab === "studies"
+    ? table(["Источник", "Номер", "Название", "Дата", "Фаза", "Кандидаты"], records.map(study => [shortName(study.source),
+      link(study.id, study.url), link(study.title, study.url), labelDate(study.date), study.phase || "—", (study.candidates || []).join(", ") || "—"]))
+    : table(["Источник", "Название", "Дата", "Тип"], records.map(record => [shortName(record.source), link(record.title, record.url),
+      labelDate(record.date), record.kind === "approval" ? "регистрация или одобрение" : "закупка"]));
+}
+function moleculeBody(report) {
+  const box = element("section", undefined, "card panel");
+  const card = report.card;
+  const patents = report.patent_hits || [];
+  const active = new Set((report.active_patent_hits || []).map(item => item.number));
+  const section = add(element("section", undefined, "section"), element("h3", "Карточка препарата"),
+    add(element("p"), pill(card.verdict.text, verdictTone(card.verdict.text)),
+      element("span", " сумма " + signed(card.verdict.total) + " по 12 условиям · данные досье на " + labelDate(card.dossier_as_of), "sub")),
+    element("p", "Карточка считается по досье: публикации PubMed, реестры и допущения. Значения с пометкой «допущение» — не факты.", "sub"));
+  section.append(add(element("div", undefined, "actions"), openCardButton(card, report.title), cardActions(card)));
+  const studies = add(element("section", undefined, "section"), element("h3", "Исследования молекулы за период (" + (report.studies || []).length + ")"));
+  for (const study of report.studies || []) studies.append(studyLine(study));
+  const patentSection = add(element("section", undefined, "section"), element("h3", "Патентные записи (" + patents.length + ")"),
+    element("p", "ЕАПВ ищет по названию молекулы; по российским номерам ФИПС даёт официальный статус. Что патент блокирует, в карточке решает его тип: субстанция, формуляция или применение.", "sub"));
+  for (const patent of patents) patentSection.append(patentLine(patent, active.has(patent.number)));
+  patentSection.append(coverageBlock(report.patent_sources));
+  box.append(section, studies, patentSection);
+  return box;
+}
+function legacyBody(report) {
+  const box = element("section", undefined, "card panel");
+  box.append(element("h2", "Записи прогона"));
+  if (report.mode === "molecule") {
+    const studies = add(element("section", undefined, "section"), element("h3", "Исследования (" + (report.studies || []).length + ")"));
+    for (const study of report.studies || []) studies.append(studyLine(study));
+    const patents = add(element("section", undefined, "section"), element("h3", "Патентные записи (" + (report.patent_hits || []).length + ")"));
+    for (const patent of report.patent_hits || []) patents.append(patentLine(patent, false));
+    const actions = element("div", undefined, "actions");
+    if (report.card_file) actions.append(downloadLink("Карточка Excel", "/cards/" + report.card_file, "Карточка_" + (report.name || report.molecule) + ".xlsx"));
+    return add(box, studies, patents, actions);
+  }
+  box.append(table(["Молекула", "Исследований", "Патентных записей"], (report.candidates || []).map(candidate => [
+    candidate.name, String((candidate.studies || []).length), String((candidate.patents || []).length)])));
+  const studies = add(element("section", undefined, "section"), element("h3", "Исследования (" + (report.studies || []).length + ")"));
+  for (const study of report.studies || []) studies.append(studyLine(study));
+  return add(box, studies);
+}
+
+// --- Карточка препарата: те же данные, что в Excel ---------------------------
+
+function sheetRow(cells, className) {
+  const row = element("div", undefined, "row" + (className ? " " + className : ""));
+  const columns = ["Показатель", "Значение", "Источники и основания"];
+  for (const [index, value] of cells.entries()) {
+    const node = element("div");
+    if (!className) node.dataset.column = columns[index];
+    if (value instanceof Node) {
+      node.append(value);
+    } else if (value === null || value === undefined || value === "" || value === "Не указано") {
+      node.textContent = index === 2 ? "Источник не указан" : "Нет данных";
+      node.className = "missing";
+    } else {
+      node.textContent = String(value);
+    }
+    row.append(node);
+  }
+  return row;
+}
+function hrText(os) {
+  return [os.hr, os.ci_lower, os.ci_upper].every(value => typeof value === "number")
+    ? fmt(os.hr, 2) + " (" + fmt(os.ci_lower, 2) + "–" + fmt(os.ci_upper, 2) + ")" : "Не указано";
+}
+function priorityLabel(priority) {
+  return Number.isFinite(priority?.total) ? priority.total + " из " + priority.max : "—";
+}
+
+function priorityDetails(priority) {
+  const section = add(element("section", undefined, "section"), element("h3", "Приоритет проверки · " + priorityLabel(priority)));
+  if (priority.reason) section.append(element("p", priority.reason, "sub"));
+  if (priority.parts.length) {
+    section.append(table(["Показатель", "Баллы", "Основание", "Записи"], priority.parts.map(part =>
+      [part.label, part.points + " / " + part.max, part.detail,
+        cell("", ...part.references.map(ref => add(element("div"), link(ref.id, ref.url))))])));
+  }
+  return section;
+}
+
+function showCard(card, title, sourceDetails = null) {
+  $("card-title").textContent = card.molecule.title || card.molecule.inn || title;
+  $("card-caption").textContent = card.preliminary ? "Предварительная карточка препарата" : "Карточка препарата по методике";
+  const body = $("card-body");
+  body.replaceChildren();
+  if (card.priority) body.append(priorityDetails(card.priority));
+  const patientTable = rows => table(["Показатель", "Значение", "Основание"], rows.map(item =>
+    [item.label, item.value, item.url ? cell("", link(item.source, item.url)) : item.source || "—"]));
+  if (card.patient_funnel?.length) {
+    body.append(element("h3", "Воронка пациентов в РФ"), patientTable(card.patient_funnel));
+  }
+  if (card.patient_scenario?.length) {
+    body.append(add(element("details"), element("summary", "Исторический сценарий для отдельного показания"),
+      patientTable(card.patient_scenario)));
+  }
+  const reference = card.reference || {};
+  const sheet = element("div", undefined, "card-sheet");
+  sheet.append(sheetRow(["Показатель", "Значение", "Источники и основания"], "column-head"));
+  sheet.append(sheetRow(["Нозология", card.molecule.nosology, "Досье молекулы"]));
+  sheet.append(sheetRow(["Старт продаж в РФ", card.launch, card.launch_source]));
+  if (card.registration) sheet.append(sheetRow(["Регистрация в РФ", card.registration.text, card.registration.source]));
+  sheet.append(sheetRow(["Патентная оценка", card.patent.text, card.patent.source]));
+  let block = -1;
+  for (const item of card.rows) {
+    if (item.block !== block) {
+      block = item.block;
+      sheet.append(sheetRow([(card.block_titles || [])[block - 1] || "Блок " + block], "block"));
+    }
+    const basis = item.url ? link(item.source, item.url) : item.needed || item.source;
+    sheet.append(sheetRow([item.number + ") " + item.label, item.value, basis]));
+  }
+  const scoreMessage = card.preliminary
+    ? (card.verdict.evaluated ? " Предварительная сумма " + signed(card.verdict.total) + "." : " Балл пока не рассчитан.")
+      + " Оценено " + card.verdict.evaluated
+      + " из 12 критериев. Прочерк означает, что критерий ещё не оценён."
+    : " Сумма " + signed(card.verdict.total) + " по 12 условиям. Значений по источникам " + card.counts.sourced
+      + ", с пометкой «допущение» " + card.counts.assumptions + ", не указано " + card.counts.not_stated + ".";
+  body.append(sheet, add(element("p", undefined, "status"), pill(card.verdict.text, verdictTone(card.verdict.text)),
+    element("span", scoreMessage)));
+  if (card.evidence) {
+    const {state, publications, query} = card.evidence;
+    const notes = {empty: "По запросу публикации по этой области не найдены.",
+      skipped: "Поиск не выполнялся для общего названия вмешательства или за пределами лимита.",
+      failed: "PubMed не ответил на запрос.",
+      unavailable: "Сведения о найденных записях PubMed не удалось получить."};
+    const literature = add(element("section", undefined, "section"), element("h3", "Публикации PubMed"));
+    if (query) literature.append(element("p", "Запрос: " + query, "detail"));
+    for (const paper of publications || []) {
+      const citation = add(element("div", undefined, "event"), link(paper.title, paper.url),
+        element("span", ["PMID " + paper.pmid, paper.year, ...(paper.types || [])].filter(Boolean).join(" · "), "detail"));
+      for (const finding of paper.findings || (paper.finding ? [paper.finding] : [])) {
+        const label = {mechanism: "Механизм действия", clinical: "Общая выживаемость",
+          response: "Результат исследования", duration: "Длительность лечения"}[finding.topic];
+        citation.append(element("p", label + " — «" + finding.quote + "»", "sub"));
+      }
+      literature.append(citation);
+    }
+    if (notes[state]) literature.append(element("p", notes[state], "sub"));
+    body.append(literature);
+  }
+  const blocks = Object.keys(reference.blocks || {A: 1, B: 1, V: 1, G: 1, D: 1});
+  if (card.studies.length) {
+    body.append(element("h3", "Исследования молекулы и их рейтинг"), element("p", STUDY_STATUS + ".", "sub"));
+    body.append(table(["Исследование", "Популяция", "n", "ОС: HR (95 % ДИ)", ...blocks.map(code => reference.blocks[code] || code), "Итог", "Статус"],
+    card.studies.map(item => {
+      const study = item.study || {};
+      return [item.id, study.population || "Не указано", fmt((study.design || {}).n, 0), hrText(study.os || {}),
+        ...blocks.map(code => fmt(item.blocks[code], 1)), fmt(item.total, 1), item.status];
+    })));
+  const matrix = element("details");
+  matrix.append(element("summary", "Оценки условий (+1 / 0 / −1)"),
+    table(["Условие", ...card.studies.map(item => item.id)], Object.entries(reference.conditions || {}).map(([code, name]) =>
+      [code + ". " + name, ...card.studies.map(item => score(item.scores[code]))])));
+    body.append(matrix);
+  }
+  body.append(element("h3", "Оценка по досье"));
+  body.append(table(["Условие", "Плюс", "Минус", "Оценка", "Основание"], [
+    ...card.molecule_scores.map(item => { const rule = (reference.molecule_rules || {})[item.code] || []; return [item.title, rule[1] || "—", rule[2] || "—", score(item.score), item.basis || "Нет данных"]; }),
+    ["Сумма", "—", "—", Number.isFinite(card.verdict.total) ? signed(card.verdict.total) : "—", card.verdict.text]]));
+  if (card.note) body.append(element("p", "Заметка досье: " + card.note, "sub"));
+  if (sourceDetails) body.append(add(element("details"), element("summary", "Записи реестров и исследования"), sourceDetails));
+  body.append(add(element("div", undefined, "actions status"), cardActions(card)));
+  $("card-dialog").showModal();
+}
+
+// --- Источники ---------------------------------------------------------------
+
+function tile(label, value) { return add(element("div", undefined, "card tile"), element("span", label), element("strong", String(value))); }
+function renderSources() {
+  $("source-tiles").replaceChildren(tile("Источников в реестре", catalog.total), tile("Читаются скриптом", catalog.readable),
+    tile("Требуют отдельного доступа или адаптера", catalog.blocked));
+  $("source-legend").replaceChildren(...Object.keys(ACCESS).map(key => pill(ACCESS[key][0], ACCESS[key][1])));
+  const list = $("sources-list");
+  list.replaceChildren();
+  let country = "";
+  for (const item of catalog.items) {
+    if (item.country !== country) { country = item.country; list.append(element("h3", country)); }
+    const row = element("div", undefined, "source");
+    const help = SOURCE_PAGES[item.id];
+    const missingAdapter = help?.noAdapter && item.access === "blocked";
+    const access = ACCESS[missingAdapter ? "no_adapter" : item.access];
+    const line = add(element("div", undefined, "rowline"), element("b", item.title), pill(item.kind), pill(...access));
+    if (item.last) {
+      const state = missingAdapter && item.last.state === "blocked" ? "автосбор не запускался" : stateLabel(item.last);
+      line.append(pill("Последний прогон " + labelTime(item.last.created) + " · " + state
+        + (item.last.records ? ", записей " + item.last.records : ""), missingAdapter ? "neutral" : stateTone(item.last.state)));
+    }
+    row.append(line);
+    if (help && item.access === "blocked") {
+      row.append(add(element("p", undefined, "status"), link("Открыть источник", help.url),
+        help.alternative ? " · " : null, help.alternative ? link("Где искать данные Росстата", help.alternative) : null,
+        element("span", help.next, "detail")));
+    }
+    if (item.notes) row.append(add(element("details"), element("summary", "Что отдаёт и ограничения"), element("p", item.notes, "sub")));
+    list.append(row);
+  }
+}
+
+// --- История сборов ----------------------------------------------------------
+
+function historyRows() {
+  const query = history.query;
+  return runs.filter(run => {
+    const day = (run.created || "").slice(0, 10);
+    return (!query || (run.query || "").toLocaleLowerCase("ru").includes(query))
+      && (!history.source || Object.hasOwn(run.source_states || {}, history.source))
+      && (!history.result || run.result === history.result)
+      && (!history.from || (day && day >= history.from)) && (!history.to || (day && day <= history.to));
+  });
+}
+function renderHistory() {
+  const select = $("history-source"), previous = history.source;
+  const ids = new Set();
+  for (const run of runs) for (const id of Object.keys(run.source_states || {})) ids.add(id);
+  select.replaceChildren(option("Все источники", ""));
+  for (const id of [...ids].sort((a, b) => shortName(a).localeCompare(shortName(b), "ru"))) select.append(option(shortName(id), id));
+  select.value = ids.has(previous) ? previous : "";
+  history.source = select.value;
+  filterHistory();
+}
+function filterHistory() {
+  const rows = historyRows();
+  const list = $("history-list");
+  list.replaceChildren();
+  if (!rows.length) { list.append(element("p", runs.length ? "По выбранным фильтрам прогонов нет." : "Прогонов пока нет: запустите радар — результат появится здесь.", "empty")); return; }
+  list.append(table(["Запрос и дата запуска", "Период", "Источники", "Записи", "Результат", ""], rows.map(run => {
+    const total = Object.keys(run.source_states || {}).length;
+    const head = add(cell("", element("b", run.query || "—")),
+      element("span", (run.mode === "molecule" ? "карточка молекулы" : "поиск по области") + " · " + labelTime(run.created)
+        + (run.legacy ? " · сохранён прежней версией программы" : ""), "detail"));
+    const actions = element("div", undefined, "row-actions");
+    const open = element("button", "Открыть", "btn");
+    open.type = "button";
+    open.addEventListener("click", () => openRun(run.id));
+    actions.append(open);
+    const excelFile = run.excel_file || (run.excel && run.id + ".xlsx");
+    if (!run.legacy && (run.mode === "area" || (run.mode === "molecule" && run.result === "cards"))) {
+      actions.append(reportDownload("Excel", "/api/runs/" + run.id + "/excel",
+        run.excel_name || ((run.mode === "area" ? "Радар_" : "Карточка_") + run.query + ".xlsx")));
+    } else if (excelFile && run.excel_name) {
+      actions.append(downloadLink("Excel", "/cards/" + excelFile, run.excel_name));
+    }
+    return [head, run.start ? period(run.start, run.end) : "—", total ? run.sources_ok + " без замечаний из " + total : "—",
+      run.mode === "molecule" ? run.studies + " иссл. · карточка" : run.studies + " иссл. · " + run.candidates + " канд.",
+      cell("verdict-cell", pill(RESULT[run.result][0], RESULT[run.result][1])), cell("", actions)];
+  }), "compact"));
+}
+$("history-query").addEventListener("input", event => { history.query = event.target.value.trim().toLocaleLowerCase("ru"); filterHistory(); });
+$("history-source").addEventListener("change", event => { history.source = event.target.value; filterHistory(); });
+$("history-result").addEventListener("change", event => { history.result = event.target.value; filterHistory(); });
+$("history-from").addEventListener("change", event => { history.from = event.target.value; filterHistory(); });
+$("history-to").addEventListener("change", event => { history.to = event.target.value; filterHistory(); });
+$("import-button").addEventListener("click", () => { $("import-error").hidden = true; $("import-file").click(); });
+$("import-file").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 12000000) throw new Error("Для импорта выберите отчёт до 12 МБ.");
+    await api("/api/runs/import", JSON.parse((await file.text()).replace(/^\uFEFF/, "")));
+    runs = await api("/api/runs");
+    renderHistory(); renderDossiers();
+    if (!$("ranking").hidden) refreshRanking();
+    $("import-error").hidden = true;
+  } catch (error) {
+    $("import-error").textContent = "Не удалось открыть отчёт. " + error.message;
+    $("import-error").hidden = false;
+  } finally { event.target.value = ""; }
+});
+
+// --- Карточки молекул с досье --------------------------------------------------
+
+function renderDossiers() {
+  $("dossier-sub").textContent = dossiers.length
+    ? "Карточки с оценкой по методике. Досье остальных кандидатов из выбранного периода доступны в «Рейтинге недели»."
+    : "";
+  const shelf = $("dossier-list");
+  shelf.replaceChildren();
+  for (const item of dossiers) {
+    const done = runs.find(run => run.mode === "molecule" && run.query === item.inn);
+    const button = element("button", done ? "Открыть прогон " + labelTime(done.created) : "Собрать карточку", "btn primary");
+    button.type = "button";
+    button.addEventListener("click", async () => {
+      if (done) return openRun(done.id);
+      try { await collect({molecule: item.id, ...formDates()}, "Собираем исследования и патенты по молекуле «" + item.inn + "». Это может занять пару минут."); }
+      catch (error) { setStatus(error.message); }
+    });
+    shelf.append(add(element("article"), element("b", item.title || item.inn),
+      element("p", (item.nosology || "") + " · досье на " + labelDate(item.as_of)), add(element("div", undefined, "actions"), button)));
+  }
+}
+
+// --- Настройки ---------------------------------------------------------------
+
+function aiHint() {
+  const provider = $("ai-provider").value;
+  $("ai-key-label").hidden = provider !== "openai";
+  $("ai-key-state").hidden = provider !== "openai";
+  $("openai-sample").hidden = provider !== "openai";
+  if (provider !== "openai") $("openai-sample-answer").hidden = true;
+  $("ai-hint").textContent = provider === "codex" ? "Используется вход в установленный Codex. Отдельный API-ключ не нужен."
+    : provider === "openai" ? "Укажите API-ключ проекта и доступную ему модель. Пробный анализ отправляет синтетическую строку и показывает ответ модели."
+    : "Выбранные строки сводки передаются модели Ollama на этом компьютере.";
+}
+function providerName(provider) { return {codex: "Codex", ollama: "Ollama", openai: "OpenAI"}[provider] || "Модель"; }
+function refreshAutoAnalysis() {
+  const checkbox = $("auto-analysis");
+  const hint = $("auto-analysis-hint");
+  checkbox.disabled = !settings || (settings.provider !== "codex" && !settings.model)
+    || (settings.provider === "openai" && !settings.has_key);
+  $("auto-question-label").hidden = checkbox.disabled || !checkbox.checked;
+  if (checkbox.disabled) {
+    const button = element("button", "Настроить модель", "btn");
+    button.type = "button";
+    button.addEventListener("click", () => show("settings"));
+    hint.replaceChildren(button);
+  } else {
+    hint.textContent = checkbox.checked ? providerName(settings.provider) + " получит до 30 строк из каждого отчёта и ваш вопрос." : "";
+  }
+}
+$("auto-analysis").addEventListener("change", refreshAutoAnalysis);
+function fillSettings() {
+  if (!settings) return;
+  $("ai-provider").value = settings.provider;
+  $("ai-model").value = settings.model;
+  $("ai-key").value = "";
+  $("ai-key-state").textContent = settings.has_key ? "Ключ настроен. Новое значение заменит его, пустое поле оставит текущий ключ." : "Ключ OpenAI API не задан.";
+  $("reports-dir").value = settings.reports_dir;
+  $("codex-project").value = settings.codex_project || "";
+  aiHint();
+  refreshAutoAnalysis();
+}
+$("ai-provider").addEventListener("change", aiHint);
+$("ai-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const sample = event.submitter?.value === "openai-sample";
+  const preview = $("openai-sample-answer");
+  preview.hidden = true;
+  const buttons = [...$("ai-form").querySelectorAll("button[type=submit]")];
+  for (const button of buttons) button.disabled = true;
+  try {
+    settings = await api("/api/settings", {provider: $("ai-provider").value, model: $("ai-model").value, openai_key: $("ai-key").value});
+    fillSettings();
+    $("ai-status").textContent = "Сохранено.";
+    if (current) renderRun(current);
+    if (sample) {
+      $("ai-status").textContent = "Отправляем пробный анализ в OpenAI API…";
+      const {analysis} = await api("/api/analyze", {
+        rows: [{молекула: "Тестовый кандидат", исследований: 0, регистрация_в_РФ: "Нет данных"}],
+        question: "Каких данных не хватает для оценки кандидата?"
+      });
+      preview.textContent = analysis;
+      preview.hidden = false;
+      $("ai-status").textContent = "Получен ответ OpenAI API на пробный анализ.";
+    }
+  } catch (error) { $("ai-status").textContent = error.message; }
+  finally { for (const button of buttons) button.disabled = false; }
+});
+$("reports-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  try {
+    settings = await api("/api/settings", {reports_dir: $("reports-dir").value});
+    fillSettings();
+    $("reports-status").textContent = "Сохранено. Отчёты складываются в " + settings.reports_dir + ".";
+  } catch (error) { $("reports-status").textContent = error.message; }
+});
+$("reports-open").addEventListener("click", openReportsFolder);
+
+// --- Чат по доработке --------------------------------------------------------
+
+const codexHistory = [];
+function codexMessage(text, user = false) {
+  const node = element("div", text, "message" + (user ? " user" : ""));
+  $("codex-messages").append(node);
+  return node;
+}
+function showCodexChange(id, result) {
+  const message = codexMessage(result.answer);
+  if (!result.files?.length) return;
+  const patch = add(element("details"), element("summary", "Посмотреть изменения · " + result.files.join(", ")),
+    element("pre", result.diff, "ai-output"), element("p", result.workspace, "detail path"));
+  const apply = element("button", "Применить к проекту", "btn");
+  apply.type = "button";
+  apply.addEventListener("click", async () => {
+    apply.disabled = true;
+    try {
+      await api("/api/codex/jobs/" + id + "/apply", {});
+      apply.textContent = "Применено к проекту";
+    } catch (error) {
+      apply.disabled = false;
+      $("codex-status").textContent = error.message;
+    }
+  });
+  message.append(patch, apply);
+}
+$("codex-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const field = $("codex-prompt");
+  const status = $("codex-status");
+  const prompt = field.value.trim();
+  if (!prompt) return;
+  $("codex-send").disabled = true;
+  status.textContent = "Codex читает контекст и готовит ответ…";
+  try {
+    settings = await api("/api/settings", {codex_project: $("codex-project").value.trim()});
+    const history = codexHistory.join("\n").slice(-3900);
+    const job = await api("/api/codex/jobs", {prompt, history});
+    codexMessage(prompt, true);
+    field.value = "";
+    let result;
+    do {
+      await new Promise(resolve => setTimeout(resolve, 1200));
+      result = await api("/api/codex/jobs/" + job.id);
+    } while (result.status === "working");
+    if (result.status === "failed") throw new Error(result.error);
+    codexHistory.push("Пользователь: " + prompt, "Codex: " + result.answer);
+    showCodexChange(job.id, result);
+    status.textContent = result.files?.length ? "Правки готовы к просмотру." : "Codex ответил.";
+  } catch (error) { status.textContent = error.message; }
+  finally { $("codex-send").disabled = false; }
+});
+
+// --- Запуск страницы -----------------------------------------------------------
+
+async function start() {
+  if (!appConnected) { $("shell").hidden = true; $("disconnected").hidden = false; return; }
+  $("shell").hidden = false;
+  const moscow = value => new Intl.DateTimeFormat("sv-SE", {timeZone: "Europe/Moscow", year: "numeric", month: "2-digit", day: "2-digit"}).format(value);
+  const today = Date.now();
+  $("live-end").value = moscow(new Date(today - 86400000));
+  $("live-start").value = moscow(new Date(today - 7 * 86400000));
+  try {
+    [catalog, runs, dossiers, settings] = await Promise.all([api("/api/sources"), api("/api/runs"), api("/api/dossiers"), api("/api/settings")]);
+    $("area-options").replaceChildren(...catalog.areas.map(area => areaOption(area)));
+    syncAreaPicker();
+    $("codex-project").value = settings.codex_project || "";
+    refreshAutoAnalysis();
+    renderSources(); renderHistory(); renderDossiers();
+    if (!$("ranking").hidden) refreshRanking();
+  } catch (error) {
+    setStatus(error.message);
+    $("ranking-content").replaceChildren(element("p", error.message, "notice"));
+  }
+}
+start();
+</script>
+</body>
+</html>

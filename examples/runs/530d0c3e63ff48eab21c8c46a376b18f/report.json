@@ -1,0 +1,1096 @@
+{
+  "id": "530d0c3e63ff48eab21c8c46a376b18f",
+  "created": "2026-12-04T01:37:47",
+  "mode": "molecule",
+  "molecule": "abiraterone",
+  "name": "абиратерон",
+  "title": "Абиратерона ацетат (абиратерон)",
+  "start": "2026-11-22",
+  "end": "2026-11-28",
+  "fetched": 38,
+  "sources": [
+    {
+      "id": "us_clinicaltrials",
+      "source": "ClinicalTrials.gov — исследования с площадками в США",
+      "country": "us",
+      "state": "ok",
+      "label": "обработан",
+      "records": 1,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "us_drugsfda",
+      "source": "Drugs@FDA — регуляторные одобрения",
+      "country": "us",
+      "state": "partial",
+      "label": "частичная выдача",
+      "records": 10,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "us_purplebook",
+      "source": "FDA Purple Book — биопрепараты и биоаналоги",
+      "country": "us",
+      "state": "partial",
+      "label": "частичная выдача",
+      "records": 0,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "jp_jrct",
+      "source": "jRCT: реестр клинических исследований Японии",
+      "country": "jp",
+      "state": "partial",
+      "label": "частичная выдача",
+      "records": 10,
+      "errors": [],
+      "notes": [
+        "jRCT: по запросу 'abiraterone' найдено 63"
+      ]
+    },
+    {
+      "id": "jp_uminctr",
+      "source": "UMIN-CTR: реестр клинических исследований Японии (через WHO ICTRP)",
+      "country": "jp",
+      "state": "partial",
+      "label": "частичная выдача",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "в зеркале 437 записей с префиксом JPRN-UMIN; без отбора по словам: 0"
+      ]
+    },
+    {
+      "id": "jp_mhlw",
+      "source": "MHLW: прейскурант лекарств 薬価基準収載品目リスト",
+      "country": "jp",
+      "state": "ok",
+      "label": "обработан",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "MHLW: файл прейскуранта tp20261204-01_01.xlsx от 2026-12-04"
+      ]
+    },
+    {
+      "id": "jp_pmda",
+      "source": "PMDA: список одобренных препаратов (List of Approved Drugs)",
+      "country": "jp",
+      "state": "ok",
+      "label": "обработан",
+      "records": 2,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "id": "cn_chictr",
+      "source": "ChiCTR: китайский реестр клинических исследований",
+      "country": "cn",
+      "state": "needs_browser",
+      "label": "нужна выгрузка из браузера",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "Сырьё ждёт в папке data\\browser-input\\cn_chictr\\abiraterone — доставьте сценарием скилла browser/cn_chictr.deliver.js"
+      ]
+    },
+    {
+      "id": "cn_nmpa",
+      "source": "NMPA: платформа данных зарегистрированных препаратов",
+      "country": "cn",
+      "state": "blocked",
+      "label": "недоступен",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "Антибот RiverSecurity: HTTP 412 с JS-проверкой вместо данных; домен data.nmpa.gov.cn не существует, поиск на www.nmpa.gov.cn/datasearch. 26.11.2026 встроенный браузер получает от сайта пустой документ даже после перезагрузки и долгого ожидания — антибот его не пропускает. Не обходился. Регистрации препаратов Китая покрывает каталог CDE (cn_cde)."
+      ]
+    },
+    {
+      "id": "cn_cde",
+      "source": "CDE: каталог зарегистрированных химических лекарств 化学药品目录集",
+      "country": "cn",
+      "state": "partial",
+      "label": "частичная выдача",
+      "records": 5,
+      "errors": [],
+      "notes": [
+        "на странице 20 записей, всего по запросу 18104; карточки доставлены для 5"
+      ]
+    },
+    {
+      "id": "cn_chinadrugtrials",
+      "source": "chinadrugtrials: обязательный реестр клинических исследований Китая",
+      "country": "cn",
+      "state": "needs_browser",
+      "label": "нужна выгрузка из браузера",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "Сырьё ждёт в папке data\\browser-input\\cn_chinadrugtrials\\abiraterone — доставьте сценарием скилла browser/cn_chinadrugtrials.deliver.js"
+      ]
+    },
+    {
+      "id": "ru_zakupki",
+      "source": "ЕИС закупки: закупки и контракты на лекарства",
+      "country": "ru",
+      "state": "partial",
+      "label": "частичная выдача",
+      "records": 10,
+      "errors": [],
+      "notes": [
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "ЕИС, поиск закупок: по запросу 'абиратерон' найдено: более 4 000 записей",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "ЕИС, реестр контрактов 44-ФЗ: по запросу 'абиратерон' найдено: более 3 900 записей",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "ЕИС, реестр договоров 223-ФЗ: по запросу 'абиратерон' найдено: 371 записей",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "TLS: проверка сертификата не прошла (SSLError), повтор без проверки",
+        "ЕИС: карточки контрактов 44-ФЗ разобраны 3, позиции найдены у 3; договоры 223-ФЗ: карточки 2, позиции у 2"
+      ]
+    },
+    {
+      "id": "ru_cr",
+      "source": "Клинические рекомендации Минздрава (cr.minzdrav.gov.ru)",
+      "country": "ru",
+      "state": "blocked",
+      "label": "недоступен",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "SPA на Vue; в скриптах найдены адреса API apicr.minzdrav.gov.ru и apiapprovecr.minzdrav.gov.ru, но пути запросов не установлены. Проверено 26.11.2026."
+      ]
+    },
+    {
+      "id": "ru_emiss",
+      "source": "ЕМИСС: статистика заболеваемости (fedstat.ru)",
+      "country": "ru",
+      "state": "blocked",
+      "label": "недоступен",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "Данные отдаются только после сессии JS-интерфейса; документированного API с ключом не найдено. Идентификатор показателя по заболеванию не установлен. Проверено 26.11.2026."
+      ]
+    }
+  ],
+  "studies": [
+    {
+      "source": "us_clinicaltrials",
+      "id": "NCT07611110",
+      "title": "AZD2265 Compared With Standard of Care in PSMA-positive Metastatic Castration-resistant Prostate Cancer (VECTRA-01)",
+      "url": "https://clinicaltrials.gov/study/NCT07611110",
+      "date": "2026-11-25",
+      "phase": "PHASE3",
+      "kind": "trial"
+    }
+  ],
+  "patent_hits": [
+    {
+      "number": "054842",
+      "title": "ПЕРОРАЛЬНЫЕ КОМПОЗИЦИИ АБИРАТЕРОНА АЦЕТАТА И СПОСОБ ИХ ИЗГОТОВЛЕНИЯ",
+      "title_en": "ORAL FORMULATIONS OF ABIRATERONE ACETATE AND METHOD OF MANUFACTURING SAME",
+      "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/054842?ipType=InventionPatentCase",
+      "source": "ru_eapo",
+      "number_confirmed": true,
+      "status": "ACTIVE",
+      "status_ru": "ACTIVE",
+      "validity_end": "2043-08-05",
+      "territory": "EA"
+    },
+    {
+      "number": "053488",
+      "title": "СПОСОБ ЛЕЧЕНИЯ РАКА ПРЕДСТАТЕЛЬНОЙ ЖЕЛЕЗЫ С ПОМОЩЬЮ КОМБИНАЦИЙ АБИРАТЕРОНА АЦЕТАТА И НИРАПАРИБА",
+      "title_en": "METHOD OF TREATMENT OF PROSTATE CANCER WITH COMBINATIONS OF ABIRATERONE ACETATE AND NIRAPARIB",
+      "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/053488?ipType=InventionPatentCase",
+      "source": "ru_eapo",
+      "number_confirmed": true,
+      "status": "ACTIVE",
+      "status_ru": "ACTIVE",
+      "validity_end": "2041-05-07",
+      "territory": "EA"
+    },
+    {
+      "number": "053188",
+      "title": "ФАРМАЦЕВТИЧЕСКИЕ СОСТАВЫ НА ОСНОВЕ АБИРАТЕРОНА АЦЕТАТА И НИРАПАРИБА",
+      "title_en": "PHARMACEUTICAL FORMULATIONS OF ABIRATERONE ACETATE AND NIRAPARIB",
+      "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/053188?ipType=InventionPatentCase",
+      "source": "ru_eapo",
+      "number_confirmed": true,
+      "status": "ACTIVE",
+      "status_ru": "ACTIVE",
+      "validity_end": "2041-05-07",
+      "territory": "EA"
+    },
+    {
+      "number": "052058",
+      "title": "ЛЕЧЕНИЕ РАКА ПРЕДСТАТЕЛЬНОЙ ЖЕЛЕЗЫ С ПОМОЩЬЮ КОМБИНАЦИИ АБИРАТЕРОНА АЦЕТАТА И НИРАПАРИБА",
+      "title_en": "TREATMENT OF PROSTATE CANCER WITH A COMBINATION OF ABIRATERONE ACETATE AND NIRAPARIB",
+      "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/052058?ipType=InventionPatentCase",
+      "source": "ru_eapo",
+      "number_confirmed": true,
+      "status": "ACTIVE",
+      "status_ru": "ACTIVE",
+      "validity_end": "2041-05-07",
+      "territory": "EA"
+    },
+    {
+      "number": "041052",
+      "title": "СПОСОБ ПОЛУЧЕНИЯ ФАРМАЦЕВТИЧЕСКОЙ КОМПОЗИЦИИ В ФОРМЕ ТАБЛЕТОК, СОДЕРЖАЩИХ В КАЧЕСТВЕ ДЕЙСТВУЮЩЕГО ВЕЩЕСТВА АБИРАТЕРОНА АЦЕТАТ, И ФАРМАЦЕВТИЧЕСКАЯ КОМПОЗИЦИЯ",
+      "title_en": "METHOD OF PRODUCING A PHARMACEUTICAL COMPOSITION IN FORM OF TABLETS COMPRISING ABIRATERONE ACETATE AS AN ACTIVE AGENT, AND PHARMACEUTICAL COMPOSITION",
+      "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/041052?ipType=InventionPatentCase",
+      "source": "ru_eapo",
+      "number_confirmed": true,
+      "status": "ACTIVE",
+      "status_ru": "ACTIVE",
+      "validity_end": "2038-04-05",
+      "territory": "EA"
+    },
+    {
+      "number": "042117",
+      "title": "СПОСОБЫ ДИАГНОСТИКИ И ЛЕЧЕНИЯ РЕЗИСТЕНТНОГО ИЛИ ЧУВСТВИТЕЛЬНОГО К АБИРАТЕРОНАЦЕТАТ-ГЛЮКОКОРТИКОИДНОЙ ТЕРАПИИ МЕТАСТАТИЧЕСКОГО КАСТРАЦИОННО-РЕЗИСТЕНТНОГО РАКА ПРЕДСТАТЕЛЬНОЙ ЖЕЛЕЗЫ",
+      "title_en": null,
+      "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/042117?ipType=InventionPatentCase",
+      "source": "ru_eapo",
+      "number_confirmed": true,
+      "status": "INACTIVE",
+      "status_ru": "INACTIVE",
+      "validity_end": "2037-09-29",
+      "territory": "EA"
+    }
+  ],
+  "active_patent_hits": [
+    {
+      "number": "054842",
+      "title": "ПЕРОРАЛЬНЫЕ КОМПОЗИЦИИ АБИРАТЕРОНА АЦЕТАТА И СПОСОБ ИХ ИЗГОТОВЛЕНИЯ",
+      "title_en": "ORAL FORMULATIONS OF ABIRATERONE ACETATE AND METHOD OF MANUFACTURING SAME",
+      "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/054842?ipType=InventionPatentCase",
+      "source": "ru_eapo",
+      "number_confirmed": true,
+      "status": "ACTIVE",
+      "status_ru": "ACTIVE",
+      "validity_end": "2043-08-05",
+      "territory": "EA"
+    },
+    {
+      "number": "053488",
+      "title": "СПОСОБ ЛЕЧЕНИЯ РАКА ПРЕДСТАТЕЛЬНОЙ ЖЕЛЕЗЫ С ПОМОЩЬЮ КОМБИНАЦИЙ АБИРАТЕРОНА АЦЕТАТА И НИРАПАРИБА",
+      "title_en": "METHOD OF TREATMENT OF PROSTATE CANCER WITH COMBINATIONS OF ABIRATERONE ACETATE AND NIRAPARIB",
+      "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/053488?ipType=InventionPatentCase",
+      "source": "ru_eapo",
+      "number_confirmed": true,
+      "status": "ACTIVE",
+      "status_ru": "ACTIVE",
+      "validity_end": "2041-05-07",
+      "territory": "EA"
+    },
+    {
+      "number": "053188",
+      "title": "ФАРМАЦЕВТИЧЕСКИЕ СОСТАВЫ НА ОСНОВЕ АБИРАТЕРОНА АЦЕТАТА И НИРАПАРИБА",
+      "title_en": "PHARMACEUTICAL FORMULATIONS OF ABIRATERONE ACETATE AND NIRAPARIB",
+      "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/053188?ipType=InventionPatentCase",
+      "source": "ru_eapo",
+      "number_confirmed": true,
+      "status": "ACTIVE",
+      "status_ru": "ACTIVE",
+      "validity_end": "2041-05-07",
+      "territory": "EA"
+    },
+    {
+      "number": "052058",
+      "title": "ЛЕЧЕНИЕ РАКА ПРЕДСТАТЕЛЬНОЙ ЖЕЛЕЗЫ С ПОМОЩЬЮ КОМБИНАЦИИ АБИРАТЕРОНА АЦЕТАТА И НИРАПАРИБА",
+      "title_en": "TREATMENT OF PROSTATE CANCER WITH A COMBINATION OF ABIRATERONE ACETATE AND NIRAPARIB",
+      "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/052058?ipType=InventionPatentCase",
+      "source": "ru_eapo",
+      "number_confirmed": true,
+      "status": "ACTIVE",
+      "status_ru": "ACTIVE",
+      "validity_end": "2041-05-07",
+      "territory": "EA"
+    },
+    {
+      "number": "041052",
+      "title": "СПОСОБ ПОЛУЧЕНИЯ ФАРМАЦЕВТИЧЕСКОЙ КОМПОЗИЦИИ В ФОРМЕ ТАБЛЕТОК, СОДЕРЖАЩИХ В КАЧЕСТВЕ ДЕЙСТВУЮЩЕГО ВЕЩЕСТВА АБИРАТЕРОНА АЦЕТАТ, И ФАРМАЦЕВТИЧЕСКАЯ КОМПОЗИЦИЯ",
+      "title_en": "METHOD OF PRODUCING A PHARMACEUTICAL COMPOSITION IN FORM OF TABLETS COMPRISING ABIRATERONE ACETATE AS AN ACTIVE AGENT, AND PHARMACEUTICAL COMPOSITION",
+      "url": "https://www.eapo.org/pubservices/info/registry/inventions/patents/041052?ipType=InventionPatentCase",
+      "source": "ru_eapo",
+      "number_confirmed": true,
+      "status": "ACTIVE",
+      "status_ru": "ACTIVE",
+      "validity_end": "2038-04-05",
+      "territory": "EA"
+    }
+  ],
+  "patent_sources": [
+    {
+      "id": "ru_eapo",
+      "source": "ЕАПВ: евразийские патенты на изобретения",
+      "country": "ru",
+      "state": "ok",
+      "label": "обработан",
+      "records": 11,
+      "errors": [],
+      "notes": [
+        "всего по запросу 5; на странице 5; карточки разобраны: 5",
+        "всего по запросу 6; на странице 6; карточки разобраны: 6"
+      ]
+    },
+    {
+      "id": "ru_rospatent",
+      "source": "Роспатент: Поисковая платформа",
+      "country": "ru",
+      "state": "needs_key",
+      "label": "нужен API-ключ",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "ROSPATENT_API_KEY"
+      ]
+    },
+    {
+      "id": "ru_google_patents",
+      "source": "Google Patents: патенты РФ по названию (официальный статус — открытый реестр ФИПС)",
+      "country": "ru",
+      "state": "blocked",
+      "label": "недоступен",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "Запасной путь без ключа Роспатента, закрыт антиботом: 01.12.2026 Google Patents отвечает страницей «Sorry… automated queries» (HTTP 503) на автоматические запросы к выдаче поиска (/xhr/query, фильтр country=RU). Не обходился. Адаптер написан и проверен разведкой (JSON с номером, названием, патентообладателем, датами и оценкой статуса; выданным патентам добавляется официальный статус из ФИПС) — включается доступом access='api', если владелец получит разрешение Google. По поручению владельца от 02.12.2026 выдача Google Patents разрешено смотреть вручную во встроенном браузере (один-два поиска за сеанс, без скриптов) — порядок в references/domains.md; найденные номера проверяются статусом через ru_fips. Данные по РФ запаздывают примерно на три месяца — только для досье. УСЛОВИЯ: внутренний адрес сервиса Google, условия использования запрещают автоматический доступ без разрешения. Изобретатели в запись не берутся."
+      ]
+    },
+    {
+      "id": "ru_fips",
+      "source": "ФИПС: открытый реестр патентов — официальный статус по номеру",
+      "country": "ru",
+      "state": "needs_number",
+      "label": "нужен номер патента",
+      "records": 0,
+      "errors": [],
+      "notes": [
+        "Российских номеров в выдаче не было — статус по ФИПС не проверялся"
+      ]
+    }
+  ],
+  "card": {
+    "molecule": {
+      "inn": "абиратерон",
+      "title": "Абиратерона ацетат (абиратерон)",
+      "nosology": "Рак предстательной железы: мГРПЖ, мКРПЖ"
+    },
+    "as_of": "2026-12-04",
+    "launch": 2028,
+    "launch_source": "расчёт: max(патент + лаг 0; готовность допущение: учебное значение: регистрация дженерика через два года)",
+    "patent": {
+      "text": "патентов на субстанцию не найдено, дженерики в РФ зарегистрированы — субстанция свободна. Риск: действующие патенты на формуляцию — до 2043 г., на применение — до 2041 г.",
+      "source": "ЕАПВ 041052; ЕАПВ 052058; ЕАПВ 053188; ЕАПВ 053488; ЕАПВ 054842"
+    },
+    "rows": [
+      {
+        "number": "1",
+        "label": "Преимущество МоД",
+        "block": 1,
+        "value": "Ингибитор биосинтеза андрогенов (CYP17); приём внутрь один раз в сутки, 1000 мг — 4 таблетки по 250 мг",
+        "source": "de Bono 2011, PMID 21612468; Fizazi 2017, PMID 28578607"
+      },
+      {
+        "number": "2",
+        "label": "Преимущество эффективности",
+        "block": 1,
+        "value": "Опорное — LATITUDE: впервые диагностированный метастатический кастрационно-чувствительный РПЖ. ОС HR 0,62 (95 % ДИ 0,51–0,76); rPFS 33,0 против 14,8 мес. Другие линии: COU-AA-301 — ОС HR 0,65 (95 % ДИ 0,54–0,77); медиана ОС 14,8 против 10,9 мес; PFS 5,6 против 3,6 мес; COU-AA-302 — ОС HR 0,81 (95 % ДИ 0,70–0,93); медиана ОС 34,7 против 30,3 мес; rPFS 16,5 против 8,3 мес.",
+        "source": "PubMed PMID 21612468; PubMed PMID 25601341; PubMed PMID 28578607"
+      },
+      {
+        "number": "3",
+        "label": "Конкуренты / разработчики",
+        "block": 1,
+        "value": "оригинатор — Янссен (Джонсон & Джонсон, ранее Cougar Biotechnology); держатель РУ в РФ — ООО «Джонсон & Джонсон»; 12 препаратов с тем же МНН (всего в ГРЛС — 13), держателей РУ — 13",
+        "source": "PubMed 21612468, 23228172; ГРЛС; ГРЛС, запрос «абиратерон», 03.12.2026"
+      },
+      {
+        "number": "4",
+        "label": "Доступность субстанции",
+        "block": 2,
+        "value": "по ГРЛС производителей субстанции 14 компаний (Янссен — оригинатор; Индия, Россия, Италия, Мексика, Аргентина); итоги инспекций не проверялись",
+        "source": "ГРЛС, запрос «абиратерон», 03.12.2026"
+      },
+      {
+        "number": "5",
+        "label": "Особенности формуляции",
+        "block": 2,
+        "value": "таблетки 250 мг обычного высвобождения (у Абирапрост также 500 мг)",
+        "source": "ГРЛС, 03.12.2026"
+      },
+      {
+        "number": "6",
+        "label": "Особенности производства",
+        "block": 2,
+        "value": "Не указано",
+        "source": "источник не указан"
+      },
+      {
+        "number": "7",
+        "label": "Пул пациентов нозологии (молекула), пик",
+        "block": 3,
+        "value": "17 376 чел.",
+        "source": "расчёт: 6 000 новых в год × 2.9 лет на терапии (удержание экспоненциальное по медиане 33,0 мес.); допущение: учебное значение; по методике — заболеваемость × доля стадии × доля показания × доступность (ЕМИСС и клинрекомендации к скиллу не подключены)"
+      },
+      {
+        "number": "8",
+        "label": "Расчётное конкурентное окружение",
+        "block": 3,
+        "value": "12 препаратов с тем же МНН (всего в ГРЛС — 13), держателей РУ — 13; доли по закупкам не считались; другие МНН класса (энзалутамид, апалутамид, даролутамид) не учитывались",
+        "source": "ГРЛС, запрос «абиратерон», 03.12.2026; ограничение метода первой версии"
+      },
+      {
+        "number": "9",
+        "label": "Доля нашего лиценз. дженерика (пик, базовый)",
+        "block": 3,
+        "value": "7,7 %",
+        "source": "расчёт: 1 / (1 + число конкурентов с тем же МНН)"
+      },
+      {
+        "number": "10",
+        "label": "Наши пациенты на пике (базовый)",
+        "block": 3,
+        "value": "1 337 чел.",
+        "source": "расчёт: п. 7 × п. 9"
+      },
+      {
+        "number": "11",
+        "label": "Упаковок на пациента в год",
+        "block": 3,
+        "value": "12,17",
+        "source": "расчёт: 365 × 1000 мг / (250 мг × 120 в упаковке); ЕИС, контракты 44-ФЗ: упаковка 120 таблеток по 250 мг"
+      },
+      {
+        "number": "12",
+        "label": "Упаковок в год на пике (базовый)",
+        "block": 3,
+        "value": "16 262 уп.",
+        "source": "расчёт: п. 10 × п. 11"
+      },
+      {
+        "number": "13",
+        "label": "Справедливая цена (дженерик), RUB/уп.",
+        "block": 4,
+        "value": "28 889 RUB/уп. (медиана 6 цен: 32 099–83 998; скидка 10 %)",
+        "source": "ЕИС, 6 позиций в 5 контрактах 44-ФЗ за август–ноябрь 2026: Абитера — 32 098,8 ₽, Абирапрост — 83 997,9 ₽ за упаковку 120 × 250 мг"
+      },
+      {
+        "number": "14а",
+        "label": "Орфанный перечень",
+        "block": 4,
+        "value": "Нет",
+        "source": "не входит в перечень редких (орфанных) заболеваний; сверка с перечнем не проводилась"
+      },
+      {
+        "number": "14б",
+        "label": "ЖНВЛП",
+        "block": 4,
+        "value": "Да",
+        "source": "ГРЛС: признак ЖНВЛП «Да» у 13 из 13 препаратов"
+      },
+      {
+        "number": "14в",
+        "label": "Каналы закупок",
+        "block": 4,
+        "value": "Не указано",
+        "source": "источник не указан"
+      },
+      {
+        "number": "15",
+        "label": "Диапазон пиковых продаж, млн RUB",
+        "block": 4,
+        "value": "187,9 – 469,8 – 845,6 (пессим./базовый/оптим.)",
+        "source": "расчёт: п. 7 × п. 9 × п. 11 × п. 13; сценарии — доля ×0,5 / ×1 / ×1,5, цена ×0,8 / ×1 / ×1,2"
+      },
+      {
+        "number": "16",
+        "label": "Жизненный цикл",
+        "block": 4,
+        "value": "Вывод ≈ 9,1 г. → плато 5 г. → снижение ≈ 6,0 %/год",
+        "source": "вывод — расчёт по медиане PFS опорного исследования; плато и снижение — допущение: учебные значения по образцу карточки-примера"
+      },
+      {
+        "number": "17",
+        "label": "Итоговое заключение",
+        "block": 5,
+        "value": "Плюсы: эффективность подтверждена по ОС, формуляция обычная, пул не орфанный, молекула в ЖНВЛП, базовые продажи 300 млн RUB и больше, состав известен, блокирующего патента нет. Минусы: конкуренты с тем же МНН есть. Сумма +6. Рекомендация — рекомендовать к разработке. Значений по источникам 11, с пометкой «допущение» 4, не указано 2.",
+        "source": "оценка молекулы по 12 условиям — лист «Оценка молекулы»"
+      }
+    ],
+    "studies": [
+      {
+        "study": {
+          "id": "LATITUDE",
+          "registry_id": "NCT01715285",
+          "line": "mHSPC",
+          "population": "впервые диагностированный метастатический кастрационно-чувствительный РПЖ",
+          "publication": {
+            "peer_reviewed": true,
+            "doi": "10.1056/NEJMoa1704174",
+            "pmid": "28578607",
+            "year": 2017,
+            "citation": "Fizazi K и др. N Engl J Med 2017;377:352–360"
+          },
+          "design": {
+            "randomized": true,
+            "double_blind": true,
+            "phase": "III",
+            "n": 1199,
+            "analysis": "interim"
+          },
+          "comparator": {
+            "type": "placebo",
+            "text": "плацебо + АДТ"
+          },
+          "os": {
+            "median_treatment": null,
+            "median_control": 34.7,
+            "median_not_reached": true,
+            "hr": 0.62,
+            "ci_lower": 0.51,
+            "ci_upper": 0.76
+          },
+          "pfs": {
+            "name": "rPFS",
+            "median_treatment": 33.0,
+            "median_control": 14.8,
+            "hr": 0.47
+          },
+          "regimen": {
+            "dose_mg": 1000,
+            "frequency": "1 раз в сутки (4 таблетки по 250 мг)",
+            "duration_months": 33.0,
+            "duration_source": "медиана rPFS"
+          },
+          "background": "преднизон 5 мг в сутки + АДТ",
+          "monitoring": null,
+          "rf_sites": true
+        },
+        "id": "LATITUDE",
+        "scores": {
+          "A1": 1,
+          "A2": 1,
+          "A3": 1,
+          "A4": 1,
+          "A5": 0,
+          "B1": 1,
+          "B2": 1,
+          "B3": 1,
+          "B4": 0,
+          "V1": 1,
+          "V2": 0,
+          "G1": 1,
+          "G2": 1,
+          "G3": 0,
+          "D1": 1,
+          "D2": 1,
+          "D3": 0
+        },
+        "notes": {
+          "B3": "медиана не достигнута — данные незрелые"
+        },
+        "blocks": {
+          "A": 24.0,
+          "B": 22.5,
+          "V": 7.5,
+          "G": 10.0,
+          "D": 6.666666666666667
+        },
+        "total": 70.66666666666667,
+        "status": "опорное"
+      },
+      {
+        "study": {
+          "id": "COU-AA-301",
+          "registry_id": "NCT00638690",
+          "line": "mCRPC-post",
+          "population": "мКРПЖ после доцетаксела",
+          "publication": {
+            "peer_reviewed": true,
+            "doi": "10.1056/NEJMoa1014618",
+            "pmid": "21612468",
+            "year": 2011,
+            "citation": "de Bono JS и др. N Engl J Med 2011;364:1995–2005"
+          },
+          "design": {
+            "randomized": true,
+            "double_blind": true,
+            "phase": "не указано в аннотации",
+            "n": 1195,
+            "analysis": "interim"
+          },
+          "comparator": {
+            "type": "placebo",
+            "text": "плацебо + преднизон"
+          },
+          "os": {
+            "median_treatment": 14.8,
+            "median_control": 10.9,
+            "hr": 0.65,
+            "ci_lower": 0.54,
+            "ci_upper": 0.77
+          },
+          "pfs": {
+            "name": "PFS",
+            "median_treatment": 5.6,
+            "median_control": 3.6,
+            "hr": null
+          },
+          "regimen": {
+            "dose_mg": 1000,
+            "frequency": "1 раз в сутки",
+            "duration_months": 5.6,
+            "duration_source": "медиана PFS"
+          },
+          "background": "преднизон 5 мг 2 раза в сутки",
+          "monitoring": null,
+          "rf_sites": null
+        },
+        "id": "COU-AA-301",
+        "scores": {
+          "A1": 1,
+          "A2": 1,
+          "A3": 1,
+          "A4": 1,
+          "A5": 1,
+          "B1": 1,
+          "B2": 1,
+          "B3": 1,
+          "B4": 0,
+          "V1": -1,
+          "V2": 0,
+          "G1": 1,
+          "G2": 0,
+          "G3": -1,
+          "D1": 1,
+          "D2": 1,
+          "D3": 0
+        },
+        "notes": {},
+        "blocks": {
+          "A": 30.0,
+          "B": 22.5,
+          "V": -7.5,
+          "G": 0.0,
+          "D": 6.666666666666667
+        },
+        "total": 51.666666666666664,
+        "status": "поддерживающее"
+      },
+      {
+        "study": {
+          "id": "COU-AA-302",
+          "registry_id": "NCT00887198",
+          "line": "mCRPC-naive",
+          "population": "мКРПЖ без химиотерапии",
+          "publication": {
+            "peer_reviewed": true,
+            "doi": "10.1016/S1470-2045(14)71205-7",
+            "pmid": "25601341",
+            "year": 2015,
+            "citation": "Ryan CJ и др. Lancet Oncol 2015;16:152–160 — финальный анализ ОС; первичная публикация — N Engl J Med 2013, PMID 23228172"
+          },
+          "design": {
+            "randomized": true,
+            "double_blind": true,
+            "phase": "III",
+            "n": 1088,
+            "analysis": "final"
+          },
+          "comparator": {
+            "type": "placebo",
+            "text": "плацебо + преднизон"
+          },
+          "os": {
+            "median_treatment": 34.7,
+            "median_control": 30.3,
+            "hr": 0.81,
+            "ci_lower": 0.7,
+            "ci_upper": 0.93
+          },
+          "pfs": {
+            "name": "rPFS",
+            "median_treatment": 16.5,
+            "median_control": 8.3,
+            "hr": 0.53
+          },
+          "regimen": {
+            "dose_mg": 1000,
+            "frequency": "1 раз в сутки",
+            "duration_months": 16.5,
+            "duration_source": "медиана rPFS"
+          },
+          "background": "преднизон 5 мг 2 раза в сутки",
+          "monitoring": null,
+          "rf_sites": null
+        },
+        "id": "COU-AA-302",
+        "scores": {
+          "A1": 1,
+          "A2": 1,
+          "A3": 1,
+          "A4": 1,
+          "A5": 1,
+          "B1": 1,
+          "B2": 0,
+          "B3": 1,
+          "B4": 1,
+          "V1": -1,
+          "V2": 0,
+          "G1": 1,
+          "G2": 0,
+          "G3": -1,
+          "D1": 1,
+          "D2": 1,
+          "D3": 0
+        },
+        "notes": {},
+        "blocks": {
+          "A": 30.0,
+          "B": 22.5,
+          "V": -7.5,
+          "G": 0.0,
+          "D": 6.666666666666667
+        },
+        "total": 51.666666666666664,
+        "status": "поддерживающее"
+      }
+    ],
+    "molecule_scores": [
+      {
+        "code": "efficacy",
+        "title": "Эффективность",
+        "score": 1,
+        "basis": "PubMed PMID 21612468; PubMed PMID 25601341; PubMed PMID 28578607"
+      },
+      {
+        "code": "substance",
+        "title": "Доступность субстанции",
+        "score": 0,
+        "basis": "ГРЛС, запрос «абиратерон», 03.12.2026"
+      },
+      {
+        "code": "formulation",
+        "title": "Формуляция",
+        "score": 1,
+        "basis": "ГРЛС, 03.12.2026"
+      },
+      {
+        "code": "production",
+        "title": "Особенности производства",
+        "score": 0,
+        "basis": "Не указано"
+      },
+      {
+        "code": "competitors",
+        "title": "Конкуренты с тем же МНН",
+        "score": -1,
+        "basis": "ГРЛС, запрос «абиратерон», 03.12.2026"
+      },
+      {
+        "code": "pool",
+        "title": "Пул пациентов",
+        "score": 1,
+        "basis": "распространённое онкозаболевание; сверка с перечнем редких заболеваний не проводилась"
+      },
+      {
+        "code": "orphan_list",
+        "title": "Орфанный перечень",
+        "score": 0,
+        "basis": "не входит в перечень редких (орфанных) заболеваний; сверка с перечнем не проводилась"
+      },
+      {
+        "code": "zhnvlp",
+        "title": "ЖНВЛП",
+        "score": 1,
+        "basis": "ГРЛС: признак ЖНВЛП «Да» у 13 из 13 препаратов"
+      },
+      {
+        "code": "sales",
+        "title": "Базовые пиковые продажи",
+        "score": 1,
+        "basis": "п. 15, базовый сценарий"
+      },
+      {
+        "code": "composition",
+        "title": "Состав молекулы и препарата известен",
+        "score": 1,
+        "basis": "ГРЛС: МНН, лекарственная форма, дозировки"
+      },
+      {
+        "code": "patent",
+        "title": "Блокирующий патент",
+        "score": 1,
+        "basis": "блокирующих патентов нет; ЕАПВ 041052; ЕАПВ 052058; ЕАПВ 053188; ЕАПВ 053488; ЕАПВ 054842"
+      },
+      {
+        "code": "sources",
+        "title": "Проверенность источников",
+        "score": 0,
+        "basis": "по источникам 11, с пометкой «допущение» 4, без источника 0"
+      }
+    ],
+    "verdict": {
+      "text": "рекомендовать к разработке",
+      "total": 6,
+      "stop": false
+    },
+    "counts": {
+      "sourced": 11,
+      "assumptions": 4,
+      "unverified": 0,
+      "not_stated": 2
+    },
+    "dossier_as_of": "2026-12-03",
+    "note": "Досье-пример. Значения с пометкой «assumption» — учебные допущения, а не данные источника.",
+    "block_titles": [
+      "1–3. Механизм, эффективность, конкуренты",
+      "4–6. Особенности производства в России",
+      "7–12. Воронка пациентов (РФ)",
+      "13–16. Цена, статусы, каналы, продажи, жизненный цикл",
+      "17. Итоговое заключение"
+    ],
+    "reference": {
+      "blocks": {
+        "A": "Проверенность источника",
+        "B": "Сила эффекта",
+        "V": "Сопоставимость",
+        "G": "Относимость к РФ",
+        "D": "Готовность к экономике"
+      },
+      "weights": {
+        "A": 30,
+        "B": 30,
+        "V": 15,
+        "G": 15,
+        "D": 10
+      },
+      "conditions": {
+        "A1": "Публикация",
+        "A2": "Регистрация",
+        "A3": "Дизайн",
+        "A4": "Ослепление",
+        "A5": "Извлекаемость",
+        "B1": "Значимость по ОС",
+        "B2": "Величина HR по ОС",
+        "B3": "Выигрыш по ОС",
+        "B4": "Зрелость",
+        "V1": "Клиническая ситуация",
+        "V2": "Скорректированный эффект",
+        "G1": "Компаратор",
+        "G2": "Россия",
+        "G3": "Свежесть публикации",
+        "D1": "Режим дозирования",
+        "D2": "Длительность терапии",
+        "D3": "Фоновая терапия и мониторинг"
+      },
+      "rules": {
+        "A1": [
+          "рецензируемая, есть DOI или PMID",
+          "—",
+          "только реестр, пресс-релиз, тезисы"
+        ],
+        "A2": [
+          "номер в публичном реестре назван в публикации",
+          "—",
+          "не зарегистрировано"
+        ],
+        "A3": [
+          "рандомизированное контролируемое",
+          "—",
+          "однорамовое или нерандомизированное"
+        ],
+        "A4": [
+          "двойное слепое",
+          "открытое или не указано",
+          "—"
+        ],
+        "A5": [
+          "HR с ДИ и медианы по группам",
+          "что-то одно",
+          "нет ни того, ни другого"
+        ],
+        "B1": [
+          "верхняя граница ДИ HR меньше 1",
+          "—",
+          "иначе; ОС нет"
+        ],
+        "B2": [
+          "0,70 и меньше",
+          "0,71–0,85",
+          "больше 0,85 или нет"
+        ],
+        "B3": [
+          "3 мес и больше",
+          "1 — меньше 3 мес",
+          "меньше 1 мес; медиана не достигнута — +1 с пометкой"
+        ],
+        "B4": [
+          "финальный анализ",
+          "промежуточный",
+          "—"
+        ],
+        "V1": [
+          "та же линия, что у цели; признаки сбалансированы",
+          "признаки не оценены",
+          "другая линия или дисбаланс"
+        ],
+        "V2": [
+          "взят объединённый или непрямой эффект",
+          "в своей линии хватает прямого",
+          "дисбаланс без поправки"
+        ],
+        "G1": [
+          "плацебо или стандарт на фоне стандартной терапии",
+          "устаревший активный",
+          "без контроля"
+        ],
+        "G2": [
+          "российские сайты или пациенты",
+          "не указано",
+          "нет по реестру"
+        ],
+        "G3": [
+          "5 лет и меньше",
+          "6–10 лет",
+          "больше 10 лет или год не указан"
+        ],
+        "D1": [
+          "доза + частота или доза + цикл",
+          "—",
+          "нет (по «КЕЙС» — остановка расчёта)"
+        ],
+        "D2": [
+          "медиана лечения или медиана PFS",
+          "—",
+          "нет"
+        ],
+        "D3": [
+          "описаны фоновая терапия и мониторинг",
+          "описано что-то одно",
+          "не описаны"
+        ]
+      },
+      "molecule_rules": {
+        "composition": [
+          "Состав молекулы и препарата известен",
+          "известен",
+          "не раскрыт"
+        ],
+        "patent": [
+          "Блокирующий патент",
+          "патента нет; ждать 1–3 года — 0",
+          "4–6 лет — минус; 7 и больше — стоп"
+        ],
+        "substance": [
+          "Доступность субстанции",
+          "рисков нет",
+          "есть риск"
+        ],
+        "formulation": [
+          "Формуляция",
+          "обычная",
+          "сложная"
+        ],
+        "production": [
+          "Особенности производства",
+          "нет",
+          "есть"
+        ],
+        "efficacy": [
+          "Эффективность",
+          "превосходство подтверждено по ОС",
+          "не подтверждено"
+        ],
+        "competitors": [
+          "Конкуренты с тем же МНН",
+          "нет",
+          "есть"
+        ],
+        "pool": [
+          "Пул пациентов",
+          "не орфанный",
+          "орфанный"
+        ],
+        "orphan_list": [
+          "Орфанный перечень",
+          "включена",
+          "не включена"
+        ],
+        "zhnvlp": [
+          "ЖНВЛП",
+          "включена",
+          "не включена или «со временем»"
+        ],
+        "sales": [
+          "Базовые пиковые продажи",
+          "300 млн RUB и больше",
+          "меньше 100 млн RUB"
+        ],
+        "sources": [
+          "Проверенность источников",
+          "все значения по источникам",
+          "есть без источника"
+        ]
+      }
+    },
+    "file": "c0d1d577f9d7495888d4d547c1c89dec.xlsx",
+    "file_name": "Карточка_абиратерон_2026-12-04 (0141).xlsx"
+  },
+  "card_file": "c0d1d577f9d7495888d4d547c1c89dec.xlsx",
+  "shortlist": [],
+  "limits": {},
+  "other_records": [
+    {
+      "source": "ru_zakupki",
+      "id": "0361200015026005352",
+      "title": "Поставка лекарственного препарата медицинского применения, химиопрепарат АБИРАТЕРОН",
+      "url": "https://zakupki.gov.ru/epz/order/notice/ea20/view/common-info.html?regNumber=0361200015026005352",
+      "date": "2026-12-04",
+      "phase": null,
+      "kind": "purchase"
+    },
+    {
+      "source": "ru_zakupki",
+      "id": "0175200000426002493",
+      "title": "Поставка лекарственного препарата для медицинского применения Абиратерон (807 0909 4130320111 244) - 2027 год",
+      "url": "https://zakupki.gov.ru/epz/order/notice/zk20/view/common-info.html?regNumber=0175200000426002493",
+      "date": "2026-12-03",
+      "phase": null,
+      "kind": "purchase"
+    },
+    {
+      "source": "ru_zakupki",
+      "id": "0306200011426000514",
+      "title": "Поставка лекарственных препаратов для медицинского применения (абиратерон) для нужд Государственного бюджетного учреждения здравоохранения Республики Карелия «Республиканский онкологический диспансер»",
+      "url": "https://zakupki.gov.ru/epz/order/notice/ea20/view/common-info.html?regNumber=0306200011426000514",
+      "date": "2026-12-03",
+      "phase": null,
+      "kind": "purchase"
+    },
+    {
+      "source": "ru_zakupki",
+      "id": "0194200000526006100",
+      "title": "Поставка фармацевтических препаратов медицинских химических веществ и лекарственных растительных продуктов",
+      "url": "https://zakupki.gov.ru/epz/order/notice/ea20/view/common-info.html?regNumber=0194200000526006100",
+      "date": "2026-12-03",
+      "phase": null,
+      "kind": "purchase"
+    }
+  ]
+}

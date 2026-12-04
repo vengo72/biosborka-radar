@@ -1,0 +1,66 @@
+{
+  "molecule": {"inn": "энзалутамид", "title": "Энзалутамид", "nosology": "Рак предстательной железы: мГРПЖ, мКРПЖ"},
+  "as_of": "2026-12-03",
+  "target_line": "mCRPC-post",
+  "note": "Досье-пример; целевая линия для примера — мКРПЖ после химиотерапии (первое зарегистрированное показание). Значения с пометкой «assumption» — учебные допущения, а не данные источника.",
+  "patents_source": "ЕАПВ через скилл source-parsers, запрос «энзалутамид», 03.12.2026: 1 патент",
+  "patents": [
+    {"no": "033374", "kind": "formulation", "status": "active", "validity_end": "2033-09-11", "source": "ЕАПВ 033374"}
+  ],
+  "values": {
+    "readiness_year": {"value": 2028, "source": "учебное значение: регистрация дженерика через два года", "assumption": true},
+    "patent_lag_years": {"value": 0, "source": "учебное значение: регистрация идёт параллельно с ожиданием патента", "assumption": true},
+    "moa": {"text": "Ингибитор рецептора андрогенов (действует на несколько шагов сигнального пути); приём внутрь один раз в сутки, 160 мг", "source": "Scher 2012, PMID 22894553; Beer 2014, PMID 24881730"},
+    "developers": {"text": "оригинатор — Астеллас (Medivation / Pfizer); держатель РУ в РФ — Астеллас Фарма Юроп Б.В. (Кстанди); дженерики — Фармасинтез (Энзаклуд), Промомед, АМЕДАРТ", "source": "PubMed 22894553, 24881730; ГРЛС"},
+    "substance": {"text": "по ГРЛС производители субстанции: Курия Нью-Йорк (оригинатор), МСН Лабораториз, АМЕДАРТ, Биохимик, Сидимакс, Ауриско; итоги инспекций не проверялись", "risk": null, "source": "ГРЛС, запрос «энзалутамид», 03.12.2026"},
+    "formulation": {"text": "капсулы 40 мг", "complex": false, "source": "ГРЛС, 03.12.2026"},
+    "production": {"text": null, "features": null, "source": null},
+    "composition_known": {"value": true, "source": "ГРЛС: МНН, лекарственная форма, дозировки"},
+    "new_patients_per_year": {"value": 6000, "source": "учебное значение; по методике — заболеваемость × доля стадии × доля показания × доступность (ЕМИСС и клинрекомендации к скиллу не подключены)", "assumption": true},
+    "share": {"value": null, "source": null},
+    "pack": {"value": {"dose_mg_day": 160, "unit_mg": 40, "units_per_pack": 112}, "source": "ЕИС: упаковка 112 капсул по 40 мг; PubMed 22894553: 160 мг в сутки"},
+    "price": {"value": {"pack_prices_rub": [169604.82], "discount": 0.10}, "source": "ЕИС, 1 контракт 44-ФЗ (июнь 2026): Кстанди 40 мг × 112 капсул — 169 604,82 ₽"},
+    "pool_orphan": {"value": false, "source": "распространённое онкозаболевание; сверка с перечнем редких заболеваний не проводилась"},
+    "orphan_list": {"value": false, "source": "не входит в перечень редких (орфанных) заболеваний; сверка с перечнем не проводилась"},
+    "zhnvlp": {"value": true, "source": "ГРЛС: признак ЖНВЛП «Да» у 4 из 4 препаратов"},
+    "channels": {"text": null, "source": null},
+    "lifecycle": {"value": {"plateau_years": 5, "decline_annual": 0.06}, "source": "учебные значения по образцу карточки-примера", "assumption": true},
+    "competitor_shares": {"text": "доли по закупкам не считались: в срезе ЕИС 5 записей, с этим МНН найден 1 контракт; другие МНН класса не учитывались", "source": "ограничение метода первой версии"}
+  },
+  "market": {"same_inn_competitors": 3, "registrations": 4, "holders": 4, "source": "ГРЛС, запрос «энзалутамид», 03.12.2026"},
+  "studies": [
+    {
+      "id": "AFFIRM", "registry_id": "NCT00974311", "line": "mCRPC-post",
+      "population": "мКРПЖ после химиотерапии",
+      "publication": {"peer_reviewed": true, "doi": "10.1056/NEJMoa1207506", "pmid": "22894553", "year": 2012, "citation": "Scher HI и др. N Engl J Med 2012;367:1187–1197"},
+      "design": {"randomized": true, "double_blind": true, "phase": "III", "n": 1199, "analysis": "interim"},
+      "comparator": {"type": "placebo", "text": "плацебо"},
+      "os": {"median_treatment": 18.4, "median_control": 13.6, "hr": 0.63, "ci_lower": 0.53, "ci_upper": 0.75},
+      "pfs": {"name": "rPFS", "median_treatment": 8.3, "median_control": 2.9, "hr": 0.40},
+      "regimen": {"dose_mg": 160, "frequency": "1 раз в сутки", "duration_months": 8.3, "duration_source": "медиана rPFS"},
+      "background": null, "monitoring": null, "rf_sites": null
+    },
+    {
+      "id": "PREVAIL", "registry_id": "NCT01212991", "line": "mCRPC-naive",
+      "population": "мКРПЖ без химиотерапии",
+      "publication": {"peer_reviewed": true, "doi": "10.1056/NEJMoa1405095", "pmid": "24881730", "year": 2014, "citation": "Beer TM и др. N Engl J Med 2014;371:424–433"},
+      "design": {"randomized": true, "double_blind": true, "phase": "III", "n": 1717, "analysis": "interim"},
+      "comparator": {"type": "placebo", "text": "плацебо"},
+      "os": {"median_treatment": null, "median_control": null, "hr": 0.71, "ci_lower": 0.60, "ci_upper": 0.84},
+      "pfs": {"name": "rPFS", "median_treatment": null, "median_control": null, "hr": 0.19},
+      "regimen": {"dose_mg": 160, "frequency": "1 раз в сутки", "duration_months": null},
+      "background": null, "monitoring": null, "rf_sites": null
+    },
+    {
+      "id": "ENZAMET", "registry_id": "NCT02446405", "line": "mHSPC",
+      "population": "метастатический гормоночувствительный РПЖ",
+      "publication": {"peer_reviewed": true, "doi": "10.1056/NEJMoa1903835", "pmid": "31157964", "year": 2019, "citation": "Davis ID и др. N Engl J Med 2019;381:121–131"},
+      "design": {"randomized": true, "double_blind": false, "phase": "III", "n": 1125, "analysis": "interim"},
+      "comparator": {"type": "standard_of_care", "text": "подавление тестостерона + стандартный нестероидный антиандроген"},
+      "os": {"median_treatment": null, "median_control": null, "hr": 0.67, "ci_lower": 0.52, "ci_upper": 0.86},
+      "pfs": {"name": "клинический PFS", "median_treatment": null, "median_control": null, "hr": 0.40},
+      "regimen": {"dose_mg": null, "frequency": null, "duration_months": null},
+      "background": "подавление тестостерона", "monitoring": null, "rf_sites": null
+    }
+  ]
+}
